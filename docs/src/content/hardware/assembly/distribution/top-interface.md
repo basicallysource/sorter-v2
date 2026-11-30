@@ -825,6 +825,11 @@ Check that the chute can rotate fully to the limit switch in both directions, th
 
 Place the Cable cage bottom over the Top interface chute mount. This is the plate with the **keyed cutout** in its centre hole, the pocket that bulges outward on one side. Use 6 {% include fastener.html size="M5" variant="flat" length="35" %} screws and {% include fastener.html size="M5" variant="nut" %}s to clamp the Cable cage bottom, Cable cage top, and Cable cage brackets together.
 
+<div class="callout">
+  <span class="callout-icon" aria-hidden="true">💡</span>
+  <p>The laser-cut keyed plate has twelve small Ø3.5 holes near its edges. Nothing in this build uses them, so ignore them. If you cut the plate by hand, skip them.</p>
+</div>
+
 After this step the chute should still rotate to each of its limits. Same as step 10: check after each screw rather than at the end, and back a screw off rather than forcing the chute past a tight spot.
 
 {% include step.html n="13" title="Attach the framing" %}

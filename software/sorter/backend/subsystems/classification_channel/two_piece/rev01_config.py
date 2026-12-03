@@ -91,6 +91,10 @@ class Rev01Config:
     # spurious second box; a single such frame used to mis-flag a multi-drop.
     # Mirror the clear-confirm debounce so one noisy frame can't trip it.
     multi_feed_confirm_reads: int = 3
+    # When a multi-drop piece is lost before it is routed it may still be riding
+    # the platter, so every door stays open (everything goes to misc) for this
+    # many ejects. 0 turns the hold off: a lost piece may then land in a sorted bin.
+    multi_drop_bucket_hold_ejects: int = 2
 
     # Jitter unstick: the ONLY trigger. If a piece sits in the FALL-OFF region
     # (the exit-only sub-arc, NOT the precise staging band — perception's
@@ -139,6 +143,7 @@ FIELD_META: list[dict] = [
     {"key": "discharge_clear_confirm_ms", "label": "Discharge: continuous-clear window to confirm drop (ms)", "type": "int", "default": _DEFAULTS.discharge_clear_confirm_ms, "description": "How long the exit must read clear WITHOUT interruption before the piece counts as dropped. A single non-clear frame resets the window, so one-frame detector blinks can't fake a drop."},
     {"key": "discharge_giveup_settle_ms", "label": "Discharge: settle delay before auto-crediting on give-up (ms)", "type": "int", "default": _DEFAULTS.discharge_giveup_settle_ms, "description": "When discharge exhausts its attempts without a confirmed clear (usually the piece actually dropped and a newcomer is holding the count up), wait this long for the channel to settle, then credit the piece and return to IDLE."},
     {"key": "multi_feed_confirm_reads", "label": "Multi-feed: frames of >=2 pieces to confirm", "type": "int", "default": _DEFAULTS.multi_feed_confirm_reads, "description": "Consecutive distinct frames showing 2+ pieces on the channel before latching a multi-feed (which sends the whole cycle to MISC). Stops a one-frame split detection from mis-flagging."},
+    {"key": "multi_drop_bucket_hold_ejects", "label": "Multi-drop: pieces sent to misc after a lost clump piece", "type": "int", "default": _DEFAULTS.multi_drop_bucket_hold_ejects, "description": "When the camera loses a piece of a multi-drop before it is routed, it may still be on the platter. This many following pieces go to misc so it can't land in a sorted bin. 0 turns it off: fewer good pieces in misc, but a lost piece can end up in a sorted bin."},
     {"key": "discharge_jitter_dwell_ms", "label": "Discharge: dwell in fall-off region before jitter (ms)", "type": "int", "default": _DEFAULTS.discharge_jitter_dwell_ms, "description": "If a piece sits continuously in the fall-off region this long, it's parked — shake it loose with a jitter. A piece dropping normally is only there for a frame or two, so it never triggers this."},
     {"key": "verify_discharge_wait_ms", "label": "Verify-discharge: settle wait before re-check (ms)", "type": "int", "default": _DEFAULTS.verify_discharge_wait_ms, "description": "After a discharge move settles, wait this long before the first exit-zone re-check."},
     {"key": "verify_discharge_max_jitter_attempts", "label": "Verify-discharge: max jitter attempts", "type": "int", "default": _DEFAULTS.verify_discharge_max_jitter_attempts, "description": "If the piece still reads stuck after the settle wait, run up to this many jitter attempts before giving up."},

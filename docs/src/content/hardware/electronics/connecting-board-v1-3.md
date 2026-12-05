@@ -4,8 +4,8 @@ title: Connecting the control board, v1.3
 type: reference
 section: hardware
 slug: electronics-connecting-board-v1-3
-kicker: Electronics, Connecting the components
-lede: Labels, sockets and plugs for basically board v1.3, and what changed on v1.4 and v1.4.1.
+kicker: Electronics, Connecting the components (archive)
+lede: Archive page for builders with a basically board v1.3: its labels, sockets and plugs, and what changed on v1.4 and v1.4.1.
 permalink: /hardware/electronics/connecting-board-v1-3/
 author: dognobs
 ---

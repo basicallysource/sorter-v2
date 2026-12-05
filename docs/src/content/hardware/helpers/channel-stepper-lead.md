@@ -47,7 +47,12 @@ These are the channel stepper leads (`STP1` to `STP4`) on the [harness drawings]
 
 The board and the motor do not use the same positions, so this cable is not straight through.
 Board 1 goes to motor 1, 2 to 4, 3 to 3 and 4 to 6, which is why two wires cross in the drawing
-under <b>Re-house the lead</b>, below. Motor positions 2 and 5 stay empty.
+below. Motor positions 2 and 5 stay empty.
+
+<figure class="single-figure">
+  <img class="doc-figure" src="https://assets.basically.website/sorter-docs/channel-stepper-lead-crossover-full-a59c0b7d4c33.png" alt="Diagram of the channel stepper lead. At the top the 6-pin motor housing with positions 1 to 6, positions 2 and 5 marked empty and the others labelled A2 (1), B1 (3), A1 (4) and B2 (6). At the bottom the 4-pin board housing with positions 1 to 4 labelled A2, A1, B1 and B2. Four wires join them: motor 1 to board 1 (black), motor 4 to board 2 (blue), motor 3 to board 3 (green) and motor 6 to board 4 (red), so the wires from motor positions 4 and 3 cross. Coil A is A2 and A1, coil B is B1 and B2.">
+  <figcaption>Each wire goes from its motor position to its board position, and only the middle pair cross. The wire colours are an example, follow the position.</figcaption>
+</figure>
 
 **On the motor, pin 1 is the right end of the socket** when you look at the motor from the shaft end with the socket at the top edge. Reading left to right the positions are 6, empty, 4, 3, empty, 1. Positions 1 and 4 are one coil and 3 and 6 are the other, whatever colour the wires are.
 

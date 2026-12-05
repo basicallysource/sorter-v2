@@ -225,6 +225,8 @@ Put a label with the cable's ID (`STP1`, `PWR2`, `RIB1` and so on) on **both end
 
 Every cable that plugs into the control board, the label it carries and the plugs the socket takes. Print the one-page sheet to keep beside the machine while you plug in: [A4](https://assets.basically.website/sorter-parts/sorter-v2-loom-labels-board-v1-4-a4-cac47e107d97.pdf) or [US Letter](https://assets.basically.website/sorter-parts/sorter-v2-loom-labels-board-v1-4-letter-4f006cb330d2.pdf). It also lists the cables that do not go to the board.
 
+Building on a v1.3 board? [The v1.3 tables]({{ '/hardware/electronics/connecting-board-v1-3/' | relative_url }}) have its sockets and plugs.
+
 <table class="stack-table stack-table-long">
   <thead><tr><th>Label</th><th>Cable</th><th>Board socket</th><th>Plug you can use</th></tr></thead>
   <tbody>

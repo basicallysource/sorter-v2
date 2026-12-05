@@ -102,6 +102,9 @@ sections:
                 url: /hardware/electronics/installation/orange-pi-mount/
           - title: Connecting the components
             url: /hardware/electronics/connecting/
+            children:
+              - title: Connecting the control board, v1.3
+                url: /hardware/electronics/connecting-board-v1-3/
       - title: Install the bins
         url: /hardware/assembly/install-bins/
       - title: Software setup

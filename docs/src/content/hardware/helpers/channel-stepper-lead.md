@@ -54,7 +54,7 @@ below. Motor positions 2 and 5 stay empty.
   <figcaption>Each wire goes from its motor position to its board position, and only the middle pair cross. The wire colours are an example, follow the position. The board socket shown is <code>J27</code> (<code>STP1</code>); the other three channel sockets are the same. <cite>Photos: JensR80 (motor), Spencer (board).</cite></figcaption>
 </figure>
 
-**On the motor, pin 1 is the right end of the socket** when you look at the motor from the shaft end with the socket at the top edge. Reading left to right the positions are 6, empty, 4, 3, empty, 1. Positions 1 and 4 are one coil and 3 and 6 are the other, whatever colour the wires are.
+**On the motor, pin 1 is the left end of the socket** when you look at the motor from the shaft end with the socket at the bottom edge, as in the photo above. Reading left to right the positions are 1, empty, 3, 4, empty, 6. Positions 1 and 4 are one coil and 3 and 6 are the other, whatever colour the wires are.
 
 **Positions 1 and 2 on the board are one coil, 3 and 4 are the other.** Keeping each pair together is what matters. Swapping the two wires inside a coil only reverses which way the motor turns, and the direction is set in the software.
 

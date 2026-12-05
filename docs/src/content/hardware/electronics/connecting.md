@@ -221,6 +221,25 @@ Fasten the leads to the frame with **hook-and-loop (Velcro) straps rather than z
 
 Put a label with the cable's ID (`STP1`, `PWR2`, `RIB1` and so on) on **both ends** of every cable, close to the connector, as you plug it in. The chute stepper (`CHU1`) needs one at its board end only. The printable sheets, the Brother label printer files and the folding steps are on [Labelling the cables]({{ '/hardware/helpers/cable-labels/' | relative_url }}).
 
+### Labels and plugs at a glance (board v1.4)
+
+Every cable that plugs into the control board, the label it carries and the plugs the socket takes. Print the one-page sheet to keep beside the machine while you plug in: [A4](https://assets.basically.website/sorter-parts/sorter-v2-loom-labels-board-v1-4-a4-cac47e107d97.pdf) or [US Letter](https://assets.basically.website/sorter-parts/sorter-v2-loom-labels-board-v1-4-letter-4f006cb330d2.pdf). It also lists the cables that do not go to the board.
+
+<table class="stack-table stack-table-long">
+  <thead><tr><th>Label</th><th>Cable</th><th>Board socket</th><th>Plug you can use</th></tr></thead>
+  <tbody>
+    <tr><td data-label="Label"><code>PWR1</code></td><td data-label="Cable">24 V power</td><td data-label="Board socket"><code>J1</code></td><td data-label="Plug you can use">JST-VH 2-pin. Pin 1 is +24 V (red), pin 2 is ground.</td></tr>
+    <tr><td data-label="Label"><code>STP1</code></td><td data-label="Cable">Stepper, C1</td><td data-label="Board socket"><code>J27</code></td><td data-label="Plug you can use">JST-PH 4-pin, or a 4-pin Dupont housing on <code>J28</code> beside it.</td></tr>
+    <tr><td data-label="Label"><code>STP2</code></td><td data-label="Cable">Stepper, C2</td><td data-label="Board socket"><code>J39</code></td><td data-label="Plug you can use">JST-PH 4-pin, or a 4-pin Dupont housing on <code>J40</code>.</td></tr>
+    <tr><td data-label="Label"><code>STP3</code></td><td data-label="Cable">Stepper, C3</td><td data-label="Board socket"><code>J31</code></td><td data-label="Plug you can use">JST-PH 4-pin, or a 4-pin Dupont housing on <code>J32</code>.</td></tr>
+    <tr><td data-label="Label"><code>STP4</code></td><td data-label="Cable">Stepper, C4</td><td data-label="Board socket"><code>J35</code></td><td data-label="Plug you can use">JST-PH 4-pin, or a 4-pin Dupont housing on <code>J36</code>.</td></tr>
+    <tr><td data-label="Label"><code>CHU1</code></td><td data-label="Cable">Chute stepper (label at the board end only)</td><td data-label="Board socket"><code>J23</code></td><td data-label="Plug you can use">JST-PH 4-pin, or a 4-pin Dupont housing on <code>J24</code>.</td></tr>
+    <tr><td data-label="Label"><code>LIM1</code></td><td data-label="Cable">Chute limit switch</td><td data-label="Board socket"><code>J5</code>, printed <code>LIMIT SWITCH</code></td><td data-label="Plug you can use">2-pin latching housing (Molex SL), pin 1 ground, pin 2 signal. The 3-pin Dupont housing does not fit.</td></tr>
+    <tr><td data-label="Label"><code>LED2a to LED4a</code></td><td data-label="Cable">Camera lamps</td><td data-label="Board socket"><code>J8</code>, <code>J9</code>, <code>J10</code>, in any order</td><td data-label="Plug you can use">2-pin Dupont, 2.54 mm (0.1 in). Red to <code>+V</code> on the square pad.</td></tr>
+    <tr><td data-label="Label"><code>RIB1</code></td><td data-label="Cable">Ribbon to the first layer board</td><td data-label="Board socket"><code>J17</code></td><td data-label="Plug you can use">16-pin IDC, keyed.</td></tr>
+  </tbody>
+</table>
+
 ## The control board, socket by socket
 
 Steps 1 to 5 plug into this board, and step 5 goes on from it to the layer boards, which have their own drawing there. It is drawn from above, the way you look at it once the housing is open.

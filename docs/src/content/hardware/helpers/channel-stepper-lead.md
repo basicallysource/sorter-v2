@@ -47,9 +47,14 @@ These are the channel stepper leads (`STP1` to `STP4`) on the [harness drawings]
 
 The board and the motor do not use the same positions, so this cable is not straight through.
 Board 1 goes to motor 1, 2 to 4, 3 to 3 and 4 to 6, which is why two wires cross in the drawing
-under <b>Re-house the lead</b>, below. Motor positions 2 and 5 stay empty.
+below. Motor positions 2 and 5 stay empty.
 
-**On the motor, pin 1 is the right end of the socket** when you look at the motor from the shaft end with the socket at the top edge. Reading left to right the positions are 6, empty, 4, 3, empty, 1. Positions 1 and 4 are one coil and 3 and 6 are the other, whatever colour the wires are.
+<figure class="harness-figure">
+  <img src="https://assets.basically.website/sorter-docs/channel-stepper-lead-crossover-full-88bfcf6b91f7.png" alt="Diagram of the channel stepper lead. At the top left, a photo of the whole motor with the shaft pointing at you and the 6-pin socket on the bottom edge, the socket circled. Beside it, a close-up of that socket with position numbers 1 to 6 above it: positions 2 and 5 are empty and the others are labelled A2 (1), B1 (3), A1 (4) and B2 (6). Below, a photo of the control board's 4-pin stepper socket J27, turned so position 1 is on the left, with positions 1 to 4 labelled A2, A1, B1 and B2. Four wires join them: motor 1 to board 1 (black), motor 4 to board 2 (blue), motor 3 to board 3 (green) and motor 6 to board 4 (red), so the wires from motor positions 4 and 3 cross.">
+  <figcaption>Each wire goes from its motor position to its board position, and only the middle pair cross. The wire colours are an example, follow the position. The board socket shown is <code>J27</code> (<code>STP1</code>); the other three channel sockets are the same. <cite>Photos: JensR80 (motor), Spencer (board).</cite></figcaption>
+</figure>
+
+**On the motor, pin 1 is the left end of the socket** when you hold the motor with the shaft pointing at you and the socket on the bottom edge, as in the photo above. Reading left to right the positions are 1, empty, 3, 4, empty, 6. Positions 1 and 4 are one coil and 3 and 6 are the other, whatever colour the wires are.
 
 **Positions 1 and 2 on the board are one coil, 3 and 4 are the other.** Keeping each pair together is what matters. Swapping the two wires inside a coil only reverses which way the motor turns, and the direction is set in the software.
 

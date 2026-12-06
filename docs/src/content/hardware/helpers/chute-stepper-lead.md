@@ -60,6 +60,11 @@ All five stepper outputs on the board have the same pinout, pin 1 to pin 4:
   <figcaption>One lead (<code>CHU1</code>) end to end: each of the motor's leads is spliced onto a thin tail, and the tails go into the PHR-4. Each coil stays in its own pair of positions.</figcaption>
 </figure>
 
+<figure class="harness-figure">
+  <img src="https://assets.basically.website/sorter-docs/chute-stepper-lead-colours-full-dade8a5a6906.png" alt="Diagram of the chute stepper lead. At the top, the end of the motor's cable with four bare leads coming out of it, left to right black, green, red and blue, labelled A+, A-, B+ and B-, with black and green bracketed as coil A and red and blue as coil B. At the bottom, a photo of the control board's 4-pin chute socket J23, turned so position 1 is on the left, with positions 1 to 4 labelled A2, A1, B1 and B2. Four wires run from the leads to the positions with no crossing: black to 1, green to 2, red to 3 and blue to 4.">
+  <figcaption>The chute motor's lead colours as on its datasheet, to the chute socket <code>J23</code> on the board. The wires go straight across. Coil A (black and green) takes positions 1 and 2, coil B (red and blue) takes 3 and 4. The colours are the datasheet's, so check the pairs with a meter as under <b>Find the coils first</b>. <cite>Photo: Spencer (board).</cite></figcaption>
+</figure>
+
 The full pinout and the board-side footprint are on the [wire harness]({{ '/hardware/electronics/wire-harness/#21--stepper-pinout-and-polarity' | relative_url }}) page.
 
 ## Find the coils first

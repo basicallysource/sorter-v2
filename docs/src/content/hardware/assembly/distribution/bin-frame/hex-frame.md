@@ -35,7 +35,7 @@ An N-layer machine needs **N + 1 of these**: one per planned layer, plus one for
 
 Pieces A and B are 2020 aluminum extrusion, cut to length. Each frame uses 6 A (320mm) and 6 B (158mm); the [framing cut list](https://parts-calculator.basically.website/framing) has the exact dimensions.
 
-This frame's fastener total is fixed: 12 M5x16 screws, one per extrusion end and so two per bracket, all driven in step 1. Steps 2 through 8 use none, and the frame needs no T-nuts of its own. The bin retainers that later bolt to this ring do use T-nuts, but with the roll-in T-nuts this machine specifies those go into the slot on the [Bin retainers]({{ '/hardware/assembly/distribution/bin-frame/bin-retainers/' | relative_url }}) page, at the step that uses them.
+This frame's fastener total is fixed: 12 M5x16 screws, one per extrusion end and so two per bracket, all driven in step 1. Steps 2 through 8 use none, and the frame needs no T-nuts of its own. The options in step 1 add hardware on top of that total, and each says how much. The bin retainers that later bolt to this ring do use T-nuts, but with the roll-in T-nuts this machine specifies those go into the slot on the [Bin retainers]({{ '/hardware/assembly/distribution/bin-frame/bin-retainers/' | relative_url }}) page, at the step that uses them.
 
 {% include fastener-legend.html %}
 
@@ -62,7 +62,11 @@ Slide piece A (Hex outer horizontal, 320mm) of aluminum extrusion into an Extern
   <p>Taking the T-nut option? Use {% include fastener.html size="M5" variant="socket-button" length="12" %} screws for it, not the 16 mm ones. That is 12 {% include fastener.html size="M5" variant="socket-button" length="12" %} screws per frame in place of the 12 M5 × 16, and like the T-nuts they are not in the parts list above.</p>
 </div>
 
-The bracket carries other holes that neither method uses, including one on its inward-facing side further along the extrusion. Leave those empty.
+The bracket carries other holes that neither method uses. Leave those empty, except the inward-facing one described in the next option.
+
+**Option:** for firmer corners, use the hole on the inward-facing side of each arm, further along the extrusion than the pair. A screw there goes into a T-nut in the slot the hole points at and clamps the bracket to the extrusion. It works with either method above. It does not hold the spoke assembly in the ring; the option in step 8 does that.
+
+Put the T-nut in before the extrusion goes into its bracket: 52 mm from each end of the extrusion, in the slot the hole will point at. From step 5 the Frame 90° brackets cover that slot and a T-nut can no longer be added. With the nuts in, drive an {% include fastener.html size="M5" variant="socket-button" length="16" %} screw through each of the 12 holes whenever suits you, in step 1 while the ring is open or later. Per frame that is 12 {% include fastener.html size="M5" variant="socket-button" length="16" %} screws and 12 {% include fastener.html size="M5" variant="t-nut" text="M5 T-nuts" %}, on top of the parts list above and of the other options in this step.
 
 If you are using slide-in T-nuts rather than the roll-in ones this machine specifies, insert 4 into the outermost section of the extrusion before connecting the next External bracket — side, as this is the last time the ends of the extrusion are accessible. Those 4 are for the [bin retainers]({{ '/hardware/assembly/distribution/bin-frame/bin-retainers/' | relative_url }}), and [Fitting T-nuts]({{ '/hardware/helpers/t-nuts/' | relative_url }}) lists every other place the same applies. With roll-in T-nuts there is nothing to do here.
 
@@ -149,7 +153,7 @@ Slide the final B spoke (158mm) in from the top to close the ring, then fit the 
 Double-check that every Frame 90° bracket is still fully seated in its slot. A light hammer tap on each bracket, from the inside of the ring toward the outside, helps snug all the connections — use a mallet, or put a cloth between a hammer and the bracket, so you aren't striking the plastic directly. Work your way around the frame a couple of times with even pressure at every joint, rather than one hard push on a single bracket.
 
 <div class="callout">
-  <p>The brackets hold by friction, so the frame can stay looser than a screwed joint. If it still shakes apart when you lift or move it, the Frame 90° brackets have holes you can fasten through. The build doesn't need them, so only use them if the frame won't stay together.</p>
+  <p>The brackets hold by friction, so the frame can stay looser than a screwed joint. If it still shakes apart when you lift or move it, the Frame 90° brackets have holes you can fasten through. The build doesn't need them, so only use them if the frame won't stay together. They are separate from the inward-hole screws in step 1, which firm the outer ring and do not hold these brackets.</p>
 </div>
 
 {% include step.html n="9" title="Fit the External bracket — covers" %}

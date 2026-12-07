@@ -78,7 +78,7 @@ The pin map is the file [`hwcfg_basically_v1_2.h`](https://github.com/basicallys
 
 The two lamp outputs are PWM pins. PWM switches a pin on and off very fast, and the share of time it is on sets the brightness. The Orange Pi turns a brightness percentage into a duty value, which says how much of the time the pin is on (a number from 0 to 65535), and sends it as a `WRITE_PWM` command for that output. The Pico sets it and keeps it until told otherwise.
 
-The board has four LED ports, `J8` to `J11`, and each Pico output drives two of them: `J8` with `J9`, and `J10` with `J11`. The three camera lamps and the housing fan use all four ports, so one lamp always comes on with the fan. Which lamp is on which output is picked in the software, on the LED button for each channel.
+The board has four LED ports, `J8` to `J11`, and each Pico output drives two of them: `J8` with `J9`, and `J10` with `J11`. On v1.3 the three camera lamps and the housing fan use all four ports, so one lamp always comes on with the fan. Board v1.4.1 has only three ports, so the fan has to share a lamp's output there. Which lamp is on which output is picked in the software, on the LED button for each channel.
 
 What the lamp ports do with that signal is on [Power distribution]({{ '/lab/power/' | relative_url }}) under the lamps and the fan, and which cable goes on which port is on [Connecting the components]({{ '/hardware/electronics/connecting/' | relative_url }}).
 

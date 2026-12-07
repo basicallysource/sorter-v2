@@ -33884,10 +33884,10 @@
 			},
 			"name": "40 mm 24 V fan (WINSINN 4010)",
 			"category": "Electronics",
-			"description": "40 x 40 x 10 mm axial fan, 24 V, on the control board housing cover, held against its vent by two printed fan retainers. Comes with an XH2.54 2-pin lead, which plugs straight into one of the board's LED ports. One per machine: the Orange Pi is cooled by its own heatsink fan instead.",
+			"description": "40 x 40 x 10 mm axial fan, 24 V, on the control board housing cover, held against its vent by two printed fan retainers. Comes with an XH2.54 2-pin lead, which plugs straight into one of the board's LED ports on board v1.3 (four ports). Board v1.4.1 has three, and the three camera lamps use all of them, so the fan shares a lamp's output there and its lead needs a JST XA housing for the XA socket beside the port. One per machine: the Orange Pi is cooled by its own heatsink fan instead.",
 			"note": null,
 			"created_at": "2026-08-22",
-			"updated_at": "2026-10-02",
+			"updated_at": "2026-12-07",
 			"attributes": [
 				{
 					"label": "Size",

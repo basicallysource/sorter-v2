@@ -108,9 +108,10 @@ _STRAY_MISC_S = 4.0
 # pushing the clump out of the drop zone without a gap to size against.
 _STAGE_STEP_DEG = 25.0
 
-# How many eject cycles distribution keeps every door open after we lose an
-# unrouted multi-drop piece. A loose piece falls at the exit, so it goes on the
-# very next turn of the platter; two cycles covers the one after it as well.
+# Default for how many eject cycles distribution keeps every door open after we
+# lose an unrouted multi-drop piece (setting: multi_drop_bucket_hold_ejects). A
+# loose piece falls at the exit, so it goes on the very next turn of the
+# platter; two cycles covers the one after it as well.
 _BUCKET_HOLD_EJECTS = 2
 
 # The head goes out with the turn that stages the next piece. When no next
@@ -436,7 +437,7 @@ class TwoPieceClassificationChannel(Rev01BaseState):
 
     # ------------------------------------------------------- loose-piece safety
 
-    def _holdBucket(self, reason: str, cycles: int = _BUCKET_HOLD_EJECTS) -> None:
+    def _holdBucket(self, reason: str, cycles: Optional[int] = None) -> None:
         """Route everything to the bottom bucket for the next few ejects.
 
         A multi-drop's pieces touch, so the detector merges and re-ids them and we
@@ -446,8 +447,17 @@ class TwoPieceClassificationChannel(Rev01BaseState):
         see it any more, so we cannot time it — instead nothing claims a bin until
         it has had a few cycles to fall.
         """
+        if cycles is None:
+            cycles = getattr(
+                getattr(self.ctx, "config", None),
+                "multi_drop_bucket_hold_ejects",
+                _BUCKET_HOLD_EJECTS,
+            )
+        cycles = max(0, int(cycles))
+        if cycles == 0:
+            return
         was = self._bucket_hold_cycles
-        self._bucket_hold_cycles = max(was, int(cycles))
+        self._bucket_hold_cycles = max(was, cycles)
         self.shared.bucket_passthrough_hold = True
         if was <= 0:
             self.logger.warning(

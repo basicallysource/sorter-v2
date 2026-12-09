@@ -87,6 +87,11 @@ If you own a crimp tool for open-barrel contacts, you can make this cable instea
   <figcaption>The same housing both ways round. Right: the arrow end is over the pin printed <code>GND</code>. Wrong: turned half a turn, with the arrow end over <code>+V</code>.</figcaption>
 </figure>
 
+<div class="callout callout-warning">
+  <span class="callout-icon" aria-hidden="true">⚠</span>
+  <p><b>Board v1.4.1: check that the 2.54 mm (0.1 in) pins are fitted before you rely on a Dupont housing.</b> Each of the three LED ports (<code>J8</code> to <code>J10</code>) has two pins to push the housing onto, printed <code>+V</code> and <code>GND</code>. If those two holes are empty, the housing has nothing to grip and sits loose. The same port also has a white JST XA socket beside it, wired to the same output: <code>J11</code> beside <code>J8</code>, <code>J15</code> beside <code>J9</code>, <code>J14</code> beside <code>J10</code>. Either solder a 2-pin, 2.54 mm male pin header into the port, or crimp a 2-pin JST XA housing (2.50 mm pitch) onto the cable in place of the Dupont housing and use the white socket. On the XA socket, pin 1 is <code>+24V</code> and pin 2 is the switched ground, so the red wire goes to pin 1 and the black wire to pin 2. The JST XA datasheet gives 28 to 20 AWG wire, so the 22 AWG (0.33 mm²) cable fits. Do not mix: use one of the two plugs per port.</p>
+</div>
+
 **Optional:** if you will sleeve the board cable (`LED2a` to `LED4a`), slide a 1 m (39 in) length of braided sleeving over its two wires from the cut end now, before you join the socket in step 5 or clamp the wires onto the strip in step 4. A finished socket or clamp may not go through it, so it goes on first. If you make your own cable, slide it on before you crimp the housing. [Sleeving (optional)](#sleeving-optional) says how to cut and finish it.
 
 {% include step.html n="3" title="Find the tip of the plug and of the socket" %}

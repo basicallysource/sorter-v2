@@ -225,6 +225,8 @@ Put a label with the cable's ID (`STP1`, `PWR2`, `RIB1` and so on) on **both end
 
 Every cable that plugs into the control board, the label it carries and the plugs the socket takes. Print the one-page sheet to keep beside the machine while you plug in: [A4](https://assets.basically.website/sorter-parts/sorter-v2-loom-labels-board-v1-4-a4-cac47e107d97.pdf) or [US Letter](https://assets.basically.website/sorter-parts/sorter-v2-loom-labels-board-v1-4-letter-4f006cb330d2.pdf). It also lists the cables that do not go to the board.
 
+The board uses four kinds of plug: JST-VH for power, JST-PH for the steppers, a latching Molex SL housing for the limit switch, and 2.54 mm Dupont or JST-XA for the lamps. The ribbon is a keyed IDC socket.
+
 Building on a v1.3 board? [The v1.3 tables]({{ '/hardware/electronics/connecting-board-v1-3/' | relative_url }}) have its sockets and plugs.
 
 <table class="stack-table stack-table-long">
@@ -237,7 +239,7 @@ Building on a v1.3 board? [The v1.3 tables]({{ '/hardware/electronics/connecting
     <tr><td data-label="Label"><code>STP4</code></td><td data-label="Cable">Stepper, C4</td><td data-label="Board socket"><code>J35</code></td><td data-label="Plug you can use">JST-PH 4-pin, or a 4-pin Dupont housing on <code>J36</code>.</td></tr>
     <tr><td data-label="Label"><code>CHU1</code></td><td data-label="Cable">Chute stepper (label at the board end only)</td><td data-label="Board socket"><code>J23</code></td><td data-label="Plug you can use">JST-PH 4-pin, or a 4-pin Dupont housing on <code>J24</code>.</td></tr>
     <tr><td data-label="Label"><code>LIM1</code></td><td data-label="Cable">Chute limit switch</td><td data-label="Board socket"><code>J5</code>, printed <code>LIMIT SWITCH</code></td><td data-label="Plug you can use">2-pin latching housing (Molex SL), pin 1 ground, pin 2 signal. The 3-pin Dupont housing does not fit.</td></tr>
-    <tr><td data-label="Label"><code>LED2a to LED4a</code></td><td data-label="Cable">Camera lamps</td><td data-label="Board socket"><code>J8</code>, <code>J9</code>, <code>J10</code>, in any order</td><td data-label="Plug you can use">2-pin Dupont, 2.54 mm (0.1 in). Red to <code>+V</code> on the square pad.</td></tr>
+    <tr><td data-label="Label"><code>LED2a to LED4a</code></td><td data-label="Cable">Camera lamps</td><td data-label="Board socket"><code>J8</code>, <code>J9</code>, <code>J10</code>, in any order</td><td data-label="Plug you can use">2-pin Dupont, 2.54 mm (0.1 in), red to <code>+V</code> on the square pad. Or a JST-XA 2-pin on the white socket beside each port (<code>J11</code>, <code>J15</code>, <code>J14</code>), pin 1 is +24 V. Fit one or the other: both sockets are the same output.</td></tr>
     <tr><td data-label="Label"><code>RIB1</code></td><td data-label="Cable">Ribbon to the first layer board</td><td data-label="Board socket"><code>J17</code></td><td data-label="Plug you can use">16-pin IDC, keyed.</td></tr>
   </tbody>
 </table>

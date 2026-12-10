@@ -66,7 +66,7 @@ A card at the top of the right-hand column appears while the state is **Standby*
 Three tiles show the channels live: **C-channel 2**, **C-channel 3** and **Classification channel**. Their buttons are:
 
 <ul class="bulleted-list">
-  <li><strong>Annotations</strong> (tooltip <em>Hide annotations</em> or <em>Show annotations</em>): draws what perception found on each frame. Green boxes are pieces. The zones are tinted blue (drop), orange-red (exit) and magenta (precise), and the channel's edge is outlined in cyan. These are the colors <a href="{{ '/sorter/perception-debug/' | relative_url }}">Perception debug</a> explains. The choice is remembered per camera in this browser.</li>
+  <li><strong>Annotations</strong> (tooltip <em>Hide annotations</em> or <em>Show annotations</em>): draws what perception found on each frame. Green boxes are pieces, and the numbers on the boxes are track ids (<a href="{{ '/sorter/how-the-machine-decides/' | relative_url }}#the-numbers-on-the-dashboard">what they mean</a>). The zones are tinted blue (drop), orange-red (exit) and magenta (precise), and the channel's edge is outlined in cyan. These are the colors <a href="{{ '/sorter/perception-debug/' | relative_url }}">Perception debug</a> explains. The choice is remembered per camera in this browser.</li>
   <li><strong>Full screen</strong> enlarges the tile.</li>
   <li><strong>The turn control</strong> (a left arrow, an amount such as <strong>10°</strong>, a right arrow): see below.</li>
   <li><strong>Shake</strong>: see below.</li>

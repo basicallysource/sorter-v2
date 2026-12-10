@@ -28,7 +28,7 @@ Pieces ride a band at the rim of the rotor, the **ring**, and always travel the 
   <li><strong>Exit (red):</strong> the opening in the wall where pieces leave. On C-channel 2 and 3 a piece here is pushed onto the next channel in small steps, but only when that channel can take it, and otherwise the channel waits. On C4 the channel turns the piece off the exit into the chute.</li>
 </ul>
 
-C-channel 2 can push when C-channel 3's drop zone is empty. C-channel 3 can push when C4 is ready for a piece. <a href="{{ '/sorter/feeder-simple-pulse/' | relative_url }}">Feeder simple pulse</a> has the settings for these pushes.
+C-channel 2 can push when C-channel 3's drop zone is empty. C-channel 3 can push when C4 is ready for a piece. <a href="{{ '/sorter/feeder-simple-pulse/' | relative_url }}">Feeder simple pulse</a> has the settings for these pushes, and <a href="{{ '/sorter/how-the-machine-decides/' | relative_url }}">How the machine decides when to move</a> explains the rules behind them.
 
 A wider drop zone makes the channel before it wait more often. Fewer pieces arrive at once, and the channel is slower.
 

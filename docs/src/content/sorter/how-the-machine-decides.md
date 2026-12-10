@@ -8,7 +8,7 @@ owner: sorter
 slug: sorter-how-the-machine-decides
 kicker: SorterOS — Operate
 author: drautb
-lede: The rules that decide when each channel turns, when a piece falls onto the next channel, and when the chute moves. Use it to understand why the machine sits still or pauses, and which setting changes that.
+lede: The rules that decide when each channel turns, when a piece drops onto the next channel, and when the chute moves. Use it to find out why the machine is waiting, and which setting changes that.
 permalink: /sorter/how-the-machine-decides/
 warning: >-
   **AI-generated first draft.** Written from SorterOS's own source, not from
@@ -16,18 +16,18 @@ warning: >-
   a real run yet.
 ---
 
-Nothing on the machine runs on a timer. Each channel and the chute follow a small set of rules, and each rule asks two things: **where does the camera see the pieces**, and **can the next stage take one**. If the answer is no, that part waits. Most of the pauses you see are one of these rules waiting.
+The machine does not move its channels on a schedule. Each channel and the chute follow a few rules, and each rule asks two things: **where does the camera see the pieces**, and **can the next channel take one**. If the answer is no, that part waits. Most pauses you see are one of these rules waiting.
 
-The stages, in the order a piece passes through them:
+A piece passes through these parts, in this order:
 
 <ul class="bulleted-list">
-  <li><strong>C-channel 1 (C1):</strong> the hopper channel. No camera.</li>
+  <li><strong>C-channel 1 (C1):</strong> the bulk channel under the hopper. It has no camera.</li>
   <li><strong>C-channel 2 and 3 (C2, C3):</strong> the feeder channels. Each has a camera and zones.</li>
-  <li><strong>The classification channel (C4):</strong> photographs the piece and drops it into the chute.</li>
-  <li><strong>The chute:</strong> aims at a bin and a door opens for the piece.</li>
+  <li><strong>The classification channel (C4):</strong> photographs each piece so it can be identified, then drops it into the chute.</li>
+  <li><strong>The chute:</strong> turns to the right bin, and that bin's door opens for the piece.</li>
 </ul>
 
-The one rule behind all of it: **a stage only passes a piece on when the stage after it is ready.** So the line sets its own pace, working back from the chute. For what the zones are, see [Zones]({{ '/sorter/zones/' | relative_url }}).
+The rule behind all of it: **a channel only passes a piece on when the next one is ready.** So the whole line sets its pace from the chute backwards. The zones in the picture are explained on [Zones]({{ '/sorter/zones/' | relative_url }}).
 
 <figure class="harness-figure">
   <div class="diagram diagram-wide">
@@ -54,7 +54,7 @@ The one rule behind all of it: **a stage only passes a piece on when the stage a
 <g class="hz" tabindex="0" role="img" aria-label="C4 exit zone" data-tip="Exit zone: C4 turns until the piece ahead falls off here into the chute. It turns only once the new piece is photographed, the piece ahead is identified and the chute is aimed."><path class="z" d="M219.4 364.4 A72 72 0 0 1 252.1 372.2 L239.4 397.2 A44 44 0 0 0 219.4 392.4 Z" fill="#D01012" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
       <g class="hz" tabindex="0" role="img" aria-label="C1 hopper channel" data-tip="C1 has no camera and no zones. It turns in small pulses, and stops while a piece is in C2&#x27;s drop zone. If you set Most pieces on C2, it also stops while C2 holds that many."><circle class="z" cx="257.2" cy="87.2" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="257.2" y="89.2" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C1</text><text x="257.2" y="105.2" font-size="12" text-anchor="middle" fill="var(--muted)">hopper</text><text x="257.2" y="118.2" font-size="10" text-anchor="middle" fill="var(--muted)">highest</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C2 feeder channel" data-tip="C2 picks one of four cases each time its camera reports: push the piece at the exit, hold still at the exit, move a piece in the drop zone along, or do nothing when empty."><circle class="z" cx="441.7" cy="201.5" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="441.7" y="203.5" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C2</text><text x="441.7" y="219.5" font-size="12" text-anchor="middle" fill="var(--muted)">feeder</text></g>
-      <g class="hz" tabindex="0" role="img" aria-label="C3 feeder channel" data-tip="C3 follows the same four cases as C2. Its next stage is C4, so it pushes only when C4 says it is ready."><circle class="z" cx="435.4" cy="418.4" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="435.4" y="420.4" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C3</text><text x="435.4" y="436.4" font-size="12" text-anchor="middle" fill="var(--muted)">feeder</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="C3 feeder channel" data-tip="C3 follows the same four cases as C2. The channel after it is C4, so it pushes only when C4 says it is ready."><circle class="z" cx="435.4" cy="418.4" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="435.4" y="420.4" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C3</text><text x="435.4" y="436.4" font-size="12" text-anchor="middle" fill="var(--muted)">feeder</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C4 classification channel" data-tip="C4 turns one way and repeats three phases: waiting (photograph and identify), ejecting (turn until the piece ahead falls off the exit) and staging (turn until the drop zone is clear). It holds at most two pieces."><circle class="z" cx="219.4" cy="436.4" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="219.4" y="438.4" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C4</text><text x="219.4" y="454.4" font-size="12" text-anchor="middle" fill="var(--muted)">classify</text><text x="219.4" y="467.4" font-size="10" text-anchor="middle" fill="var(--muted)">lowest</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C1 to C2" data-tip="C1 pulses pieces into C2 while C2&#x27;s drop zone is empty."><line class="hl" x1="321.7" y1="127.4" x2="375.5" y2="160.3" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rm-arr)"/><line x1="321.7" y1="127.4" x2="375.5" y2="160.3" stroke="transparent" stroke-width="22"/><text x="362.3" y="125.7" font-size="11" text-anchor="middle" fill="var(--muted)">pulses</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C2 to C3" data-tip="C2 pushes a piece to C3 only when C3&#x27;s drop zone is empty, and C3 is under its limit if you set Most pieces on C3."><line class="hl" x1="439.6" y1="277.5" x2="437.6" y2="340.4" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rm-arr)"/><line x1="439.6" y1="277.5" x2="437.6" y2="340.4" stroke="transparent" stroke-width="22"/><text x="464.6" y="307.7" font-size="11" text-anchor="middle" fill="var(--muted)">if C3 drop</text><text x="464.6" y="319.7" font-size="11" text-anchor="middle" fill="var(--muted)">is empty</text></g>
@@ -90,27 +90,27 @@ The one rule behind all of it: **a stage only passes a piece on when the stage a
 
 ## C1: pulse unless C2 is busy
 
-C1 turns in small pulses. It stops while a piece is in C2's drop zone, and starts again once that zone is empty. If you set **Most pieces on C2**, it also stops while C2 holds that many. The default is no limit.
+C1 turns in short pulses. It stops while a piece is in C2's drop zone, and starts again when that zone is empty. If you set **Most pieces on C2**, it also stops while C2 holds that many pieces. By default there is no limit.
 
 ## C2 and C3: four cases
 
-Each time the camera reports, C2 and C3 each pick one of these:
+Each time the camera reports, C2 and C3 each do one of these:
 
 <ul class="bulleted-list">
-  <li><strong>A piece is in the exit zone and the next stage is ready:</strong> a small pulse, to push it off the edge.</li>
-  <li><strong>A piece is in the exit zone and the next stage is not ready:</strong> hold still. The piece waits at the edge.</li>
-  <li><strong>A piece is in the drop zone:</strong> a larger pulse, to move it along toward the exit. It never pushes a piece past the exit edge. The exit rule above does that.</li>
+  <li><strong>A piece is in the exit zone and the next channel is ready:</strong> a small pulse, to push the piece off.</li>
+  <li><strong>A piece is in the exit zone and the next channel is not ready:</strong> hold still. The piece waits at the exit.</li>
+  <li><strong>A piece is in the drop zone:</strong> a larger pulse, to move it toward the exit. The pulse stops short of the exit. The push rule above takes over from there.</li>
   <li><strong>The channel is empty:</strong> do nothing.</li>
 </ul>
 
 <figure class="harness-figure">
   <div class="diagram diagram-wide">
-    <svg viewBox="0 0 930 440" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Flow chart of the four moves C2 and C3 choose from each time the camera reports. A piece in the exit zone is pushed off if the next stage is ready, and held otherwise. Otherwise a piece in the drop zone is moved along. Otherwise, in greedy mode, a piece anywhere on the channel is moved along. Otherwise nothing happens." font-family="inherit">
+    <svg viewBox="0 0 930 440" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Flow chart of the four moves C2 and C3 choose from each time the camera reports. A piece in the exit zone is pushed off if the next channel is ready, and held otherwise. Otherwise a piece in the drop zone is moved along. Otherwise, in greedy mode, a piece anywhere on the channel is moved along. Otherwise nothing happens." font-family="inherit">
       <defs><marker id="fb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
       <style>.hz{cursor:help;outline:none}.hz:hover .hl,.hz:focus-visible .hl{stroke-width:2.5}.hz:focus-visible .hl{stroke-dasharray:4 3}</style>
       <g class="hz" tabindex="0" role="img" aria-label="Camera reports" data-tip="Each time the camera sends a new picture, C2 and C3 each make one choice from these four."><rect class="hl" x="20" y="150" width="130" height="46" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="85.0" y="169.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Camera</text><text x="85.0" y="184.5" font-size="13" text-anchor="middle" fill="var(--ink)">reports</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="Piece in exit zone?" data-tip="The exit zone, and the precise zone just before it, count as the exit."><polygon class="hl" points="270,133.0 345.0,173 270,213.0 195.0,173" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="270" y="170.0" font-size="12" text-anchor="middle" fill="var(--ink)">Piece in</text><text x="270" y="184.0" font-size="12" text-anchor="middle" fill="var(--ink)">exit zone?</text></g>
-      <g class="hz" tabindex="0" role="img" aria-label="Next stage ready?" data-tip="For C2: C3&#x27;s drop zone is empty (and C3 is under its piece limit, if set). For C3: C4 is waiting, stopped and has an empty drop zone. The exit must also not be inside its hold after a fall."><polygon class="hl" points="480,32.0 560.0,72 480,112.0 400.0,72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="480" y="69.0" font-size="12" text-anchor="middle" fill="var(--ink)">Next stage</text><text x="480" y="83.0" font-size="12" text-anchor="middle" fill="var(--ink)">ready?</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Next channel ready?" data-tip="For C2: C3&#x27;s drop zone is empty (and C3 is under its piece limit, if set). For C3: C4 is waiting, stopped and has an empty drop zone. The exit must also not be inside its hold after a fall."><polygon class="hl" points="480,32.0 560.0,72 480,112.0 400.0,72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="480" y="69.0" font-size="12" text-anchor="middle" fill="var(--ink)">Next channel</text><text x="480" y="83.0" font-size="12" text-anchor="middle" fill="var(--ink)">ready?</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="Push it off (small pulse)" data-tip="A small pulse toward the exit, repeated until the piece falls. If the next piece is close behind, the channel shakes the piece loose instead of pushing both."><rect class="hl" x="700" y="22" width="210" height="42" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="805.0" y="39.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Push it off</text><text x="805.0" y="54.5" font-size="13" text-anchor="middle" fill="var(--ink)">(small pulse)</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="Hold still" data-tip="The piece waits at the edge. It is never pushed off into a busy next channel."><rect class="hl" x="700" y="126" width="210" height="42" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="805.0" y="151.0" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Hold still</text></g>
       <g><polygon class="hl" points="480,210.0 560.0,250 480,290.0 400.0,250" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="480" y="247.0" font-size="12" text-anchor="middle" fill="var(--ink)">Piece in</text><text x="480" y="261.0" font-size="12" text-anchor="middle" fill="var(--ink)">drop zone?</text></g>
@@ -140,34 +140,34 @@ Each time the camera reports, C2 and C3 each pick one of these:
   <figcaption>What C2 and C3 choose each time the camera reports. Hover over a box or a question for the detail. Not a timing diagram.</figcaption>
 </figure>
 
-**Greedy mode** is on by default for C2 and C3. A piece seen anywhere on the channel is moved toward the exit right away, instead of waiting until it has settled in the drop zone. The drop zone clears sooner, so the channel before it can feed sooner.
+**Greedy mode** is on by default for C2 and C3. A piece seen anywhere on the channel is moved toward the exit at once, instead of waiting until it is in the drop zone. The drop zone clears sooner, so the channel before can feed sooner.
 
-What "the next stage is ready" means:
-
-<ul class="bulleted-list">
-  <li><strong>For C2:</strong> C3's drop zone is empty, and C3 is not at its limit if you set <strong>Most pieces on C3</strong>.</li>
-  <li><strong>For C3:</strong> C4 says it is ready (see below).</li>
-</ul>
-
-Two more rules keep one piece at a time going over an exit:
+"The next channel is ready" means:
 
 <ul class="bulleted-list">
-  <li><strong>Hold after a fall:</strong> once the piece being pushed off has left, the exit pushes nothing for 1.5 seconds, so the next channel sees it land before another can follow. After 20 pieces the machine uses how long pieces really take to land instead, between 0.5 and 2.5 seconds.</li>
-  <li><strong>Next piece too close:</strong> if the piece in the opening has another close behind it, the channel shakes it loose (a little back, then forward again) rather than pushing both off together.</li>
+  <li><strong>For C2:</strong> C3's drop zone is empty, and C3 is under its limit if you set <strong>Most pieces on C3</strong>.</li>
+  <li><strong>For C3:</strong> C4 says it is ready. See <a href="#c4-wait-eject-stage">C4</a> below.</li>
 </ul>
 
-A piece that sits where its own channel cannot move it is handled separately. See [When the machine stops by itself](#when-the-machine-stops-by-itself).
+Two more rules make sure only one piece goes over an exit at a time:
 
-The settings are on [Feeder simple pulse]({{ '/sorter/feeder-simple-pulse/' | relative_url }}).
+<ul class="bulleted-list">
+  <li><strong>Hold after a fall:</strong> when a piece has fallen off the exit, the exit pushes nothing for 1.5 seconds. The next channel can then see the piece land before another follows. Once the machine has seen 20 landings, it uses the time they really took instead, between 0.5 and 2.5 seconds.</li>
+  <li><strong>Next piece too close:</strong> if the piece at the exit has another close behind it, the channel shakes the first one loose (a little back, then forward again). Pushing would drop both.</li>
+</ul>
+
+A piece that does not move with its channel is a separate case. See [A piece does not leave](#a-piece-does-not-leave).
+
+The settings for these rules are on [Feeder simple pulse]({{ '/sorter/feeder-simple-pulse/' | relative_url }}).
 
 ## C4: wait, eject, stage
 
-C4 turns one way only. It holds up to two pieces: the one ahead (the **head**, being identified and aimed for, or about to leave) and the new one in the drop zone. It repeats three phases:
+C4 is a rotating platter that turns one way only. It holds up to two pieces: the **head**, which is the piece ahead (being identified, or waiting for the chute), and the new piece in the drop zone. It repeats three phases:
 
 <ol class="numbered-steps">
-  <li><strong>Waiting.</strong> The platter is still. It photographs the piece in the drop zone, sends the pictures to be identified, and hands the head to the chute so the chute can aim while this happens. This is the only phase where C4 accepts a new piece: it tells C3 it is ready only while it is waiting, stopped, and the drop zone is empty.</li>
-  <li><strong>Ejecting.</strong> Once the new piece has been photographed and the head is identified and the chute is aimed, the platter turns until the head falls off the exit. The same turn also moves the new piece out of the drop zone. The head counts as ejected when the camera has lost it for about a third of a second.</li>
-  <li><strong>Staging.</strong> The platter keeps turning until the drop zone is clear, then goes back to waiting.</li>
+  <li><strong>Waiting.</strong> The platter is still. C4 photographs the piece in the drop zone and sends the pictures to be identified. At the same time it hands the head to the chute, so the chute can aim. C4 only tells C3 it is ready while it is waiting, stopped, and its drop zone is empty.</li>
+  <li><strong>Ejecting.</strong> This starts once the new piece is photographed, the head is identified, and the chute is aimed. The platter turns until the head falls off the exit. The same turn moves the new piece out of the drop zone. The head counts as ejected when the camera has not seen it for about a third of a second.</li>
+  <li><strong>Staging.</strong> The platter keeps turning until the drop zone is clear. Then it goes back to waiting.</li>
 </ol>
 
 <figure class="harness-figure">
@@ -197,25 +197,25 @@ C4 turns one way only. It holds up to two pieces: the one ahead (the **head**, b
 Rules inside that cycle:
 
 <ul class="bulleted-list">
-  <li><strong>No head yet:</strong> the first piece is only staged, with nothing ejected.</li>
-  <li><strong>Nothing follows the head:</strong> after 12 seconds with no next piece, the head is ejected alone.</li>
-  <li><strong>A waiting piece never reaches the exit early.</strong> No turn brings a piece closer than 25 degrees to the exit, so it cannot fall into the bin the chute is aimed at for another piece.</li>
-  <li><strong>Two pieces landing together</strong> (a double feed), or a piece the camera never saw land in the drop zone, are not identified. They go to the misc bin.</li>
-  <li><strong>A piece that does not fall</strong> (a tyre can grip the platter) is nudged off a few times.</li>
-  <li><strong>Timeouts:</strong> ejecting and staging each give up after 15 seconds and carry on.</li>
+  <li><strong>No head yet:</strong> the first piece is only moved out of the drop zone. Nothing is ejected.</li>
+  <li><strong>No next piece:</strong> if none arrives for 12 seconds, the head is ejected on its own.</li>
+  <li><strong>A waiting piece is kept back from the exit.</strong> No turn brings it closer than 25 degrees to the exit. Otherwise it could fall into the bin the chute is aimed at for another piece.</li>
+  <li><strong>Two pieces landing together</strong> (a double feed), or a piece that was never seen landing in the drop zone, are not identified. They go to the misc bin.</li>
+  <li><strong>A piece that does not fall off</strong> (a tyre can grip the platter) is pushed off again, a few times.</li>
+  <li><strong>Timeouts:</strong> ejecting and staging each give up after 15 seconds, and the cycle carries on.</li>
 </ul>
 
-The settings are on [Tuning]({{ '/sorter/tuning/' | relative_url }}).
+The settings for C4 are on [Tuning]({{ '/sorter/tuning/' | relative_url }}).
 
 ## The chute: four states
 
-The chute works one piece at a time, and moves while C4 is photographing the next one:
+The chute handles one piece at a time. It moves while C4 photographs the next piece.
 
 <ol class="numbered-steps">
-  <li><strong>Idle.</strong> It waits for C4 to hand it the head.</li>
-  <li><strong>Positioning.</strong> It picks the bin from the sorting profile: unknown or unidentified pieces go to misc, a piece too big for any bin goes straight to the bottom bin with every door open. It opens the door for that bin's layer and turns to the bin. Every so often it also checks its position against the home switch, which adds a short pause.</li>
-  <li><strong>Ready.</strong> It tells C4 the chute is aimed, and waits for the piece to fall. C4 will not eject the head before this.</li>
-  <li><strong>Sending.</strong> After the drop it waits 2 seconds for the chute to settle, counts the piece as sorted, then goes back to idle and opens the gate for the next piece.</li>
+  <li><strong>Idle.</strong> The chute waits for C4 to hand it the head.</li>
+  <li><strong>Positioning.</strong> The chute picks a bin from the sorting profile. An unidentified piece goes to misc. A piece too big for any bin goes to the bottom bucket, with every door open. For the chosen bin, the chute opens that layer's door and turns to the bin. Every so often it also checks its position against the home switch, which adds a short pause.</li>
+  <li><strong>Ready.</strong> The chute tells C4 it is aimed, and waits for the piece to fall. C4 will not eject the head before this.</li>
+  <li><strong>Sending.</strong> After the drop, the chute waits 2 seconds to settle and counts the piece as sorted. Then it goes back to idle, ready for the next piece.</li>
 </ol>
 
 <figure class="harness-figure">
@@ -242,37 +242,37 @@ The chute works one piece at a time, and moves while C4 is photographing the nex
   <figcaption>The chute's four states. Hover over a state for what it does. The chute aims while C4 photographs the next piece.</figcaption>
 </figure>
 
-The feeder keeps running while the chute moves. Nothing the feeder does can put a piece into the chute. Only C4's eject does.
+The feeder keeps running while the chute moves. Only C4 can put a piece into the chute.
 
 ## One piece, start to finish
 
 <ol class="numbered-steps">
   <li>C1 pulses pieces into C2 while C2's drop zone is empty.</li>
   <li>C2 moves a piece to its exit, and pushes it onto C3 when C3's drop zone is empty.</li>
-  <li>C3 does the same toward C4, once C4 is waiting with its drop zone empty.</li>
-  <li>The piece lands in C4's drop zone. C4 photographs it and identifies it.</li>
-  <li>The platter turns the piece to the holding area. The piece ahead, if there is one, has the chute aimed for it and falls off the exit.</li>
-  <li>The chute is aimed for this piece in turn, C4 ejects it, and the chute counts it as sorted.</li>
+  <li>C3 does the same toward C4, once C4 is waiting with an empty drop zone.</li>
+  <li>The piece lands in C4's drop zone. C4 photographs it and sends the pictures to be identified.</li>
+  <li>The platter turns the piece to the holding area. The piece ahead of it, if there is one, falls off the exit into the chute, which is already aimed for it.</li>
+  <li>The chute then aims for this piece. C4 ejects it, and the chute counts it as sorted.</li>
 </ol>
 
 ## How pieces are followed
 
-**No single id follows a piece from C1 to the chute.** The machine uses three different kinds of identity, and each answers a different question.
+**No single id follows a piece from C1 to the chute.** The machine uses three kinds of identity. Each answers a different question.
 
 <ul class="bulleted-list">
-  <li><strong>Track id: which box is this, on this channel.</strong> C2, C3 and C4 each have a camera and their own tracker. It gives every piece box an id and keeps it from frame to frame, through brief detector misses. The same piece has a different track id on each channel, so a track id means nothing outside its channel. C1 has no camera, so nothing is tracked there. The tracker is chosen on <a href="{{ '/sorter/tuning/' | relative_url }}#object-tracker">Tuning</a>. The default, <strong>Ordered + Color</strong>, relies on pieces never passing each other on a one-way ring: it lines the boxes in each frame up with the pieces it is following, in travel order, and uses colour and size only to break ties.</li>
-  <li><strong>Piece id: which piece is this, overall.</strong> The record that follows a piece to its bin. It is made on C4, when a piece lands in the drop zone and is photographed. It carries the pictures, the identification, the bin and any problems, and it is what the chute is handed. This is the id in the address of the <a href="{{ '/sorter/tracked-piece/' | relative_url }}">piece page</a>. A box that is tracked but never photographed, such as a one-frame blip, has a track id and no piece id.</li>
-  <li><strong>Picture links: which earlier pictures show this piece.</strong> C2 and C3 keep pictures of the pieces they carry, with the time, the channel, the zone and the distance to the exit. After a piece is identified on C4, the machine looks for earlier pictures that probably show it. This is a guess made from timing and position. The best candidates are the C3 pictures taken near its exit, a few seconds before the piece reached C4. C2 pictures score low. The optional <a href="{{ '/sorter/tuning/' | relative_url }}#piece-link-experimental">piece-link model</a> can re-rank them. They appear on the piece page under <strong>Other channels</strong>. Pictures it is confident about can be added to the identification request, only when the model is on.</li>
+  <li><strong>Track id: which box is this, on this channel.</strong> C2, C3 and C4 each have a camera and their own tracker. The tracker gives each piece's box an id and keeps it from frame to frame, even if the detector misses the piece briefly. The same piece has a different track id on each channel, so a track id means nothing outside its channel. C1 has no camera, so nothing is tracked there. You choose the tracker on <a href="{{ '/sorter/tuning/' | relative_url }}#object-tracker">Tuning</a>. The default, <strong>Ordered + Color</strong>, relies on pieces never passing each other on a one-way ring. It matches the boxes in each frame to the pieces it is following, in travel order. Color and size only break ties.</li>
+  <li><strong>Piece id: which piece is this, overall.</strong> This is the record that follows a piece to its bin. C4 makes it when a piece lands in the drop zone and is photographed. It holds the pictures, the identification, the bin and any problems, and it is what the chute is handed. It is the id on the <a href="{{ '/sorter/tracked-piece/' | relative_url }}">piece page</a>. A box that is tracked but never photographed, such as a one-frame false detection, has a track id and no piece id.</li>
+  <li><strong>Picture links: which earlier pictures show this piece.</strong> C2 and C3 keep pictures of the pieces they carry, with the time, channel, zone and distance to the exit. After C4 identifies a piece, the machine looks for earlier pictures that probably show it. This is a guess from timing and position. The likeliest are the C3 pictures taken near its exit, a few seconds before the piece reached C4. C2 pictures score lower. The optional <a href="{{ '/sorter/tuning/' | relative_url }}#piece-link-experimental">piece-link model</a> can re-rank them. They appear on the piece page under <strong>Other channels</strong>. Only with the model on can the pictures it is sure of be added to the identification request.</li>
 </ul>
 
-The feeder never needs to know which piece is which. C2 and C3 decide from zones alone: is there a piece in the drop zone, in the exit zone, anywhere. They use track ids only to follow a piece they are acting on: to tell when the piece they pushed off has gone, and to notice a piece that does not move with its channel.
+The feeder never needs to know which piece is which. C2 and C3 decide from zones alone: is there a piece in the drop zone, in the exit zone, or anywhere on the channel. They use track ids only for two things: to tell when the piece they pushed off has gone, and to notice a piece that does not move with its channel.
 
 ### How a hand-off is detected
 
 <ul class="bulleted-list">
-  <li><strong>C2 or C3 to the next channel.</strong> The channel remembers the track id of the piece it is pushing off the exit. When that id has been gone for 0.15 seconds, the piece has fallen, and the exit holds as described above. A piece with no id counts as fallen when the exit zone is empty. The next channel is not told which piece is coming. A new box in its drop zone is the arrival. The machine also times how long each fall takes to land (it matches a landing within 4 seconds of a fall), and uses that for the hold once 20 landings are known.</li>
-  <li><strong>C3 to C4.</strong> The same, plus one more step: a new track in C4's drop zone, photographed while the platter is still, is what creates the piece record. Nothing is carried over from C3's track.</li>
-  <li><strong>C4 to the chute.</strong> The chute is handed the piece record, not an image. It holds it as the piece it is aimed for. C4 counts the piece as ejected when its track id has been gone for about a third of a second. At that point the record moves to the chute's drop slot, and the chute counts it as sorted after it settles.</li>
+  <li><strong>C2 or C3 to the next channel.</strong> The channel remembers the track id of the piece it is pushing off the exit. When that id has been gone for 0.15 seconds, the piece has fallen, and the exit holds as described above. A piece with no id counts as fallen when the exit zone is empty. The next channel is not told which piece is coming. A new box in its drop zone is the arrival. The machine also times each fall until the piece lands, counting a landing within 4 seconds. It uses these times for the hold once it has 20.</li>
+  <li><strong>C3 to C4.</strong> The same, with one more step. A new track in C4's drop zone, photographed while the platter is still, creates the piece record. Nothing is carried over from C3's track.</li>
+  <li><strong>C4 to the chute.</strong> The chute is handed the piece record, not a picture, and aims for that piece. C4 counts the piece as ejected when its track id has been gone for about a third of a second. The record then passes to the chute, which counts the piece as sorted once it settles.</li>
 </ul>
 
 <figure class="harness-figure">
@@ -316,15 +316,15 @@ The feeder never needs to know which piece is which. C2 and C3 decide from zones
 ### How lost pieces are treated, channel by channel
 
 <ul class="bulleted-list">
-  <li><strong>C1.</strong> Nothing can be lost, because nothing is seen. A piece only counts once C2's camera sees it.</li>
-  <li><strong>C2 and C3.</strong> A lost track costs little here, because no piece record exists yet. A brief miss is bridged by the tracker (by default it keeps a track for 1.5 seconds without a box) and by the drop zone staying occupied for half a second. A piece in an unseen arc is remembered by order, not by id: pieces keep their order on a rotor, so the next box to appear at the end of the arc is the oldest piece expected there. A piece that never appears is given up. The last pictures of a track are stored when it ends, because they tie the piece to its arrival on the next channel.</li>
-  <li><strong>C4.</strong> A loss matters here, because the piece record and its photos hang on the track id. If a track is not seen for 0.7 seconds, the machine waits for a new track to appear at the same place, and gives the record to it: its photos, identification and place in the queue. Two ids closer than 8 degrees are treated as one piece. If nothing picks the piece up within 2 seconds it is <em>Lost by the camera</em>, as described under <a href="#when-something-goes-wrong">When something goes wrong</a>.</li>
+  <li><strong>C1.</strong> Nothing can be lost, because C1 has no camera. A piece only counts once C2's camera sees it.</li>
+  <li><strong>C2 and C3.</strong> Losing a track costs little here, because no piece record exists yet. Two things bridge a brief miss. The tracker keeps a track for 1.5 seconds without a box, by default. And a drop zone that has seen a piece stays occupied for half a second. A piece in an unseen arc is remembered by order, not by id. Pieces keep their order on a rotor, so the next box to appear at the end of the arc is the oldest piece expected there. A piece that never appears is given up. When a track ends, its last pictures are stored, because they tie the piece to its arrival on the next channel.</li>
+  <li><strong>C4.</strong> A loss matters here, because the piece record hangs on the track id. If a track is not seen for 0.7 seconds, the machine waits for a new track to appear at the same place. It then gives that track the record, with its photos, identification and place in the queue. Two ids closer than 8 degrees count as one piece. If no new track picks the piece up within 2 seconds, it is <em>Lost by the camera</em>. See <a href="#a-piece-goes-out-of-view">A piece goes out of view</a>.</li>
   <li><strong>The chute.</strong> It only knows the record it was handed. If C4 loses that piece before it is ejected, the record is withdrawn and the chute goes back to idle.</li>
 </ul>
 
 ### The numbers on the dashboard
 
-With **Annotations** on, the camera views on the [dashboard]({{ '/sorter/dashboard/' | relative_url }}) draw the boxes the machine found. The numbers on them are track ids.
+With **Annotations** on, the camera views on the [dashboard]({{ '/sorter/dashboard/' | relative_url }}) draw the boxes the machine found. The numbers on the boxes are track ids.
 
 <figure class="harness-figure">
   <div class="diagram diagram-wide">
@@ -359,85 +359,85 @@ With **Annotations** on, the camera views on the [dashboard]({{ '/sorter/dashboa
 
 <ul class="bulleted-list">
   <li><strong>A track id belongs to one channel.</strong> The same piece has a different number on C3 and on C4, and neither is the piece id on the <a href="{{ '/sorter/tracked-piece/' | relative_url }}">piece page</a>.</li>
-  <li><strong>A number can change.</strong> If the tracker loses a piece and finds it again, it may be under a new id. On C4 the machine hands the piece record over to the new id when it can.</li>
+  <li><strong>A number can change.</strong> If the tracker loses a piece and finds it again, the piece may have a new id. On C4 the machine moves the piece record to the new id when it can.</li>
 </ul>
 
 
 ## Why is it waiting?
 
 <ul class="bulleted-list">
-  <li><strong>C2 or C3 has a piece at its exit and does not move:</strong> the next stage is not ready. For C2, C3's drop zone has a piece. For C3, C4 is turning or has a piece in its drop zone. Or the hold after a fall is still running.</li>
+  <li><strong>C2 or C3 has a piece at its exit and does not push it:</strong> the next channel is not ready. For C2, that means C3's drop zone has a piece. For C3, it means C4 is turning or has a piece in its drop zone. Or the hold after a fall is still running.</li>
   <li><strong>C4 has a piece in its drop zone and does not turn:</strong> it is still photographing the piece, or the head is not identified yet, or the chute is not aimed for the head yet.</li>
-  <li><strong>The chute moves while everything else is still:</strong> normal. It aims while C4 photographs.</li>
+  <li><strong>The chute moves while everything else is still:</strong> this is normal. The chute aims while C4 photographs.</li>
   <li><strong>Pieces arrive slowly:</strong> a wide drop zone makes the channel before it wait more often. See <a href="{{ '/sorter/zones/' | relative_url }}">Zones</a>.</li>
-  <li><strong>Everything has stopped and the dashboard shows a card:</strong> an incident. See below.</li>
+  <li><strong>Everything has stopped and the dashboard shows a card:</strong> an incident is open. See <a href="#when-the-machine-stops-by-itself">below</a>.</li>
 </ul>
 
 ## When something goes wrong
 
-The machine never guesses a bin for a piece it is unsure of. It sends the piece to the misc bin and writes a note on the piece's page, under [Problems]({{ '/sorter/tracked-piece/' | relative_url }}#problems). The names in italics below are the ones you will see there.
+The machine does not guess a bin for a piece it is unsure of. It sends the piece to the misc bin and adds a note to the piece's page, under [Problems]({{ '/sorter/tracked-piece/' | relative_url }}#problems). The names in italics below are the names of those notes.
 
 ### Identification fails
 
 <ul class="bulleted-list">
-  <li><strong>No answer in time.</strong> The pictures are sent, and if nothing comes back within the <strong>Classify timeout</strong> (30 seconds by default), the piece goes to misc as <em>Identification failed</em>. C4 does not hand a piece to the chute before it has an answer or a timeout, so a slow answer holds the cycle: the platter does not turn, and once the next piece has landed, C3 waits behind it.</li>
-  <li><strong>The request fails.</strong> A network error gives <em>Identification failed</em> and misc.</li>
-  <li><strong>Nothing matches.</strong> There was no usable picture of the piece, or the request worked and found no part. The piece goes to misc as unknown or not found. There is no problem note, because nothing broke.</li>
+  <li><strong>No answer in time.</strong> If nothing comes back within the <strong>Classify timeout</strong> (30 seconds by default), the piece goes to misc with the note <em>Identification failed</em>. C4 does not hand a piece to the chute until it has an answer or the timeout passes. A slow answer therefore holds the cycle: the platter does not turn, and once the next piece has landed, C3 waits behind it.</li>
+  <li><strong>The request fails.</strong> A network error gives the same note, <em>Identification failed</em>, and misc.</li>
+  <li><strong>Nothing matches.</strong> There was no usable picture of the piece, or the request worked but found no part. The piece goes to misc as unknown or not found. There is no note, because nothing failed.</li>
   <li><strong>The color model does not answer.</strong> The piece is still sorted, using Brickognize's color. The note is <em>Color model didn't answer</em>.</li>
 </ul>
 
-The timeout is on [Tuning]({{ '/sorter/tuning/' | relative_url }}).
+You can change the timeout on [Tuning]({{ '/sorter/tuning/' | relative_url }}).
 
 ### A piece goes out of view
 
 <ul class="bulleted-list">
-  <li><strong>Part of C2's or C3's ring is outside the camera's picture.</strong> A piece vanishes where the unseen arc begins and reappears where it ends. The machine remembers it, keeps turning the channel, and never turns it so far that the piece could pass the staging zone unseen. It gives up on the piece if it has not reappeared a little past the end of the arc. This only works once you have set the <strong>Out of view</strong> angles, which are off by default. See <a href="{{ '/sorter/feeder-simple-pulse/' | relative_url }}#out-of-view">Feeder simple pulse</a>.</li>
-  <li><strong>The detector misses a piece for a frame or two.</strong> A drop zone that has seen a piece counts as occupied for half a second after the last sighting (<strong>Detection persistence</strong>), so the channel before it does not feed into a zone that is not really empty.</li>
-  <li><strong>C4 loses a piece.</strong> If the camera has not seen a piece for 0.7 seconds, the machine drops it. If a new id turns up at the same place within 2 seconds, the piece is handed over to it and carries on. If not, the piece is <em>Lost by the camera</em>: no bin counts it. If it was the piece the chute was aimed for, the chute is released so it does not wait for a drop that will not happen.</li>
-  <li><strong>C4 first sees a piece away from the drop zone.</strong> It was never photographed. After 4 seconds as the head of the queue it goes to misc as <em>Never photographed</em>, so it cannot block the channel.</li>
+  <li><strong>Part of C2's or C3's ring is outside the camera's picture.</strong> A piece disappears where that arc begins and reappears where it ends. The machine remembers the piece and keeps turning the channel, but never so far that the piece could slip past the staging zone unseen. If the piece has not reappeared a little past the end of the arc, the machine gives up on it. This only works once you have set the <strong>Out of view</strong> angles. They are not set by default. See <a href="{{ '/sorter/feeder-simple-pulse/' | relative_url }}#out-of-view">Feeder simple pulse</a>.</li>
+  <li><strong>The detector misses a piece for a frame or two.</strong> A drop zone stays occupied for half a second after the last sighting of a piece (<strong>Detection persistence</strong>). The channel before it then does not feed into a zone that is not really empty.</li>
+  <li><strong>C4 loses a piece.</strong> If the camera has not seen a piece for 0.7 seconds, the machine drops its track. If a new id turns up at the same place within 2 seconds, the piece moves to that id and carries on. If not, the piece is <em>Lost by the camera</em>, and no bin counts it. If the chute was aimed for that piece, the chute is released, so it does not wait for a drop that will not happen.</li>
+  <li><strong>C4 first sees a piece away from the drop zone.</strong> It was never photographed. If it is the head for 4 seconds, it goes to misc with the note <em>Never photographed</em>, so it cannot block the channel.</li>
 </ul>
 
 ### Several pieces at once
 
-C4 can only identify one piece at a time. Any of these makes every piece involved a double feed, which is not identified and goes to misc:
+C4 can only identify one piece at a time. Each of these makes every piece involved a double feed. Double-feed pieces are not identified and go to misc:
 
 <ul class="bulleted-list">
-  <li>Two boxes of similar size within 25 degrees of each other in the drop zone while the platter is still.</li>
+  <li>Two boxes of similar size within 25 degrees of each other in the drop zone, while the platter is still.</li>
   <li>The piece's box grows by more than half after it has settled, because a second piece landed against it.</li>
-  <li>While it is photographed, the detector keeps drawing the same separate boxes inside the piece's box.</li>
-  <li>A second piece lands while the platter is turning the first one off the drop zone. The note is <em>Second piece came in late</em>.</li>
-  <li>After it leaves the drop zone, a piece shows two separate boxes, or another piece appears beside it, and stays.</li>
+  <li>While the piece is photographed, the detector keeps drawing the same separate boxes inside its box.</li>
+  <li>A second piece lands while the platter is turning the first one out of the drop zone. The note is <em>Second piece came in late</em>.</li>
+  <li>After a piece leaves the drop zone, it shows two separate boxes, or another piece appears beside it and stays.</li>
 </ul>
 
-An assembly whose parts lie side by side can look like two pieces, and goes to misc too. No bin is right for it either.
+An assembly whose parts lie side by side can look like two pieces, so it also goes to misc. No bin is right for it anyway.
 
-If the machine loses a double-feed piece before it has been sent anywhere, the piece may still be riding the platter. For the next two ejects every door stays open, so it cannot fall into a sorted bin. The pieces that go to misc meanwhile get <em>Held for misc</em>.
+If the machine loses a double-feed piece before it has been sent anywhere, the piece may still be on the platter. For the next two ejects, every door stays open, so it cannot fall into a sorted bin. Pieces sent to misc in the meantime get the note <em>Held for misc</em>.
 
-Earlier in the line, two pieces that fall together from C2 or C3 are not an incident. The channel tries to prevent it: the hold after a fall, the shake at the exit, and the **Most pieces** limits on C2 and C3 (all on [Feeder simple pulse]({{ '/sorter/feeder-simple-pulse/' | relative_url }})). The pair then arrives on C4 and is caught there.
+Two pieces that fall together from C2 or C3 are not an incident. The feeder tries to prevent it with the hold after a fall, the shake at the exit, and the **Most pieces** limits on C2 and C3, all on [Feeder simple pulse]({{ '/sorter/feeder-simple-pulse/' | relative_url }}). If the pair still arrives on C4, it is caught there.
 
 ### A piece does not leave
 
 <ul class="bulleted-list">
-  <li><strong>It does not fall off C4's exit.</strong> If a piece counted as ejected is still at the exit a second later, the channel turns 15 degrees to push it off, up to three times (<em>Pushed off the exit</em>). If the turn meant to drop it takes more than 15 seconds, the piece is counted as dropped anyway (<em>Didn't fall</em>).</li>
-  <li><strong>It rides round and comes back</strong> (a tyre can grip the platter). If the same part in the same color is identified again soon after one was dropped, the second record is not counted, and the <em>piece circling</em> incident shakes it off.</li>
-  <li><strong>C4 stops making progress with a piece on it.</strong> After 30 seconds the channel turns up to two full turns with every door open. The pieces on it go to the bucket (<em>Swept off</em>). If it is still not clear, the <em>stuck</em> incident opens and waits for you.</li>
-  <li><strong>A piece is stuck where pieces land on C2 or C3.</strong> It holds back the channel above, and the <em>piece held</em> incident opens.</li>
-  <li><strong>Moving the pieces takes too long.</strong> Staging gives up after 15 seconds and the cycle goes on from waiting.</li>
-  <li><strong>No next piece comes</strong> (the feeder is empty or stalled). After 12 seconds the head is ejected alone, to its own bin.</li>
+  <li><strong>It does not fall off C4's exit.</strong> If a piece counted as ejected is still at the exit a second later, the platter turns 15 degrees to push it off, up to three times (<em>Pushed off the exit</em>). If the turn meant to drop it takes more than 15 seconds, the piece is counted as dropped anyway (<em>Didn't fall</em>).</li>
+  <li><strong>It rides round and comes back</strong> (a tyre can grip the platter). If the same part in the same color is identified again soon after one was dropped, the second record is not counted. The <em>piece circling</em> incident then tries to shake the piece off.</li>
+  <li><strong>C4 makes no progress with a piece on it.</strong> After 30 seconds, the platter turns up to two full turns with every door open. The pieces on it go to the bottom bucket (<em>Swept off</em>). If it is still not clear, the <em>stuck</em> incident opens and waits for you.</li>
+  <li><strong>A piece is stuck where pieces land on C2 or C3.</strong> It does not move with its channel and holds back the channel above. The <em>piece held</em> incident opens.</li>
+  <li><strong>Staging takes too long.</strong> It gives up after 15 seconds and the cycle carries on from waiting.</li>
+  <li><strong>No next piece comes</strong> (the feeder is empty or stalled). After 12 seconds, the head is ejected on its own, to its bin.</li>
 </ul>
 
 ### The chute and the bins
 
 <ul class="bulleted-list">
-  <li><strong>No bin for the piece.</strong> By default the piece goes to the bucket. If you set the incident to Manual, the machine holds until you assign a bin or send it to the bucket.</li>
-  <li><strong>The piece is too big for any bin, or for its bin's layer.</strong> Every door opens and it falls straight down to the bottom bin.</li>
+  <li><strong>No bin for the piece.</strong> By default the piece goes to the bottom bucket. If you set this incident to Manual, the machine holds until you assign a bin or send the piece to the bucket.</li>
+  <li><strong>The piece is too big for any bin, or for its bin's layer.</strong> Every door opens and the piece falls straight down to the bottom bucket.</li>
   <li><strong>A door does not answer.</strong> The chute tries the other layers. If none answers, the <em>bin doors not answering</em> incident opens and the machine pauses.</li>
-  <li><strong>The chute loses its position.</strong> A motor stall stops the machine with <em>chute needs homing</em>. Every so often the chute also finds its home switch to check for drift, and corrects it.</li>
-  <li><strong>The piece the chute is aimed for is lost before it drops.</strong> The chute goes back to idle and aims again for the next piece.</li>
+  <li><strong>The chute loses its position.</strong> After a motor stall, the machine stops with <em>chute needs homing</em>. Every so often the chute also finds its home switch to check for drift, and corrects it.</li>
+  <li><strong>The piece the chute is aimed for is lost before it drops.</strong> The chute goes back to idle, then aims for the next piece.</li>
 </ul>
 
 ## When the machine stops by itself
 
-The cases above, such as a stuck piece on C4 or a piece held on C2 or C3, open an incident and hold the machine until they are cleared or handled. Two more hold it on their own: a motor stall (check the named motor turns freely, then press **Done**) and a chute that has lost its position (press **Home chute**).
+Some of the cases above, such as a stuck piece on C4 or a held piece on C2 or C3, open an incident. The machine holds until the incident is cleared or handled. Two more things hold it: a motor stall (check that the motor turns freely, then press **Done**) and a chute that has lost its position (press **Home chute**).
 
-What each incident does, and whether the machine tries to fix it itself, is under [Incident handling]({{ '/sorter/incident-handling/' | relative_url }}).
+[Incident handling]({{ '/sorter/incident-handling/' | relative_url }}) says what each incident does, and whether the machine tries to fix it itself.

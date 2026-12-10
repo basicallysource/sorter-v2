@@ -31,7 +31,7 @@ The defaults suit a stock machine. Change a setting when you can name the sympto
 
 ## Classification channel
 
-This page tunes the rev01 state machine that runs the classification channel (C4): how it turns the platter, photographs a piece at rest, sends the pictures to be classified, and shakes a piece loose if it sticks. The page title is **Classification channel tuning**. Changes apply to the next piece.
+This page tunes the rev01 state machine that runs the classification channel (C4): how it turns the platter, photographs a piece at rest, sends the pictures to be classified, and shakes a piece loose if it sticks. The page title is **Classification channel tuning**. Changes apply to the next piece. [How the machine decides when to move]({{ '/sorter/how-the-machine-decides/' | relative_url }}#c4-wait-eject-stage) describes the cycle these settings tune.
 
 It moves the classification platter. A faster speed moves pieces faster but can fling light pieces, and the discharge and jitter settings decide how the platter is driven when a piece will not drop. The page does not check values against a range, so change one setting at a time and watch the next few pieces.
 
@@ -108,7 +108,7 @@ The labels and explanations of these three rows say they belong to a fallback pa
 
 ## Object tracker
 
-The tracker gives each piece on the classification channel one id from frame to frame, so a piece keeps its id through brief detector dropouts. Open **Object tracker** under **Tuning**. Changes apply within about a second.
+The tracker gives each piece on the classification channel one id from frame to frame, so a piece keeps its id through brief detector dropouts. Open **Object tracker** under **Tuning**. Changes apply within about a second. A track id belongs to one channel only. [How pieces are followed]({{ '/sorter/how-the-machine-decides/' | relative_url }}#how-pieces-are-followed) explains how the machine links a piece across channels.
 
 <div class="img-placeholder">Screenshot of the Object tracker page with the Tracker panel, the Presets panel and the first parameter sections.</div>
 

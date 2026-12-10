@@ -18,7 +18,7 @@ warning: >-
 
 An **incident** is the machine noticing something it cannot sort past on its own. Only one can be open at a time, and the machine holds while it is open. **Settings**, then **Incidents** (under **Helpers**) sets, for each kind of incident, whether the machine raises it, and who deals with it.
 
-Which kinds exist and what triggers them is also listed in the [happy path and incident inventory]({{ '/sorter/happy-path-incident-inventory/' | relative_url }}). Past incidents are in the Incidents view of [Records]({{ '/sorter/records/' | relative_url }}#incidents).
+Which kinds exist and what triggers them is also listed in the [happy path and incident inventory]({{ '/sorter/happy-path-incident-inventory/' | relative_url }}). Past incidents are in the Incidents view of [Records]({{ '/sorter/records/' | relative_url }}#incidents). [When something goes wrong]({{ '/sorter/how-the-machine-decides/' | relative_url }}#when-something-goes-wrong) describes what the machine does in each case before an incident opens.
 
 <div class="img-placeholder">Screenshot of Settings > Incidents with the five rows, each with its Off, Manual and Automatic control.</div>
 

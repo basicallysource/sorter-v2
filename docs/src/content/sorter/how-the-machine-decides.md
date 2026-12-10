@@ -170,6 +170,35 @@ The feeder keeps running while the chute moves. Nothing the feeder does can put 
   <li>The chute is aimed for this piece in turn, C4 ejects it, and the chute counts it as sorted.</li>
 </ol>
 
+## How pieces are followed
+
+**No single id follows a piece from C1 to the chute.** The machine uses three different kinds of identity, and each answers a different question.
+
+<ul class="bulleted-list">
+  <li><strong>Track id: which box is this, on this channel.</strong> C2, C3 and C4 each have a camera and their own tracker. It gives every piece box an id and keeps it from frame to frame, through brief detector misses. The same piece has a different track id on each channel, so a track id means nothing outside its channel. C1 has no camera, so nothing is tracked there. The tracker is chosen on <a href="{{ '/sorter/tuning/' | relative_url }}#object-tracker">Tuning</a>. The default, <strong>Ordered + Color</strong>, relies on pieces never passing each other on a one-way ring: it lines the boxes in each frame up with the pieces it is following, in travel order, and uses colour and size only to break ties.</li>
+  <li><strong>Piece id: which piece is this, overall.</strong> The record that follows a piece to its bin. It is made on C4, when a piece lands in the drop zone and is photographed. It carries the pictures, the identification, the bin and any problems, and it is what the chute is handed. This is the id in the address of the <a href="{{ '/sorter/tracked-piece/' | relative_url }}">piece page</a>. A box that is tracked but never photographed, such as a one-frame blip, has a track id and no piece id.</li>
+  <li><strong>Picture links: which earlier pictures show this piece.</strong> C2 and C3 keep pictures of the pieces they carry, with the time, the channel, the zone and the distance to the exit. After a piece is identified on C4, the machine looks for earlier pictures that probably show it. This is a guess made from timing and position. The best candidates are the C3 pictures taken near its exit, a few seconds before the piece reached C4. C2 pictures score low. The optional <a href="{{ '/sorter/tuning/' | relative_url }}#piece-link-experimental">piece-link model</a> can re-rank them. They appear on the piece page under <strong>Other channels</strong>. Pictures it is confident about can be added to the identification request, only when the model is on.</li>
+</ul>
+
+The feeder never needs to know which piece is which. C2 and C3 decide from zones alone: is there a piece in the drop zone, in the exit zone, anywhere. They use track ids only to follow a piece they are acting on: to tell when the piece they pushed off has gone, and to notice a piece that does not move with its channel.
+
+### How a hand-off is detected
+
+<ul class="bulleted-list">
+  <li><strong>C2 or C3 to the next channel.</strong> The channel remembers the track id of the piece it is pushing off the exit. When that id has been gone for 0.15 seconds, the piece has fallen, and the exit holds as described above. A piece with no id counts as fallen when the exit zone is empty. The next channel is not told which piece is coming. A new box in its drop zone is the arrival. The machine also times how long each fall takes to land (it matches a landing within 4 seconds of a fall), and uses that for the hold once 20 landings are known.</li>
+  <li><strong>C3 to C4.</strong> The same, plus one more step: a new track in C4's drop zone, photographed while the platter is still, is what creates the piece record. Nothing is carried over from C3's track.</li>
+  <li><strong>C4 to the chute.</strong> The chute is handed the piece record, not an image. It holds it as the piece it is aimed for. C4 counts the piece as ejected when its track id has been gone for about a third of a second. At that point the record moves to the chute's drop slot, and the chute counts it as sorted after it settles.</li>
+</ul>
+
+### How lost pieces are treated, channel by channel
+
+<ul class="bulleted-list">
+  <li><strong>C1.</strong> Nothing can be lost, because nothing is seen. A piece only counts once C2's camera sees it.</li>
+  <li><strong>C2 and C3.</strong> A lost track costs little here, because no piece record exists yet. A brief miss is bridged by the tracker (by default it keeps a track for 1.5 seconds without a box) and by the drop zone staying occupied for half a second. A piece in an unseen arc is remembered by order, not by id: pieces keep their order on a rotor, so the next box to appear at the end of the arc is the oldest piece expected there. A piece that never appears is given up. The last pictures of a track are stored when it ends, because they tie the piece to its arrival on the next channel.</li>
+  <li><strong>C4.</strong> A loss matters here, because the piece record and its photos hang on the track id. If a track is not seen for 0.7 seconds, the machine waits for a new track to appear at the same place, and gives the record to it: its photos, identification and place in the queue. Two ids closer than 8 degrees are treated as one piece. If nothing picks the piece up within 2 seconds it is <em>Lost by the camera</em>, as described under <a href="#when-something-goes-wrong">When something goes wrong</a>.</li>
+  <li><strong>The chute.</strong> It only knows the record it was handed. If C4 loses that piece before it is ejected, the record is withdrawn and the chute goes back to idle.</li>
+</ul>
+
 ## Why is it waiting?
 
 <ul class="bulleted-list">

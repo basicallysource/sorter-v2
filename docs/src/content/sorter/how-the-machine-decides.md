@@ -103,6 +103,43 @@ Each time the camera reports, C2 and C3 each pick one of these:
   <li><strong>The channel is empty:</strong> do nothing.</li>
 </ul>
 
+<figure class="harness-figure">
+  <div class="diagram diagram-wide">
+    <svg viewBox="0 0 930 440" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Flow chart of the four moves C2 and C3 choose from each time the camera reports. A piece in the exit zone is pushed off if the next stage is ready, and held otherwise. Otherwise a piece in the drop zone is moved along. Otherwise, in greedy mode, a piece anywhere on the channel is moved along. Otherwise nothing happens." font-family="inherit">
+      <defs><marker id="fb-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+      <style>.hz{cursor:help;outline:none}.hz:hover .hl,.hz:focus-visible .hl{stroke-width:2.5}.hz:focus-visible .hl{stroke-dasharray:4 3}</style>
+      <g class="hz" tabindex="0" role="img" aria-label="Camera reports" data-tip="Each time the camera sends a new picture, C2 and C3 each make one choice from these four."><rect class="hl" x="20" y="150" width="130" height="46" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="85.0" y="169.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Camera</text><text x="85.0" y="184.5" font-size="13" text-anchor="middle" fill="var(--ink)">reports</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Piece in exit zone?" data-tip="The exit zone, and the precise zone just before it, count as the exit."><polygon class="hl" points="270,133.0 345.0,173 270,213.0 195.0,173" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="270" y="170.0" font-size="12" text-anchor="middle" fill="var(--ink)">Piece in</text><text x="270" y="184.0" font-size="12" text-anchor="middle" fill="var(--ink)">exit zone?</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Next stage ready?" data-tip="For C2: C3&#x27;s drop zone is empty (and C3 is under its piece limit, if set). For C3: C4 is waiting, stopped and has an empty drop zone. The exit must also not be inside its hold after a fall."><polygon class="hl" points="480,32.0 560.0,72 480,112.0 400.0,72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="480" y="69.0" font-size="12" text-anchor="middle" fill="var(--ink)">Next stage</text><text x="480" y="83.0" font-size="12" text-anchor="middle" fill="var(--ink)">ready?</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Push it off (small pulse)" data-tip="A small pulse toward the exit, repeated until the piece falls. If the next piece is close behind, the channel shakes the piece loose instead of pushing both."><rect class="hl" x="700" y="22" width="210" height="42" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="805.0" y="39.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Push it off</text><text x="805.0" y="54.5" font-size="13" text-anchor="middle" fill="var(--ink)">(small pulse)</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Hold still" data-tip="The piece waits at the edge. It is never pushed off into a busy next channel."><rect class="hl" x="700" y="126" width="210" height="42" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="805.0" y="151.0" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Hold still</text></g>
+      <g><polygon class="hl" points="480,210.0 560.0,250 480,290.0 400.0,250" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="480" y="247.0" font-size="12" text-anchor="middle" fill="var(--ink)">Piece in</text><text x="480" y="261.0" font-size="12" text-anchor="middle" fill="var(--ink)">drop zone?</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Move it along (larger pulse)" data-tip="A larger pulse toward the exit. It never pushes a piece past the exit&#x27;s near edge. The exit rule above does that."><rect class="hl" x="700" y="228" width="210" height="42" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="805.0" y="245.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Move it along</text><text x="805.0" y="260.5" font-size="13" text-anchor="middle" fill="var(--ink)">(larger pulse)</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Greedy, and a piece anywhere on the channel?" data-tip="Greedy mode is on by default for C2 and C3. A piece seen anywhere on the channel is moved toward the exit at once."><polygon class="hl" points="480,310.0 580.0,352 480,394.0 380.0,352" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="480" y="349.0" font-size="12" text-anchor="middle" fill="var(--ink)">Greedy, and a piece</text><text x="480" y="363.0" font-size="12" text-anchor="middle" fill="var(--ink)">anywhere on the channel?</text></g>
+      <g><rect class="hl" x="700" y="330" width="210" height="42" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="805.0" y="347.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Move it along</text><text x="805.0" y="362.5" font-size="13" text-anchor="middle" fill="var(--ink)">(greedy pulse)</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Do nothing" data-tip="The channel is empty, or greedy mode is off and no piece is in the drop zone yet."><rect class="hl" x="700" y="388" width="210" height="42" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="805.0" y="413.0" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Do nothing</text></g>
+      <path d="M150 173 H193" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <path d="M270 133 V72 H400" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="282.0" y="112.0" font-size="11" text-anchor="start" fill="var(--muted)">yes</text>
+      <path d="M560 72 H700 " fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="630.0" y="64.0" font-size="11" text-anchor="middle" fill="var(--muted)">yes</text>
+      <path d="M480 112 V147 H700" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="494.0" y="138.0" font-size="11" text-anchor="start" fill="var(--muted)">no</text>
+      <path d="M270 213 V250 H400" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="282.0" y="232.0" font-size="11" text-anchor="start" fill="var(--muted)">no</text>
+      <path d="M560 250 H700" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="630.0" y="242.0" font-size="11" text-anchor="middle" fill="var(--muted)">yes</text>
+      <path d="M480 290 V310" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="494.0" y="303.0" font-size="11" text-anchor="start" fill="var(--muted)">no</text>
+      <path d="M580 352 H700" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="640.0" y="344.0" font-size="11" text-anchor="middle" fill="var(--muted)">yes</text>
+      <path d="M480 394 V409 H700" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fb-a)"/>
+      <text x="494.0" y="405.0" font-size="11" text-anchor="start" fill="var(--muted)">no</text>
+    </svg>
+  </div>
+  <figcaption>What C2 and C3 choose each time the camera reports. Hover over a box or a question for the detail. Not a timing diagram.</figcaption>
+</figure>
+
 **Greedy mode** is on by default for C2 and C3. A piece seen anywhere on the channel is moved toward the exit right away, instead of waiting until it has settled in the drop zone. The drop zone clears sooner, so the channel before it can feed sooner.
 
 What "the next stage is ready" means:
@@ -133,6 +170,30 @@ C4 turns one way only. It holds up to two pieces: the one ahead (the **head**, b
   <li><strong>Staging.</strong> The platter keeps turning until the drop zone is clear, then goes back to waiting.</li>
 </ol>
 
+<figure class="harness-figure">
+  <div class="diagram diagram-wide">
+    <svg viewBox="0 0 930 360" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="State diagram of C4&#x27;s three phases. Waiting moves to ejecting when the new piece is photographed and the head piece is identified and aimed for. Ejecting moves to staging when the head&#x27;s track has been gone for a third of a second. Staging moves back to waiting when the drop zone is clear. With no head yet, waiting moves straight to staging." font-family="inherit">
+      <defs><marker id="fc-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+      <style>.hz{cursor:help;outline:none}.hz:hover .hl,.hz:focus-visible .hl{stroke-width:2.5}.hz:focus-visible .hl{stroke-dasharray:4 3}</style>
+      <g class="hz" tabindex="0" role="img" aria-label="Waiting platter still" data-tip="Photograph the piece in the drop zone, send the pictures to be identified, and hand the head to the chute so it can aim. The only phase where C4 tells C3 it is ready, and only while the drop zone is empty."><rect class="hl" x="30" y="150" width="170" height="70" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="115.0" y="181.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Waiting</text><text x="115.0" y="196.5" font-size="13" text-anchor="middle" fill="var(--ink)">platter still</text><text x="115.0" y="236" font-size="11" text-anchor="middle" fill="var(--muted)">Tells C3 &#x27;ready&#x27; while</text><text x="115.0" y="250" font-size="11" text-anchor="middle" fill="var(--muted)">the drop zone is empty</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Ejecting platter turning" data-tip="One turn drops the head off the exit and moves the new piece out of the drop zone. The head counts as ejected when its track id has been gone for about a third of a second. Gives up after 15 seconds."><rect class="hl" x="380" y="150" width="170" height="70" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="465.0" y="181.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Ejecting</text><text x="465.0" y="196.5" font-size="13" text-anchor="middle" fill="var(--ink)">platter turning</text><text x="465.0" y="236" font-size="11" text-anchor="middle" fill="var(--muted)">Head falls into the chute</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Staging platter turning" data-tip="Keeps turning until the drop zone is clear. No turn brings a waiting piece within 25 degrees of the exit. Gives up after 15 seconds."><rect class="hl" x="730" y="150" width="170" height="70" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="815.0" y="181.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Staging</text><text x="815.0" y="196.5" font-size="13" text-anchor="middle" fill="var(--ink)">platter turning</text><text x="815.0" y="236" font-size="11" text-anchor="middle" fill="var(--muted)">Until the drop zone is clear</text></g>
+      <path d="M200 178 H380" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fc-a)"/>
+      <text x="290.0" y="142.0" font-size="11" text-anchor="middle" fill="var(--muted)">new piece photographed,</text><text x="290.0" y="155.0" font-size="11" text-anchor="middle" fill="var(--muted)">head identified,</text><text x="290.0" y="168.0" font-size="11" text-anchor="middle" fill="var(--muted)">chute aimed</text>
+      <path d="M550 185 H730" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fc-a)"/>
+      <text x="640.0" y="158.0" font-size="11" text-anchor="middle" fill="var(--muted)">head&#x27;s id gone</text><text x="640.0" y="171.0" font-size="11" text-anchor="middle" fill="var(--muted)">for 0.35 s</text>
+      <path d="M815.0 264 V290 H115.0 V266" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fc-a)"/>
+      <text x="465.0" y="310.0" font-size="11" text-anchor="middle" fill="var(--muted)">drop zone clear: back to waiting</text>
+      <path d="M115.0 150 V90 H815.0 V146" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fc-a)"/>
+      <text x="465.0" y="80.0" font-size="11" text-anchor="middle" fill="var(--muted)">no head yet: the first piece is only staged</text>
+      <path d="M200 208 H380" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fc-a)"/>
+      <text x="290.0" y="226.0" font-size="11" text-anchor="middle" fill="var(--muted)">or after 12 s with no next piece:</text>
+      <text x="290.0" y="239.0" font-size="11" text-anchor="middle" fill="var(--muted)">head ejected alone</text>
+    </svg>
+  </div>
+  <figcaption>C4's cycle. Hover over a phase for what it does. A phase that takes more than 15 seconds gives up and the cycle carries on.</figcaption>
+</figure>
+
 Rules inside that cycle:
 
 <ul class="bulleted-list">
@@ -156,6 +217,30 @@ The chute works one piece at a time, and moves while C4 is photographing the nex
   <li><strong>Ready.</strong> It tells C4 the chute is aimed, and waits for the piece to fall. C4 will not eject the head before this.</li>
   <li><strong>Sending.</strong> After the drop it waits 2 seconds for the chute to settle, counts the piece as sorted, then goes back to idle and opens the gate for the next piece.</li>
 </ol>
+
+<figure class="harness-figure">
+  <div class="diagram diagram-wide">
+    <svg viewBox="0 0 930 300" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="State diagram of the chute: idle, positioning, ready, sending. Idle moves to positioning when C4 hands it the head. Positioning moves to ready when the chute is aimed. Ready moves to sending when the piece drops, or back to idle if the piece is withdrawn. Sending moves to idle after 2 seconds." font-family="inherit">
+      <defs><marker id="fd-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+      <style>.hz{cursor:help;outline:none}.hz:hover .hl,.hz:focus-visible .hl{stroke-width:2.5}.hz:focus-visible .hl{stroke-dasharray:4 3}</style>
+      <g class="hz" tabindex="0" role="img" aria-label="Idle gate open" data-tip="Waits for C4 to hand it the head. With nothing to do it keeps the gate to C4 open."><rect class="hl" x="30" y="110" width="130" height="64" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="95.0" y="138.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Idle</text><text x="95.0" y="153.5" font-size="13" text-anchor="middle" fill="var(--ink)">gate open</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Positioning choose bin, aim" data-tip="Picks the bin from the sorting profile, opens that layer&#x27;s door and turns the chute to the bin. Every so often it also checks its position against the home switch."><rect class="hl" x="265" y="110" width="130" height="64" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="330.0" y="138.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Positioning</text><text x="330.0" y="153.5" font-size="13" text-anchor="middle" fill="var(--ink)">choose bin, aim</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Ready aimed" data-tip="Tells C4 the chute is aimed, and waits for the piece to fall. C4 will not eject the head before this."><rect class="hl" x="500" y="110" width="130" height="64" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="565.0" y="138.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Ready</text><text x="565.0" y="153.5" font-size="13" text-anchor="middle" fill="var(--ink)">aimed</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="Sending settling" data-tip="After the drop it waits 2 seconds for the chute to settle, counts the piece as sorted, and reopens the gate."><rect class="hl" x="735" y="110" width="130" height="64" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="800.0" y="138.5" font-size="13" font-weight="700" text-anchor="middle" fill="var(--ink)">Sending</text><text x="800.0" y="153.5" font-size="13" text-anchor="middle" fill="var(--ink)">settling</text></g>
+      <path d="M160 142 H265" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fd-a)"/>
+      <text x="212.5" y="116.0" font-size="11" text-anchor="middle" fill="var(--muted)">C4 hands it</text><text x="212.5" y="130.0" font-size="11" text-anchor="middle" fill="var(--muted)">the head</text>
+      <path d="M395 142 H500" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fd-a)"/>
+      <text x="447.5" y="116.0" font-size="11" text-anchor="middle" fill="var(--muted)">chute turned,</text><text x="447.5" y="130.0" font-size="11" text-anchor="middle" fill="var(--muted)">door open</text>
+      <path d="M630 142 H735" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fd-a)"/>
+      <text x="682.5" y="116.0" font-size="11" text-anchor="middle" fill="var(--muted)">the piece</text><text x="682.5" y="130.0" font-size="11" text-anchor="middle" fill="var(--muted)">drops</text>
+      <path d="M800.0 174 V234 H95.0 V178" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#fd-a)"/>
+      <text x="447.5" y="254.0" font-size="11" text-anchor="middle" fill="var(--muted)">after 2 s: piece counted as sorted, gate reopened</text>
+      <path d="M565.0 110 V60 H125.0 V106" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fd-a)"/>
+      <text x="300.0" y="52.0" font-size="11" text-anchor="middle" fill="var(--muted)">piece lost or withdrawn before it drops: back to idle</text>
+    </svg>
+  </div>
+  <figcaption>The chute's four states. Hover over a state for what it does. The chute aims while C4 photographs the next piece.</figcaption>
+</figure>
 
 The feeder keeps running while the chute moves. Nothing the feeder does can put a piece into the chute. Only C4's eject does.
 
@@ -190,6 +275,44 @@ The feeder never needs to know which piece is which. C2 and C3 decide from zones
   <li><strong>C4 to the chute.</strong> The chute is handed the piece record, not an image. It holds it as the piece it is aimed for. C4 counts the piece as ejected when its track id has been gone for about a third of a second. At that point the record moves to the chute's drop slot, and the chute counts it as sorted after it settles.</li>
 </ul>
 
+<figure class="harness-figure">
+  <div class="diagram diagram-wide">
+    <svg viewBox="0 0 930 330" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of a hand-off from C3 to C4. C3&#x27;s track for the piece ends, C4 starts a new track for it, and the piece record is created when C4 photographs it. The ids on the two channels are different." font-family="inherit">
+      <defs><marker id="fe-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+      <style>.hz{cursor:help;outline:none}.hz:hover .hl,.hz:focus-visible .hl{stroke-width:2.5}.hz:focus-visible .hl{stroke-dasharray:4 3}</style>
+      <text x="20.0" y="78.0" font-size="14" font-weight="700" text-anchor="start" fill="var(--ink)">C3</text>
+      <text x="20.0" y="100.0" font-size="11" text-anchor="start" fill="var(--muted)">track #31</text>
+      <text x="20.0" y="168.0" font-size="14" font-weight="700" text-anchor="start" fill="var(--ink)">C4</text>
+      <text x="20.0" y="190.0" font-size="11" text-anchor="start" fill="var(--muted)">track #7</text>
+      <text x="20.0" y="258.0" font-size="14" font-weight="700" text-anchor="start" fill="var(--ink)">Piece</text>
+      <text x="20.0" y="280.0" font-size="11" text-anchor="start" fill="var(--muted)">record</text>
+      <line x1="150" y1="88" x2="910" y2="88" stroke="var(--line)" stroke-width="1"/>
+      <line x1="150" y1="178" x2="910" y2="178" stroke="var(--line)" stroke-width="1"/>
+      <line x1="150" y1="268" x2="910" y2="268" stroke="var(--line)" stroke-width="1"/>
+      <rect x="150" y="76" width="250" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="275.0" y="93.0" font-size="12" text-anchor="middle" fill="var(--ink)">tracked on C3 (#31)</text>
+      <rect x="400" y="76" width="70" height="24" rx="4" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="435.0" y="93.0" font-size="11" text-anchor="middle" fill="var(--muted)">gone 0.15 s</text>
+      <rect x="400" y="108" width="360" height="14" rx="3" fill="#D01012" fill-opacity="0.2" stroke="#D01012" stroke-width="1"/>
+      <text x="580.0" y="119.0" font-size="11" text-anchor="middle" fill="var(--ink)">exit holds about 1.5 s after the fall</text>
+      <rect x="490" y="166" width="420" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="700.0" y="183.0" font-size="12" text-anchor="middle" fill="var(--ink)">tracked on C4 (#7)</text>
+      <rect x="590" y="256" width="320" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="750.0" y="273.0" font-size="12" text-anchor="middle" fill="var(--ink)">piece record (made when photographed)</text>
+      <line x1="150" y1="46" x2="150" y2="76" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="150.0" y="38.0" font-size="11" text-anchor="middle" fill="var(--ink)">C3 pushes the</text><text x="150.0" y="52.0" font-size="11" text-anchor="middle" fill="var(--ink)">lead piece</text>
+      <line x1="470" y1="68" x2="470" y2="76" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="470.0" y="62.0" font-size="11" text-anchor="middle" fill="var(--ink)">counted as fallen</text>
+      <line x1="490" y1="100" x2="490" y2="166" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <line x1="590" y1="190" x2="590" y2="256" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="482.0" y="140.0" font-size="11" text-anchor="end" fill="var(--ink)">new box in C4&#x27;s</text><text x="482.0" y="154.0" font-size="11" text-anchor="end" fill="var(--ink)">drop zone: arrival</text>
+      <text x="598.0" y="217.0" font-size="11" text-anchor="start" fill="var(--ink)">platter still, photo burst taken,</text><text x="598.0" y="231.0" font-size="11" text-anchor="start" fill="var(--ink)">piece record created</text>
+      <text x="910.0" y="40.0" font-size="11" text-anchor="end" fill="var(--muted)">time, not to scale</text>
+    </svg>
+  </div>
+  <figcaption>A hand-off from C3 to C4. Nothing carries the id across: C4 starts its own track when the piece lands, and the piece record is made there. The next push waits until the hold ends.</figcaption>
+</figure>
+
 ### How lost pieces are treated, channel by channel
 
 <ul class="bulleted-list">
@@ -198,6 +321,47 @@ The feeder never needs to know which piece is which. C2 and C3 decide from zones
   <li><strong>C4.</strong> A loss matters here, because the piece record and its photos hang on the track id. If a track is not seen for 0.7 seconds, the machine waits for a new track to appear at the same place, and gives the record to it: its photos, identification and place in the queue. Two ids closer than 8 degrees are treated as one piece. If nothing picks the piece up within 2 seconds it is <em>Lost by the camera</em>, as described under <a href="#when-something-goes-wrong">When something goes wrong</a>.</li>
   <li><strong>The chute.</strong> It only knows the record it was handed. If C4 loses that piece before it is ejected, the record is withdrawn and the chute goes back to idle.</li>
 </ul>
+
+### The numbers on the dashboard
+
+With **Annotations** on, the camera views on the [dashboard]({{ '/sorter/dashboard/' | relative_url }}) draw the boxes the machine found. The numbers on them are track ids.
+
+<figure class="harness-figure">
+  <div class="diagram diagram-wide">
+    <svg viewBox="0 0 930 330" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="A mock-up of a classification channel camera view on the dashboard, with a green piece box labelled with a track id, a purple merged box labelled merged with a track id, and a grey box with no label." font-family="inherit">
+      <defs><marker id="fa-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
+      <style>.hz{cursor:help;outline:none}.hz:hover .hl,.hz:focus-visible .hl{stroke-width:2.5}.hz:focus-visible .hl{stroke-dasharray:4 3}</style>
+      <rect x="20" y="20" width="520" height="290" rx="8" fill="#26282b" stroke="var(--ink)" stroke-width="1.5"/>
+      <circle cx="280" cy="165" r="120" fill="none" stroke="#00ffff" stroke-width="1.5"/>
+      <circle cx="280" cy="165" r="62" fill="none" stroke="#00ffff" stroke-width="1.5"/>
+      <rect x="120" y="130" width="34" height="24" fill="none" stroke="#00ff00" stroke-width="1.5"/>
+      <rect x="120" y="112" width="35" height="16" fill="#000"/>
+      <text x="124" y="125" font-size="11" fill="#00ff00">#12</text>
+      <rect x="386" y="120" width="26" height="22" fill="none" stroke="#00ff00" stroke-width="1.5"/>
+      <rect x="414" y="134" width="24" height="20" fill="none" stroke="#00ff00" stroke-width="1.5"/>
+      <rect x="383" y="117" width="58" height="40" fill="none" stroke="#8000ff" stroke-width="2.5"/>
+      <rect x="383" y="158" width="86" height="16" fill="#000"/>
+      <text x="387" y="170" font-size="11" fill="#8000ff">merged #7</text>
+      <rect x="262" y="265" width="30" height="24" fill="none" stroke="#a0a0a0" stroke-width="1"/>
+      <rect x="570" y="40" width="30" height="22" fill="none" stroke="#00ff00" stroke-width="2.5"/>
+      <text x="612.0" y="56.0" font-size="14" font-weight="700" text-anchor="start" fill="var(--ink)">Piece box</text>
+      <text x="570.0" y="82.0" font-size="12" text-anchor="start" fill="var(--muted)">Green. The number is the track id this</text><text x="570.0" y="97.0" font-size="12" text-anchor="start" fill="var(--muted)">channel&#x27;s tracker gave the piece.</text>
+      <rect x="570" y="130" width="30" height="22" fill="none" stroke="#8000ff" stroke-width="2.5"/>
+      <text x="612.0" y="146.0" font-size="14" font-weight="700" text-anchor="start" fill="var(--ink)">Merged box</text>
+      <text x="570.0" y="172.0" font-size="12" text-anchor="start" fill="var(--muted)">Purple, on C4 only. Nearby boxes joined into</text><text x="570.0" y="187.0" font-size="12" text-anchor="start" fill="var(--muted)">one. This is what C4 acts on, and the number is</text><text x="570.0" y="202.0" font-size="12" text-anchor="start" fill="var(--muted)">its track id.</text>
+      <rect x="570" y="220" width="30" height="22" fill="none" stroke="#a0a0a0" stroke-width="2.5"/>
+      <text x="612.0" y="236.0" font-size="14" font-weight="700" text-anchor="start" fill="var(--ink)">Past the exit</text>
+      <text x="570.0" y="262.0" font-size="12" text-anchor="start" fill="var(--muted)">Grey, no number. A piece in the band just past</text><text x="570.0" y="277.0" font-size="12" text-anchor="start" fill="var(--muted)">a feeder channel&#x27;s exit.</text>
+    </svg>
+  </div>
+  <figcaption>What the labels on a camera view mean. The numbers are track ids for that channel only, not the piece id on the piece page.</figcaption>
+</figure>
+
+<ul class="bulleted-list">
+  <li><strong>A track id belongs to one channel.</strong> The same piece has a different number on C3 and on C4, and neither is the piece id on the <a href="{{ '/sorter/tracked-piece/' | relative_url }}">piece page</a>.</li>
+  <li><strong>A number can change.</strong> If the tracker loses a piece and finds it again, it may be under a new id. On C4 the machine hands the piece record over to the new id when it can.</li>
+</ul>
+
 
 ## Why is it waiting?
 
@@ -274,10 +438,6 @@ Earlier in the line, two pieces that fall together from C2 or C3 are not an inci
 
 ## When the machine stops by itself
 
-<ul class="bulleted-list">
-  <li><strong>Piece held:</strong> a piece that its channel turned 45 degrees under without it moving is resting on something else. Where pieces land, the machine opens a <em>piece held</em> incident and holds. A piece stuck at C2's exit hangs onto C3, so the machine turns C3 a little, up to three times, then gives up on that piece and carries on.</li>
-  <li><strong>C4 stall watchdog:</strong> if C4 makes no progress for 30 seconds with a piece on it, the machine first turns it up to two full turns, looking for it to empty. If that does not clear it, it opens an incident and waits for you.</li>
-  <li><strong>Motor stall, chute out of position, door servos not answering:</strong> the machine holds until you clear them on the dashboard.</li>
-</ul>
+The cases above, such as a stuck piece on C4 or a piece held on C2 or C3, open an incident and hold the machine until they are cleared or handled. Two more hold it on their own: a motor stall (check the named motor turns freely, then press **Done**) and a chute that has lost its position (press **Home chute**).
 
 What each incident does, and whether the machine tries to fix it itself, is under [Incident handling]({{ '/sorter/incident-handling/' | relative_url }}).

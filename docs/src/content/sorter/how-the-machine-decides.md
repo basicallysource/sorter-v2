@@ -31,7 +31,7 @@ The rule behind all of it: **a channel only passes a piece on when the next one 
 
 <figure class="harness-figure">
   <div class="diagram diagram-wide">
-    <svg viewBox="0 0 930 545" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Plan view of the four C-channels on the top plate, as arranged on a real machine, and a side view of their heights. C1 is at the top and the channels follow each other clockwise, down to C4 near the bottom, which stands over the chute opening. Pieces pass from C1 to C2 to C3 to C4 and then into the chute. C2, C3 and C4 each show hypothetical drop, precise and exit zones. Hover or focus any part for the rule that applies there." font-family="inherit">
+    <svg viewBox="0 0 930 545" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Plan view of the four C-channels on the top plate, as arranged on a real machine, and a side view of their heights. C1 is at the top and the channels follow each other clockwise, down to C4 near the bottom, which stands over the chute opening. Pieces pass from C1 to C2 to C3 to C4 and then into the chute. C2, C3 and C4 each show drop, precise and exit zones at their starting widths. Hover or focus any part for the rule that applies there." font-family="inherit">
       <defs><marker id="rm-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ink)"/></marker></defs>
       <style>.hz{cursor:help;outline:none}.hz .z{transition:opacity .1s}.hz:hover .z,.hz:focus-visible .z{stroke:var(--ink);stroke-width:2}.hz:hover .hl,.hz:focus-visible .hl{stroke:var(--ink);stroke-width:2.5}.hz:focus-visible .hl{stroke-dasharray:4 3}</style>
       <g class="hz" tabindex="0" role="img" aria-label="The chute opening" data-tip="The chute opening, in the middle of the top plate and below it. C4 sits over its edge, so a piece that falls off C4 drops into the chute."><circle class="z" cx="250" cy="305" r="90" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="250.0" y="275.0" font-size="14" font-weight="700" text-anchor="middle" fill="var(--ink)">Chute</text><text x="250.0" y="291.0" font-size="11" text-anchor="middle" fill="var(--muted)">below the plate</text></g>
@@ -43,36 +43,36 @@ The rule behind all of it: **a channel only passes a piece on when the next one 
       <circle cx="435.4" cy="418.4" r="44" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
       <circle cx="219.4" cy="436.4" r="72" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
       <circle cx="219.4" cy="436.4" r="44" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/>
-<g class="hz" tabindex="0" role="img" aria-label="C2 drop zone" data-tip="Drop zone: pieces land here from C1. A piece here is moved along toward the exit. While it holds a piece, C1 stops."><path class="z" d="M370.1 209.2 A72 72 0 0 1 417.0 133.9 L426.6 160.2 A44 44 0 0 0 397.9 206.2 Z" fill="#0055BF" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C2 precise zone" data-tip="Precise zone: a narrow band just before the exit. A piece here counts as being at the exit."><path class="z" d="M479.2 263.0 A72 72 0 0 1 455.9 272.1 L450.4 244.6 A44 44 0 0 0 464.6 239.1 Z" fill="#B5179E" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C2 exit zone" data-tip="Exit zone: a piece here is pushed onto C3 in small pulses, but only when C3&#x27;s drop zone is empty. Otherwise C2 holds still. After a piece falls, it pushes nothing for 1.5 s."><path class="z" d="M455.9 272.1 A72 72 0 0 1 422.3 270.8 L429.9 243.9 A44 44 0 0 0 450.4 244.6 Z" fill="#D01012" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C3 drop zone" data-tip="Drop zone: pieces land here from C2. A piece here is moved along toward the exit. While it holds a piece, C2 will not push another onto C3."><path class="z" d="M392.7 360.4 A72 72 0 0 1 481.3 362.9 L463.4 384.5 A44 44 0 0 0 409.3 383.0 Z" fill="#0055BF" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C3 precise zone" data-tip="Precise zone: a narrow band just before the exit. A piece here counts as being at the exit."><path class="z" d="M378.4 462.4 A72 72 0 0 1 366.8 440.3 L393.5 431.8 A44 44 0 0 0 400.6 445.3 Z" fill="#B5179E" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C3 exit zone" data-tip="Exit zone: a piece here is pushed onto C4 in small pulses, but only when C4 is ready. Otherwise C3 holds still. After a piece falls, it pushes nothing for 1.5 s."><path class="z" d="M366.8 440.3 A72 72 0 0 1 364.3 406.8 L392.0 411.3 A44 44 0 0 0 393.5 431.8 Z" fill="#D01012" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C4 drop zone" data-tip="Drop zone: a piece lands here and is photographed and identified. A piece first seen outside it is never identified and goes to misc. C4 takes a new piece only while it is waiting, stopped, with this zone empty."><path class="z" d="M270.6 385.8 A72 72 0 0 1 278.2 478.0 L255.3 461.8 A44 44 0 0 0 250.7 405.5 Z" fill="#0055BF" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C4 precise zone" data-tip="Holding area (precise zone): the piece waits here while it is identified and the chute is aimed. No turn brings a waiting piece closer than 25 degrees to the exit."><path class="z" d="M191.3 370.1 A72 72 0 0 1 219.4 364.4 L219.4 392.4 A44 44 0 0 0 202.2 395.9 Z" fill="#B5179E" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
-<g class="hz" tabindex="0" role="img" aria-label="C4 exit zone" data-tip="Exit zone: C4 turns until the piece ahead falls off here into the chute. It turns only once the new piece is photographed, the piece ahead is identified and the chute is aimed."><path class="z" d="M219.4 364.4 A72 72 0 0 1 252.1 372.2 L239.4 397.2 A44 44 0 0 0 219.4 392.4 Z" fill="#D01012" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C2 drop zone" data-tip="Drop zone: pieces land here from C1. A piece here is moved toward the exit. While it holds a piece, C1 stops. 81 degrees wide by default."><path class="z" d="M372.0 183.4 A72 72 0 0 1 448.7 129.8 L446.0 157.7 A44 44 0 0 0 399.1 190.4 Z" fill="#0055BF" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C2 precise zone" data-tip="Precise zone: a narrow band just before the exit, 6 degrees by default. A piece here counts as being at the exit."><path class="z" d="M466.8 269.0 A72 72 0 0 1 459.6 271.2 L452.6 244.1 A44 44 0 0 0 457.0 242.7 Z" fill="#B5179E" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C2 exit zone" data-tip="Exit zone: a piece here is pushed onto C3 in small pulses, but only when C3&#x27;s drop zone is empty. Otherwise C2 holds still. After a piece falls, it pushes nothing for 1.5 s. 32 degrees wide by default."><path class="z" d="M459.6 271.2 A72 72 0 0 1 419.9 270.1 L428.4 243.4 A44 44 0 0 0 452.6 244.1 Z" fill="#D01012" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C3 drop zone" data-tip="Drop zone: pieces land here from C2. A piece here is moved toward the exit. While it holds a piece, C2 will not push another onto C3. 81 degrees wide by default."><path class="z" d="M445.8 347.2 A72 72 0 0 1 507.4 417.5 L479.4 417.9 A44 44 0 0 0 441.8 374.9 Z" fill="#0055BF" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C3 precise zone" data-tip="Precise zone: a narrow band just before the exit, 6 degrees by default. A piece here counts as being at the exit."><path class="z" d="M371.1 450.8 A72 72 0 0 1 368.0 443.9 L394.2 434.0 A44 44 0 0 0 396.1 438.2 Z" fill="#B5179E" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C3 exit zone" data-tip="Exit zone: a piece here is pushed onto C4 in small pulses, but only when C4 is ready. Otherwise C3 holds still. After a piece falls, it pushes nothing for 1.5 s. 32 degrees wide by default."><path class="z" d="M368.0 443.9 A72 72 0 0 1 364.8 404.3 L392.3 409.8 A44 44 0 0 0 394.2 434.0 Z" fill="#D01012" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C4 drop zone" data-tip="Drop zone: a piece lands here and is photographed and identified. 197 degrees wide by default. A piece first seen outside it is never identified and goes to misc. C4 takes a new piece only while it is waiting, stopped, with this zone empty."><path class="z" d="M267.1 382.5 A72 72 0 1 1 158.0 474.0 L181.9 459.4 A44 44 0 1 0 248.6 403.4 Z" fill="#0055BF" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C4 precise zone" data-tip="Holding area (precise zone): large on C4, 85 degrees by default. The piece waits here while it is identified and the chute is aimed. No turn brings a waiting piece closer than 25 degrees to the exit."><path class="z" d="M147.5 439.5 A72 72 0 0 1 210.0 365.0 L213.7 392.8 A44 44 0 0 0 175.4 438.3 Z" fill="#B5179E" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
+<g class="hz" tabindex="0" role="img" aria-label="C4 exit zone" data-tip="Exit zone: 41 degrees wide by default. C4 turns until the piece ahead falls off here into the chute. It turns only once the new piece is photographed, the piece ahead is identified and the chute is aimed."><path class="z" d="M210.0 365.0 A72 72 0 0 1 259.1 376.4 L243.7 399.7 A44 44 0 0 0 213.7 392.8 Z" fill="#D01012" fill-opacity="0.75" stroke="var(--surface)" stroke-width="1"/></g>
       <g class="hz" tabindex="0" role="img" aria-label="C1 hopper channel" data-tip="C1 has no camera and no zones. It turns in small pulses, and stops while a piece is in C2&#x27;s drop zone. If you set Most pieces on C2, it also stops while C2 holds that many."><circle class="z" cx="257.2" cy="87.2" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="257.2" y="89.2" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C1</text><text x="257.2" y="105.2" font-size="12" text-anchor="middle" fill="var(--muted)">hopper</text><text x="257.2" y="118.2" font-size="10" text-anchor="middle" fill="var(--muted)">highest</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C2 feeder channel" data-tip="C2 picks one of four cases each time its camera reports: push the piece at the exit, hold still at the exit, move a piece in the drop zone along, or do nothing when empty."><circle class="z" cx="441.7" cy="201.5" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="441.7" y="203.5" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C2</text><text x="441.7" y="219.5" font-size="12" text-anchor="middle" fill="var(--muted)">feeder</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C3 feeder channel" data-tip="C3 follows the same four cases as C2. The channel after it is C4, so it pushes only when C4 says it is ready."><circle class="z" cx="435.4" cy="418.4" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="435.4" y="420.4" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C3</text><text x="435.4" y="436.4" font-size="12" text-anchor="middle" fill="var(--muted)">feeder</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C4 classification channel" data-tip="C4 turns one way and repeats three phases: waiting (photograph and identify), ejecting (turn until the piece ahead falls off the exit) and staging (turn until the drop zone is clear). It holds at most two pieces."><circle class="z" cx="219.4" cy="436.4" r="41" fill="var(--bg)" fill-opacity="0.01" stroke="none"/><text x="219.4" y="438.4" font-size="20" font-weight="700" text-anchor="middle" fill="var(--ink)">C4</text><text x="219.4" y="454.4" font-size="12" text-anchor="middle" fill="var(--muted)">classify</text><text x="219.4" y="467.4" font-size="10" text-anchor="middle" fill="var(--muted)">lowest</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C1 to C2" data-tip="C1 pulses pieces into C2 while C2&#x27;s drop zone is empty."><line class="hl" x1="321.7" y1="127.4" x2="375.5" y2="160.3" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rm-arr)"/><line x1="321.7" y1="127.4" x2="375.5" y2="160.3" stroke="transparent" stroke-width="22"/><text x="362.3" y="125.7" font-size="11" text-anchor="middle" fill="var(--muted)">pulses</text></g>
-      <g class="hz" tabindex="0" role="img" aria-label="C2 to C3" data-tip="C2 pushes a piece to C3 only when C3&#x27;s drop zone is empty, and C3 is under its limit if you set Most pieces on C3."><line class="hl" x1="439.6" y1="277.5" x2="437.6" y2="340.4" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rm-arr)"/><line x1="439.6" y1="277.5" x2="437.6" y2="340.4" stroke="transparent" stroke-width="22"/><text x="464.6" y="307.7" font-size="11" text-anchor="middle" fill="var(--muted)">if C3 drop</text><text x="464.6" y="319.7" font-size="11" text-anchor="middle" fill="var(--muted)">is empty</text></g>
+      <g class="hz" tabindex="0" role="img" aria-label="C2 to C3" data-tip="C2 pushes a piece to C3 only when C3&#x27;s drop zone is empty, and C3 is under its limit if you set Most pieces on C3."><line class="hl" x1="439.6" y1="277.5" x2="454.7" y2="342.8" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rm-arr)"/><line x1="439.6" y1="277.5" x2="454.7" y2="342.8" stroke="transparent" stroke-width="22"/><text x="473.1" y="308.9" font-size="11" text-anchor="middle" fill="var(--muted)">if C3 drop</text><text x="473.1" y="320.9" font-size="11" text-anchor="middle" fill="var(--muted)">is empty</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C3 to C4" data-tip="C3 pushes a piece to C4 only when C4 says it is ready: waiting, stopped, and its drop zone empty."><line class="hl" x1="359.7" y1="424.6" x2="297.1" y2="430.0" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rm-arr)"/><line x1="359.7" y1="424.6" x2="297.1" y2="430.0" stroke="transparent" stroke-width="22"/><text x="330.5" y="451.2" font-size="11" text-anchor="middle" fill="var(--muted)">if C4</text><text x="330.5" y="463.2" font-size="11" text-anchor="middle" fill="var(--muted)">is ready</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C4 to the chute" data-tip="C4 ejects a piece into the chute only when the chute is aimed for it. The two do their work at the same time: the chute aims while C4 photographs."><line class="hl" x1="232.4" y1="379.9" x2="236.4" y2="333.9" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#rm-arr)"/><line x1="232.4" y1="379.9" x2="236.4" y2="333.9" stroke="transparent" stroke-width="22"/><text x="248.4" y="355.9" font-size="11" text-anchor="start" fill="var(--muted)">if chute aimed</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="The chute" data-tip="The chute works one piece at a time and aims while C4 photographs the next. It picks the bin from the sorting profile, turns to it and opens that layer&#x27;s door, then tells C4 it is ready. After the drop it waits 2 s, counts the piece as sorted and goes idle."><rect class="hl" x="600" y="30" width="310" height="86" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="614.0" y="56.0" font-size="14" font-weight="700" text-anchor="start" fill="var(--ink)">The chute, one piece at a time</text><rect x="614" y="70" width="44" height="28" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/><text x="636.0" y="89.0" font-size="12" text-anchor="middle" fill="var(--ink)">Idle</text><text x="664.0" y="89.0" font-size="12" text-anchor="middle" fill="var(--muted)">›</text><rect x="670" y="70" width="84" height="28" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/><text x="712.0" y="89.0" font-size="12" text-anchor="middle" fill="var(--ink)">Positioning</text><text x="760.0" y="89.0" font-size="12" text-anchor="middle" fill="var(--muted)">›</text><rect x="766" y="70" width="54" height="28" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/><text x="793.0" y="89.0" font-size="12" text-anchor="middle" fill="var(--ink)">Ready</text><text x="826.0" y="89.0" font-size="12" text-anchor="middle" fill="var(--muted)">›</text><rect x="832" y="70" width="66" height="28" rx="14" fill="var(--bg)" stroke="var(--line)" stroke-width="1"/><text x="865.0" y="89.0" font-size="12" text-anchor="middle" fill="var(--ink)">Sending</text></g>
-<text x="600.0" y="156.0" font-size="12" font-weight="700" text-anchor="start" fill="var(--ink)">Zones (hypothetical)</text>
+<text x="600.0" y="156.0" font-size="12" font-weight="700" text-anchor="start" fill="var(--ink)">Zones (starting widths)</text>
       <rect x="600" y="164" width="22" height="14" rx="2" fill="#0055BF" fill-opacity="0.75"/>
       <text x="632.0" y="176.0" font-size="12" text-anchor="start" fill="var(--ink)">Drop</text>
       <rect x="600" y="188" width="22" height="14" rx="2" fill="#B5179E" fill-opacity="0.75"/>
       <text x="632.0" y="200.0" font-size="12" text-anchor="start" fill="var(--ink)">Precise</text>
       <rect x="600" y="212" width="22" height="14" rx="2" fill="#D01012" fill-opacity="0.75"/>
       <text x="632.0" y="224.0" font-size="12" text-anchor="start" fill="var(--ink)">Exit</text>
-      <text x="740.0" y="176.0" font-size="11" text-anchor="start" fill="var(--muted)">C1 has no camera,</text>
-      <text x="740.0" y="190.0" font-size="11" text-anchor="start" fill="var(--muted)">so no zones.</text>
-      <text x="740.0" y="214.0" font-size="11" text-anchor="start" fill="var(--muted)">Inside each ring, pieces</text>
-      <text x="740.0" y="228.0" font-size="11" text-anchor="start" fill="var(--muted)">move clockwise: drop,</text>
-      <text x="740.0" y="242.0" font-size="11" text-anchor="start" fill="var(--muted)">then precise, then exit.</text>
+      <text x="700.0" y="176.0" font-size="11" text-anchor="start" fill="var(--muted)">C2 and C3: drop 81°,</text>
+      <text x="700.0" y="190.0" font-size="11" text-anchor="start" fill="var(--muted)">precise 6°, exit 32°.</text>
+      <text x="700.0" y="208.0" font-size="11" text-anchor="start" fill="var(--muted)">C4: drop 197°,</text>
+      <text x="700.0" y="222.0" font-size="11" text-anchor="start" fill="var(--muted)">precise 85°, exit 41°.</text>
+      <text x="700.0" y="240.0" font-size="11" text-anchor="start" fill="var(--muted)">C1 has no camera, so no zones.</text>
       <text x="600.0" y="292.0" font-size="12" font-weight="700" text-anchor="start" fill="var(--ink)">Side view: each channel is lower</text>
       <g class="hz" tabindex="0" role="img" aria-label="C1 height" data-tip="C1 stands highest, on its own legs. A piece leaving it falls onto C2."><line x1="612" y1="340" x2="612" y2="440" stroke="var(--line)" stroke-width="3"/><line x1="658" y1="340" x2="658" y2="440" stroke="var(--line)" stroke-width="3"/><rect class="z" x="604" y="330" width="62" height="10" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="635.0" y="324.0" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">C1</text></g>
       <g class="hz" tabindex="0" role="img" aria-label="C2 height" data-tip="C2 stands lower than C1. A piece leaving it falls onto C3."><line x1="690" y1="372" x2="690" y2="440" stroke="var(--line)" stroke-width="3"/><line x1="736" y1="372" x2="736" y2="440" stroke="var(--line)" stroke-width="3"/><rect class="z" x="682" y="362" width="62" height="10" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/><text x="713.0" y="356.0" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">C2</text></g>
@@ -85,7 +85,7 @@ The rule behind all of it: **a channel only passes a piece on when the next one 
       <text x="600.0" y="508.0" font-size="11" text-anchor="start" fill="var(--muted)">Heights are not to scale.</text>
     </svg>
   </div>
-  <figcaption>Plan view of the four channels on the top plate, as a machine is arranged, with hypothetical zones. C1 is at the top and the channels follow each other clockwise, down to C4 near the bottom, which stands inside the ring of the others, over the chute. Hover or tab to any part for the rule that applies there. Not to scale.</figcaption>
+  <figcaption>Plan view of the four channels on the top plate, as a machine is arranged, with the zone widths a machine starts with. Pieces move clockwise inside each ring: drop, then precise, then exit. C1 is at the top and the channels follow each other clockwise, down to C4 near the bottom, which stands inside the ring of the others, over the chute. Hover or tab to any part for the rule that applies there. Not to scale.</figcaption>
 </figure>
 
 ## C1: pulse unless C2 is busy
@@ -386,6 +386,16 @@ The machine does not guess a bin for a piece it is unsure of. It sends the piece
   <li><strong>The color model does not answer.</strong> The piece is still sorted, using Brickognize's color. The note is <em>Color model didn't answer</em>.</li>
 </ul>
 
+On the piece page, the <a href="{{ '/sorter/tracked-piece/' | relative_url }}#problems">Problems</a> box shows these notes like this:
+
+<div class="callout callout-warning">
+  <span class="callout-icon" aria-hidden="true">⚠</span>
+  <div>
+    <p><strong>Identification failed</strong> Identification did not answer within 30 s of the photos being taken, so it went to misc unidentified. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">6:15:48 PM</span></p>
+    <p><strong>Color model didn't answer</strong> The color model did not answer within 10 s, so Brickognize's color was used. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">6:21:03 PM</span></p>
+  </div>
+</div>
+
 You can change the timeout on [Tuning]({{ '/sorter/tuning/' | relative_url }}).
 
 ### A piece goes out of view
@@ -396,6 +406,16 @@ You can change the timeout on [Tuning]({{ '/sorter/tuning/' | relative_url }}).
   <li><strong>C4 loses a piece.</strong> If the camera has not seen a piece for 0.7 seconds, the machine drops its track. If a new id turns up at the same place within 2 seconds, the piece moves to that id and carries on. If not, the piece is <em>Lost by the camera</em>, and no bin counts it. If the chute was aimed for that piece, the chute is released, so it does not wait for a drop that will not happen.</li>
   <li><strong>C4 first sees a piece away from the drop zone.</strong> It was never photographed. If it is the head for 4 seconds, it goes to misc with the note <em>Never photographed</em>, so it cannot block the channel.</li>
 </ul>
+
+Examples of the notes:
+
+<div class="callout callout-warning">
+  <span class="callout-icon" aria-hidden="true">⚠</span>
+  <div>
+    <p><strong>Lost by the camera</strong> The camera lost track of it 6.4 s after it came onto the channel, while it was waiting in the holding area, and nothing at its place picked it up again within 2 s, so where it went is not known and no bin counts it. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">6:32:10 PM</span></p>
+    <p><strong>Never photographed</strong> The camera first saw it at the exit, not landing in the drop zone, so it was never photographed or identified; it went to misc. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">6:40:27 PM</span></p>
+  </div>
+</div>
 
 ### Several pieces at once
 
@@ -413,6 +433,17 @@ An assembly whose parts lie side by side can look like two pieces, so it also go
 
 If the machine loses a double-feed piece before it has been sent anywhere, the piece may still be on the platter. For the next two ejects, every door stays open, so it cannot fall into a sorted bin. Pieces sent to misc in the meantime get the note <em>Held for misc</em>.
 
+Examples of the notes:
+
+<div class="callout callout-warning">
+  <span class="callout-icon" aria-hidden="true">⚠</span>
+  <div>
+    <p><strong>Double feed</strong> Two pieces lay touching in the drop zone: the camera saw the same separate pieces in its box the whole time it was photographed, so it went to misc as a double feed. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">6:44:51 PM</span></p>
+    <p><strong>Second piece came in late</strong> A second piece came onto the channel 1.2 s after this one, while this one was being turned off the drop zone, so the two could not be told apart; both went to misc as a double feed. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">6:51:09 PM</span></p>
+    <p><strong>Held for misc</strong> Went to misc instead of its bin: a double-feed piece the camera lost was still loose on the channel, so every door stayed open until it had had a couple of turns to fall. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">6:51:42 PM</span></p>
+  </div>
+</div>
+
 Two pieces that fall together from C2 or C3 are not an incident. The feeder tries to prevent it with the hold after a fall, the shake at the exit, and the **Most pieces** limits on C2 and C3, all on [Feeder simple pulse]({{ '/sorter/feeder-simple-pulse/' | relative_url }}). If the pair still arrives on C4, it is caught there.
 
 ### A piece does not leave
@@ -425,6 +456,18 @@ Two pieces that fall together from C2 or C3 are not an incident. The feeder trie
   <li><strong>Staging takes too long.</strong> It gives up after 15 seconds and the cycle carries on from waiting.</li>
   <li><strong>No next piece comes</strong> (the feeder is empty or stalled). After 12 seconds, the head is ejected on its own, to its bin.</li>
 </ul>
+
+Examples of the notes:
+
+<div class="callout callout-warning">
+  <span class="callout-icon" aria-hidden="true">⚠</span>
+  <div>
+    <p><strong>Pushed off the exit</strong> It was still at the exit 1.3 s after it should have dropped, so the channel turned 15° to push it off (try 1 of 3). <span style="font-size:.8em;color:var(--muted);white-space:nowrap">7:02:16 PM</span></p>
+    <p><strong>Didn't fall</strong> It was still on the channel 15 s after the turn meant to drop it into its bin; it was counted as dropped anyway. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">7:08:55 PM</span></p>
+    <p><strong>Came back around</strong> Came back around the channel 22 s after the same part in the same color was dropped: one piece seen twice, so this record is not counted and the machine stopped for it. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">7:15:30 PM</span></p>
+    <p><strong>Swept off</strong> The classification channel stopped making progress, so the machine turned it with every door open to clear it; this piece went to the bucket. <span style="font-size:.8em;color:var(--muted);white-space:nowrap">7:21:04 PM</span></p>
+  </div>
+</div>
 
 ### The chute and the bins
 

@@ -646,6 +646,11 @@ The Orange Pi talks to the control board over USB, through the powered hub. The 
   <figcaption>The Orange Pi 5 from above, in the same orientation as the photo on the <a href="{{ '/hardware/orange-pi-5/' | relative_url }}">Orange Pi 5</a> page. Only the sockets this build uses are marked.</figcaption>
 </figure>
 
+<figure class="harness-figure">
+  <img class="doc-figure" src="https://assets.basically.website/sorter-docs/orange-pi-housing-mounted-view-full-aeca9446f2b9.png" alt="Top view of the Orange Pi housing's walls drawn round the Orange Pi 5, turned the way it sits on the frame. The south wall, with its two mounting ears, is at the bottom against the frame, and the north wall at the top faces the centre of the machine. Along the north wall, east to west: USB-C data, HDMI, 3.5 mm audio and the USB-C marked PWR IN. On the east wall at the left, top to bottom: the board-edge USB 2.0, the Ethernet socket and the blue USB 3.0 over a USB 2.0. On the west wall at the right: the microSD slot and the power button.">
+  <figcaption>Every port on the Orange Pi, as you see it looking down on the housing bolted to the frame: the south wall with the mounting ears against the frame, the north wall towards the centre of the machine, east on your left and west on your right. The roof and walls are left off so the board shows. The plain Orange Pi 5 is drawn; the 5 Pro's north edge is HDMI, audio, HDMI, then the USB-C power socket. <cite>Drawn from the catalog photo by Balloon.</cite></figcaption>
+</figure>
+
 <ol class="numbered-steps">
   <li>Plug the buck converter's USB-C lead into the socket the board prints <code>PWR IN</code>. <b>The Pi has two USB-C sockets that look the same</b> and only the one marked <code>PWR IN</code> is a power input. The other is USB 3.1 and DisplayPort, with no power function. Check that the converter is putting out 5 V before it goes anywhere near the Pi, as under <b>Check the lead</b> on <a href="{{ '/hardware/helpers/pi-24v-lead/' | relative_url }}#check-the-lead">Make the Orange Pi's 24 V lead</a> (<code>PWR3</code>).</li>
   <li>Run a USB cable (<code>USB6</code>) from the Pico's micro USB socket to any port on the hub.</li>

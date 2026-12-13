@@ -115,8 +115,6 @@ How a channel moves a piece off its exit edge into the next channel.
   <li><strong>Exit pulse distance (output deg):</strong> how far a piece is nudged per pulse once it is at the exit edge. Smaller is gentler and less likely to push two pieces through at once. Default 2. The <strong>Exit pulse speed</strong> presets set this.</li>
   <li><strong>Longest exit move (output deg):</strong> when nothing is close behind the piece at the exit, one move pushes it this far so it drops in one go. The move always stops short of letting the next piece reach the exit. Set it equal to the exit pulse distance to always pulse. Default 10.</li>
   <li><strong>Room kept for the next piece (output deg):</strong> a longer exit move stops this far before the next piece's front edge would reach the exit. Default 4.</li>
-  <li><strong>C2: keep the next piece back (deg):</strong> while the piece at C2's exit is in the opening, C2 never turns so far that the next piece's centre comes within this many degrees of the opening. It shakes the piece at the exit loose instead (back a little, then forward as far) so the two do not fall together. 0 is off, and the next piece is pushed in after the first. Default 2.</li>
-  <li><strong>C3: keep the next piece back (deg):</strong> the same for C3's exit onto the classification channel. Default 0 (off).</li>
   <li><strong>Exit pause between pulses (ms):</strong> the pause after each exit pulse so the next channel registers the piece before another nudge. Default 100.</li>
 </ul>
 
@@ -180,7 +178,6 @@ Only the symptoms the settings' own explanations cover.
 
 <ul class="bulleted-list">
   <li><strong>Two pieces land on the classification channel together.</strong> Choose a gentler <strong>Exit pulse speed</strong> preset, or lower <strong>Exit pulse distance (output deg)</strong>. A slower <strong>C3 move speed (µsteps/s)</strong> trades throughput for fewer double drops. If pieces sit touching on C3, set <strong>Most pieces on C3</strong>. If a piece waits at C3's lip while C4 turns, set <strong>C3 stand-off while C4 is busy (output deg)</strong>. Keep <strong>Gate C3 on classification ready</strong> on.</li>
-  <li><strong>Two pieces fall off C2's or C3's exit together.</strong> Set <strong>C2: keep the next piece back (deg)</strong> or <strong>C3: keep the next piece back (deg)</strong> above 0.</li>
   <li><strong>C2 floods and C3 packs up behind it.</strong> Set <strong>Most pieces on C2</strong>.</li>
   <li><strong>Another piece drops on top of one that is still in the drop zone.</strong> Raise <strong>C2/C3 drop-zone occupancy hold (ms)</strong>.</li>
   <li><strong>A piece vanishes on one part of the ring and reappears further round.</strong> Set the <strong>Out of view</strong> arc for that channel.</li>

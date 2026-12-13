@@ -193,6 +193,8 @@ sections:
             url: /sorter/safe-shutdown/
           - title: Troubleshooting
             url: /sorter/troubleshooting/
+          - title: Wi-Fi on the Orange Pi 5
+            url: /sorter/wifi/
           - title: Repair git and get on stable
             url: /sorter/repair-git-get-on-stable/
       - title: Using the UI

@@ -4,6 +4,13 @@ import pytest
 
 from server.routers import wifi
 
+WATCHDOG = {"state": "watching", "reason": None, "resets": 2}
+
+
+@pytest.fixture(autouse=True)
+def _watchdog(monkeypatch):
+    monkeypatch.setattr(wifi.wifi_watchdog, "status", lambda: WATCHDOG)
+
 
 def test_nmcli_output_has_no_terminal_control_codes(monkeypatch):
     raw = "\x1b[2K\rDevice 'wlan0' successfully activated with 'abc'.\n"
@@ -101,3 +108,10 @@ def test_an_adapter_reports_its_hardware_address(monkeypatch, raw):
 
     monkeypatch.setattr(wifi.subprocess, "run", fake_run)
     assert wifi._wifi_devices()[0]["mac"] == "AA:BB:CC:DD:EE:01"
+
+
+def test_status_and_scan_say_what_the_wifi_watchdog_does(monkeypatch):
+    _fake_nmcli(monkeypatch, [])
+    monkeypatch.setattr(wifi, "_last_scan", {"at": None, "networks": []})
+    assert wifi.wifi_status()["watchdog"] == WATCHDOG
+    assert wifi.wifi_scan()["watchdog"] == WATCHDOG

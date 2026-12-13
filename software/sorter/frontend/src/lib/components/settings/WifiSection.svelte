@@ -3,6 +3,7 @@
 	import { machineHttpBaseUrlFromWsUrl, getBackendHttpBase } from '$lib/backend';
 	import { getMachineContext } from '$lib/machines/context';
 	import { remember, remembered } from '$lib/settings/networkingCache';
+	import { formatAgo } from '$lib/sharing/format';
 	import Button from '$lib/components/ui/Button.svelte';
 	import Input from '$lib/components/ui/Input.svelte';
 	import Alert from '$lib/components/ui/Alert.svelte';
@@ -30,12 +31,25 @@
 		secured: boolean;
 		active: boolean;
 	};
+	/** The Wi-Fi watchdog (backend wifi_watchdog.py): on an Orange Pi 5 with the
+	 * AP6275P module, it resets the Wi-Fi when large packets stop getting through. */
+	type Watchdog = {
+		state: 'unsupported' | 'idle' | 'watching' | 'resetting';
+		/** Why it does not run here, why it is idle, or what it waits for. */
+		reason: string | null;
+		resets: number;
+		cleared_by_reassociate: number;
+		cleared_by_chip_reset: number;
+		not_cleared: number;
+		last_reset_age_s: number | null;
+	};
 	type WifiStatus = {
 		available: boolean;
 		adapters: Adapter[];
 		networks: Network[];
 		/** Seconds since the machine last scanned; null if it hasn't since it started. */
 		scan_age_s?: number | null;
+		watchdog?: Watchdog;
 		error?: string;
 	};
 
@@ -133,6 +147,24 @@
 		}
 	}
 
+	function watchdogState(w: Watchdog): string {
+		if (w.state === 'unsupported') return `Off. ${w.reason ?? ''}`.trim();
+		if (w.state === 'resetting') return 'Resetting the Wi-Fi now.';
+		if (w.state === 'idle') return `Idle. ${w.reason ?? ''}`.trim();
+		return `On. A full-size ping to the router every minute; if those stop getting through while small ones do, the machine resets its Wi-Fi.${w.reason ? ` ${w.reason}` : ''}`;
+	}
+
+	function watchdogResets(w: Watchdog): string {
+		if (w.resets === 0) return 'No resets.';
+		const how = [
+			w.cleared_by_reassociate ? `${w.cleared_by_reassociate} cleared by reconnecting` : '',
+			w.cleared_by_chip_reset ? `${w.cleared_by_chip_reset} cleared by restarting the Wi-Fi chip` : '',
+			w.not_cleared ? `${w.not_cleared} not cleared` : ''
+		].filter(Boolean);
+		const last = w.last_reset_age_s == null ? '' : `, last ${formatAgo(w.last_reset_age_s)}`;
+		return `${w.resets} ${w.resets === 1 ? 'reset' : 'resets'} (${how.join(', ')})${last}.`;
+	}
+
 	function signalBars(signal: number): string {
 		// 0–4 filled blocks, rendered as a tiny ASCII meter.
 		const filled = Math.max(0, Math.min(4, Math.round((signal / 100) * 4)));
@@ -195,6 +227,16 @@
 				</div>
 			{/if}
 		</div>
+
+		{#if status.watchdog}
+			<div>
+				<div class="label">Wi-Fi watchdog</div>
+				<p class="mt-1 text-sm text-ink-muted">{watchdogState(status.watchdog)}</p>
+				{#if status.watchdog.state !== 'unsupported' || status.watchdog.resets > 0}
+					<p class="mt-1 text-sm text-ink">{watchdogResets(status.watchdog)}</p>
+				{/if}
+			</div>
+		{/if}
 
 		{#if connectError}
 			<Alert tone="danger">{connectError}</Alert>

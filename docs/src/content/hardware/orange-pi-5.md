@@ -87,6 +87,8 @@ If you order the wrong module for your board variant it will not physically seat
   <p>The AP6275P module for the original Orange Pi 5 requires drivers included in the official Orange Pi Ubuntu image. It works on the SorterOS image (which is based on it) but may not work on other third-party OS images out of the box.</p>
 </div>
 
+Under steady traffic the AP6275P can stop passing large packets until it is reset. Ethernet avoids it, and the sorter software resets the module when it happens: [Wi-Fi on the Orange Pi 5]({{ '/sorter/wifi/' | relative_url }}).
+
 ## USB hubs
 
 Use a **powered USB hub** for webcams, Raspberry Pi Picos, and other attached USB devices.

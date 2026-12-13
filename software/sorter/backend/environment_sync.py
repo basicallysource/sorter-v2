@@ -50,7 +50,7 @@ def retireOldUiUnits() -> None:
     then serves the build on port 80. Once, and only as root in a systemd
     service: nowhere else is there such a unit to retire."""
     units = [unit for unit in OLD_UI_UNITS if (SYSTEMD_DIR / unit).exists()]
-    service = _ownService()
+    service = ownService()
     if not units or service is None or os.geteuid() != 0:
         return
     print(f"[startup] building the UI to retire {', '.join(units)}", file=sys.stderr, flush=True)
@@ -77,7 +77,7 @@ def retireOldUiUnits() -> None:
     time.sleep(60)
 
 
-def _ownService() -> str | None:
+def ownService() -> str | None:
     """The systemd service this process runs in, from its cgroup."""
     try:
         match = re.search(r"/([^/\s]+\.service)$", Path("/proc/self/cgroup").read_text(), re.M)

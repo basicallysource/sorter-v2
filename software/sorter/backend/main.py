@@ -576,6 +576,10 @@ def main() -> None:
     # stalls), as telemetry records the sync worker sends.
     import fleet_telemetry
     gc.fleet_telemetry = fleet_telemetry.start(gc)
+    # Resets the Orange Pi 5's AP6275P Wi-Fi when it stops passing large
+    # packets; on any other machine it does nothing (wifi_watchdog.py).
+    import wifi_watchdog
+    wifi_watchdog.start(sorting=lambda: bool(getattr(getattr(gc, "runtime_stats", None), "is_running", False)))
     # Sends everything kept for Hive (piece history, crops, control data,
     # training samples, telemetry) to every enabled Hive, watermark-based so
     # months of backlog sync without redundant re-uploads.

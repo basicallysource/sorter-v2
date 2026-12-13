@@ -69,7 +69,6 @@ Three tiles show the channels live: **C-channel 2**, **C-channel 3** and **Class
   <li><strong>Annotations</strong> (tooltip <em>Hide annotations</em> or <em>Show annotations</em>): draws what perception found on each frame. Green boxes are pieces. The zones are tinted blue (drop), orange-red (exit) and magenta (precise), and the channel's edge is outlined in cyan. These are the colors <a href="{{ '/sorter/perception-debug/' | relative_url }}">Perception debug</a> explains. The choice is remembered per camera in this browser.</li>
   <li><strong>Full screen</strong> enlarges the tile.</li>
   <li><strong>The turn control</strong> (a left arrow, an amount such as <strong>10°</strong>, a right arrow): see below.</li>
-  <li><strong>Shake</strong>: see below.</li>
 </ul>
 
 A tile can also read **Reconnecting** (the camera says it is online but no frame has arrived for 3 seconds), **Camera offline**, or **No camera assigned**. The picture fades while the camera is not healthy.
@@ -80,10 +79,6 @@ The left arrow turns the channel counterclockwise and the right arrow clockwise,
 
 **This moves the real channel at once, with no confirmation.** The machine refuses while it is homing or initializing, and if the hardware has not been started the tile says *Hardware not started. Press Home in the dashboard first.*
 
-### Shake a channel
-
-**Shake** opens a menu of five shakes, each with a one-line hint: **Brief** (a short, sharp burst), **Heavy stuck** (medium throw, medium length), **Soft and long** (gentle but long), **Big and hard** (big throw, strong jerk) and **Max shake** (the largest throw, strong). They are the same shakes the machine's automatic recovery uses, run once on that channel. Use one to free a piece that has stuck. It is refused while a recovery is already moving the channels, or while that channel is still moving.
-
 ## Incident card
 
 When the machine hits a problem it cannot clear by itself, a yellow card appears in the right-hand column: a title (with the channel or motor it concerns), one line saying what to do, and buttons. Press the first button for the usual fix. If a button fails, the card shows why.
@@ -91,7 +86,6 @@ When the machine hits a problem it cannot clear by itself, a yellow card appears
 <ul class="bulleted-list">
   <li><strong>Stuck on the classification channel:</strong> a piece is not leaving. Take it off and press <strong>Done</strong>, or press <strong>Turn to clear</strong> to let the channel turn until it is empty. Turning to clear opens every layer door first, so what is still on the channel goes to the bottom bucket rather than a sorted bin.</li>
   <li><strong>A piece is going around the classification channel:</strong> it keeps coming back instead of falling off (the card suggests a tire). Take it off, then press <strong>Done</strong>.</li>
-  <li><strong>A piece is stuck where pieces land:</strong> on C2 or C3 it does not move with the channel. Take it off, then press <strong>Done</strong>.</li>
   <li><strong>Motor stalled:</strong> check the named motor turns freely, then press <strong>Done</strong>. If the stall cost the chute its position, the button is <strong>Home chute</strong> instead.</li>
   <li><strong>Chute needs homing:</strong> press <strong>Home chute</strong>.</li>
   <li><strong>Bin doors not answering:</strong> check the door servos' cable and power, then press <strong>Done</strong>.</li>

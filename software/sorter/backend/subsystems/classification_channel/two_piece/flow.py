@@ -14,7 +14,6 @@ from defs.known_object import (
 )
 from piece_cycles import CycleRecorder
 from runtime_stats import C4_WAITING_FOR_PIECE
-from subsystems.classification_channel.five_sector_platter import C4FiveSectorPlatter
 
 from .. import crop_quality
 from .base import Rev01BaseState
@@ -1638,40 +1637,7 @@ class TwoPieceClassificationChannel(Rev01BaseState):
                 )
             except Exception:
                 pass
-            self._shakeOff(tp.track_id)
             return
-
-    def _shakeOff(self, track_id: Optional[int]) -> None:
-        """When the machine handles a circling piece itself, shake it off the
-        channel (recovery/). The procedure turns the channel to bring it into
-        the exit: only when a way round carries no other piece through it."""
-        import recovery
-        from recovery.judges import exitEmpty, turnIntoExit
-        from recovery.motors import ChannelMotor
-
-        perception = getattr(self.gc, "perception_service", None)
-        stepper = getattr(getattr(self, "irl", None), "carousel_stepper", None)
-        if stepper is None or perception is None:
-            return
-        if incidents.handling(PIECE_CIRCLING_INCIDENT_KIND) != incidents.AUTOMATIC:
-            return
-        turn = turnIntoExit(perception, 4, target_track=track_id)
-        if turn is None:
-            return
-        platter = C4FiveSectorPlatter.from_irl_config(self.irl_config)
-        motor = ChannelMotor(
-            "the classification channel",
-            stepper,
-            lambda deg: platter.output_degrees_to_motor_microsteps(C4_TRAVEL_SIGN * deg),
-        )
-        recovery.start(
-            self.gc,
-            "c4_shake_off",
-            kind=PIECE_CIRCLING_INCIDENT_KIND,
-            motors={"this": motor},
-            judge=exitEmpty(perception, 4),
-            exit_turn=lambda: turn,
-        )
 
     def _commitToDistribution(self, tp: _TrackedPiece) -> None:
         # The placed piece leaves the platter into the chute: move it to

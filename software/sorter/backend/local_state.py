@@ -32,6 +32,7 @@ _STATE_KEY_TELEMETRY_INSTALL = "telemetry_install"
 _STATE_KEY_LEDS = "leds"
 _STATE_KEY_BASICALLY_SERVICES = "basically_services"
 _STATE_KEY_FEEDER_AUTOTUNE_BACKGROUND = "feeder_autotune_background"
+_STATE_KEY_WIFI_WATCHDOG = "wifi_watchdog"
 
 
 def create_tables(conn: sqlite3.Connection) -> None:
@@ -441,3 +442,13 @@ def setFeederAutotuneBackground(record: dict[str, Any] | None) -> None:
         _STATE_KEY_FEEDER_AUTOTUNE_BACKGROUND,
         dict(record) if isinstance(record, dict) else None,
     )
+
+
+# The Wi-Fi watchdog's counts of the resets it made, and whether it has wlan0
+# down right now (wifi_watchdog.py).
+def getWifiWatchdog() -> dict[str, Any] | None:
+    return _read_dict(_STATE_KEY_WIFI_WATCHDOG)
+
+
+def setWifiWatchdog(record: dict[str, Any]) -> None:
+    _write_state(_STATE_KEY_WIFI_WATCHDOG, dict(record))

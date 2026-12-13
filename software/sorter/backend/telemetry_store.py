@@ -1,15 +1,16 @@
 """The machine's telemetry records, kept until every Hive has them.
 
 A record is one small JSON document about how the machine is set up or how it
-runs, written by fleet_telemetry and sent by the sync worker's telemetry leg
-(the machine_telemetry stream) to every Hive, by its id: records never change
-once written. Three forms:
+runs, written by fleet_telemetry (and wifi_watchdog, for its resets) and sent
+by the sync worker's telemetry leg (the machine_telemetry stream) to every
+Hive, by its id: records never change once written. Three forms:
 
 - snapshot: state (the machine specs), written only when it differs from the
   last one of its kind, so a quiet machine writes none.
 - window: a distribution over a stretch of sorting (stepper load, camera
   readings), an hour at most, closed when sorting stops.
-- event: something rare and discrete (a stall), with its context.
+- event: something rare and discrete (a stall, a Wi-Fi reset), with its
+  context.
 
 `kind` names what the record describes and `schema` the version of its data's
 shape, so Hive can read old and new records side by side.

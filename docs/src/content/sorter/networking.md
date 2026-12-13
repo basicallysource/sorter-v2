@@ -48,6 +48,8 @@ The **Wi-Fi** panel lists the machine's Wi-Fi adapters and the networks they can
 
 The setup network the machine broadcasts when it has no internet (<code>SorterOS-Setup-</code> and six characters) is never shown here. It is for first boot and for recovery, see [Install the SorterOS image]({{ '/sorter/installation/sorter-os/' | relative_url }}).
 
+Under the adapters, **Wi-Fi watchdog** says whether the machine is watching its Wi-Fi for the AP6275P module's large-packet fault, and how many resets it has made: see [Wi-Fi on the Orange Pi 5]({{ '/sorter/wifi/' | relative_url }}).
+
 If the panel instead says **NetworkManager (nmcli) isn't available on this machine, so its Wi-Fi can't be managed here**, this machine does not manage Wi-Fi through the page. **No Wi-Fi adapters found** means the machine sees no Wi-Fi hardware.
 
 ## Tailscale

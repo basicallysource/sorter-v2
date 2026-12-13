@@ -3,6 +3,7 @@
 A small nmtui-style backend: enumerate wifi adapters, scan visible networks, and
 connect/disconnect. The backend runs as root on the Pi, so nmcli needs no extra
 privileges. Read endpoints are safe; connect/disconnect mutate live networking.
+Status and scan also carry what the Wi-Fi watchdog is doing (wifi_watchdog.py).
 """
 from __future__ import annotations
 
@@ -14,6 +15,8 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import APIRouter
 from pydantic import BaseModel
+
+import wifi_watchdog
 
 router = APIRouter()
 
@@ -177,7 +180,13 @@ def wifi_status() -> Dict[str, Any]:
             ({**n, "active": n["ssid"] in in_use} for n in scan["networks"]),
             key=lambda n: (not n["active"], -n["signal"]),
         )
-    return {"available": True, "adapters": adapters, "networks": networks, "scan_age_s": _scan_age(scan)}
+    return {
+        "available": True,
+        "adapters": adapters,
+        "networks": networks,
+        "scan_age_s": _scan_age(scan),
+        "watchdog": wifi_watchdog.status(),
+    }
 
 
 @router.post("/api/wifi/scan")
@@ -195,6 +204,7 @@ def wifi_scan() -> Dict[str, Any]:
         "adapters": _wifi_devices(),
         "networks": networks,
         "scan_age_s": 0.0,
+        "watchdog": wifi_watchdog.status(),
     }
 
 

@@ -31,7 +31,7 @@ def machine(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> SimpleNamespace:
 
     monkeypatch.setattr(environment_sync, "SYSTEMD_DIR", systemd)
     monkeypatch.setattr(environment_sync, "SORTEROS_SERVICES", services)
-    monkeypatch.setattr(environment_sync, "_ownService", lambda: "sorter-backend-dev.service")
+    monkeypatch.setattr(environment_sync, "ownService", lambda: "sorter-backend-dev.service")
     monkeypatch.setattr(environment_sync.os, "geteuid", lambda: 0)
     monkeypatch.setattr(environment_sync.subprocess, "run", run)
     monkeypatch.setattr(environment_sync.time, "sleep", lambda _s: None)
@@ -67,6 +67,6 @@ def test_nothing_happens_once_they_are_gone(machine) -> None:
 
 
 def test_nothing_happens_outside_a_systemd_service(machine, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(environment_sync, "_ownService", lambda: None)
+    monkeypatch.setattr(environment_sync, "ownService", lambda: None)
     environment_sync.retireOldUiUnits()
     assert machine.calls == []

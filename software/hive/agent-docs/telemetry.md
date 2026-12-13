@@ -96,6 +96,14 @@ driving at the last reading (`exposure_time_absolute` under auto exposure).
 Schema 1 had no controls (its reader asked for controls some cameras lack and
 got nothing back).
 
+**`wifi_reset`** (event): the Wi-Fi watchdog reset the Orange Pi 5's AP6275P
+Wi-Fi because full-size pings to the gateway failed while small ones passed
+(`software/sorter/backend/wifi_watchdog.py`): `steps` it took (`reassociate`,
+`chip_reset`), `cleared_by` (the step after which full-size pings passed again,
+or null), `seconds` from the first step to that, `probe_bytes` (the ping's
+payload), and `sorting`. Only machines with that Wi-Fi module, on Wi-Fi, write
+it.
+
 ## Size
 
 A stepper window of five steppers measured 11 KB of JSON for 22 minutes of

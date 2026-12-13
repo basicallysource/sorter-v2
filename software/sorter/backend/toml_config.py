@@ -275,13 +275,18 @@ def _canonicalIncidentKind(kind: Any) -> str | None:
 
 
 def _sanitizeIncidentHandling(value: Any) -> dict[str, str]:
+    """The saved choices this release can honour: a kind it no longer has, or
+    Automatic for a kind with no Automatic choice, falls back to the default."""
     if not isinstance(value, dict):
         return {}
     sanitized: dict[str, str] = {}
+    kinds, _aliases = _incidentRegistry()
     supported_kinds = set(_incidentHandlingDefaults().keys())
     for kind, mode in value.items():
         canonical_kind = _canonicalIncidentKind(kind)
         if canonical_kind not in supported_kinds:
+            continue
+        if mode == _INCIDENT_MODE_AUTOMATIC and kinds[canonical_kind].automatic_label is None:
             continue
         if mode in {_INCIDENT_MODE_OFF, _INCIDENT_MODE_MANUAL, _INCIDENT_MODE_AUTOMATIC}:
             sanitized[canonical_kind] = str(mode)

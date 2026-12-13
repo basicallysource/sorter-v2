@@ -111,6 +111,22 @@ class DashboardConfigTests(unittest.TestCase):
         self.assertEqual("automatic", config["incident_handling"]["exit_stuck"])
         self.assertTrue(incidentHandlingAutomatic("exit_stuck"))
 
+    def test_a_saved_automatic_for_a_kind_without_one_reads_as_its_default(self) -> None:
+        self.machine_params_path.write_text(
+            "[dashboard.incident_handling]\n"
+            'exit_stuck = "manual"\n'
+            'piece_circling = "automatic"\n'
+            'piece_held = "automatic"\n'
+        )
+        toml_config._incident_handling = None
+
+        handling = getDashboardConfig()["incident_handling"]
+
+        self.assertEqual("manual", handling["exit_stuck"])
+        self.assertEqual("manual", handling["piece_circling"])
+        self.assertNotIn("piece_held", handling)
+        self.assertFalse(incidentHandlingAutomatic("piece_circling"))
+
     def test_asking_every_tick_reads_the_file_at_most_once_a_second(self) -> None:
         with mock.patch.object(toml_config, "getDashboardConfig", wraps=toml_config.getDashboardConfig) as read:
             for _ in range(100):

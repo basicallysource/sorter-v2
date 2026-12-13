@@ -592,59 +592,17 @@ The plug's own lead (`PWR2`), about 310 mm (12 in) with the plug, is long enough
 The Orange Pi talks to the control board over USB, through the powered hub. The three cameras are on the same hub.
 
 <figure class="harness-figure">
-  <div class="diagram diagram-wide">
-    <svg viewBox="0 0 930 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top view of the Orange Pi 5 with the ports this build uses labelled: the USB-C marked PWR IN, the upper USB 3.0 port, the LAN socket, the microSD slot, the 26-pin header and the 2-pin FAN connector">
-      <rect x="200.0" y="60.0" width="540.0" height="334.8" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
-      <rect x="221.6" y="68.1" width="183.6" height="18.9" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <text x="313.4" y="103.2" font-size="10" text-anchor="middle" fill="var(--muted)">26-pin header</text>
-      <rect x="432.2" y="68.1" width="48.6" height="16.2" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <text x="456.5" y="103.2" font-size="10" text-anchor="middle" fill="var(--muted)">debug UART</text>
-      <rect x="194.6" y="108.6" width="59.4" height="59.4" rx="2" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/>
-      <rect x="227.0" y="359.7" width="59.4" height="35.1" rx="2" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/>
-      <rect x="300.4" y="365.1" width="38.3" height="29.7" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <rect x="351.2" y="351.6" width="73.4" height="43.2" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <rect x="453.8" y="362.4" width="47.5" height="32.4" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <rect x="513.2" y="367.8" width="81.0" height="27.0" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <rect x="605.0" y="367.8" width="64.8" height="27.0" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <text x="387.9" y="340.8" font-size="10" text-anchor="middle" fill="var(--muted)">HDMI</text>
-      <text x="477.6" y="340.8" font-size="10" text-anchor="middle" fill="var(--muted)">TYPE-C</text>
-      <text x="553.7" y="354.3" font-size="10" text-anchor="middle" fill="var(--muted)">LCD</text>
-      <text x="637.4" y="354.3" font-size="10" text-anchor="middle" fill="var(--muted)">CAM</text>
-      <rect x="675.2" y="108.6" width="70.2" height="49.7" rx="2" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/>
-      <rect x="675.2" y="158.3" width="70.2" height="49.7" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <rect x="675.2" y="227.4" width="70.2" height="91.8" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <rect x="675.2" y="332.7" width="70.2" height="51.3" rx="2" fill="var(--bg)" stroke="var(--ink)" stroke-width="1"/>
-      <rect x="610.4" y="292.2" width="21.6" height="21.6" rx="2" fill="var(--surface)" stroke="var(--primary)" stroke-width="2"/>
-      <path d="M256.7 394.8 L256.7 438.0" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="256.7" y="475.8" font-size="12" font-weight="700" text-anchor="middle" fill="var(--ink)">PWR IN</text>
-      <text x="256.7" y="490.8" font-size="11" font-weight="400" text-anchor="middle" fill="var(--muted)">USB-C, from the</text>
-      <text x="256.7" y="505.8" font-size="11" font-weight="400" text-anchor="middle" fill="var(--muted)">24 V to 5 V buck</text>
-      <path d="M477.6 394.8 L477.6 438.0" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="477.6" y="475.8" font-size="10" text-anchor="middle" fill="var(--muted)">not the power port</text>
-      <path d="M745.4 132.9 L785.4 132.9" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="791.4" y="114.0" font-size="12" font-weight="700" text-anchor="start" fill="var(--ink)">UP: USB 3.0</text>
-      <text x="791.4" y="129.0" font-size="11" font-weight="400" text-anchor="start" fill="var(--muted)">to the USB hub</text>
-      <path d="M745.4 183.1 L785.4 183.1" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="791.4" y="200.4" font-size="12" font-weight="700" text-anchor="start" fill="var(--ink)">DOWN: USB 2.0</text>
-      <text x="791.4" y="215.4" font-size="11" font-weight="400" text-anchor="start" fill="var(--muted)">spare</text>
-      <path d="M745.4 270.6 L785.4 270.6" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="791.4" y="286.8" font-size="12" font-weight="700" text-anchor="start" fill="var(--ink)">LAN</text>
-      <text x="791.4" y="301.8" font-size="11" font-weight="400" text-anchor="start" fill="var(--muted)">wired network, optional</text>
-      <path d="M745.4 357.0 L785.4 357.0" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="791.4" y="373.2" font-size="12" font-weight="700" text-anchor="start" fill="var(--ink)">USB 2.0</text>
-      <text x="791.4" y="388.2" font-size="11" font-weight="400" text-anchor="start" fill="var(--muted)">spare</text>
-      <path d="M194.6 138.3 L154.6 138.3" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="148.6" y="119.4" font-size="12" font-weight="700" text-anchor="end" fill="var(--ink)">microSD</text>
-      <text x="148.6" y="134.4" font-size="11" font-weight="400" text-anchor="end" fill="var(--muted)">the SorterOS card,</text>
-      <text x="148.6" y="149.4" font-size="11" font-weight="400" text-anchor="end" fill="var(--muted)">at software setup</text>
-      <path d="M610.4 303.0 L594.4 303.0 L594.4 249.0 L459.2 249.0" stroke="var(--muted)" stroke-width="1" fill="none"/>
-      <text x="448.4" y="238.2" font-size="12" font-weight="700" text-anchor="end" fill="var(--ink)">FAN · 5 V, 2-pin</text>
-      <text x="448.4" y="253.2" font-size="11" font-weight="400" text-anchor="end" fill="var(--muted)">see the note below</text>
-      <text x="313.4" y="122.1" font-size="10" text-anchor="middle" fill="var(--muted)">5 V on pins 2 and 4</text>
-    </svg>
-  </div>
-  <figcaption>The Orange Pi 5 from above, in the same orientation as the photo on the <a href="{{ '/hardware/orange-pi-5/' | relative_url }}">Orange Pi 5</a> page. Only the sockets this build uses are marked.</figcaption>
+  <img class="doc-figure" src="https://assets.basically.website/sorter-docs/orange-pi-housing-mounted-view-full-aeca9446f2b9.png" alt="Labelled top view of the Orange Pi's ports, turned the way it sits on the frame.">
+  <figcaption>The Orange Pi's ports, seen from above once the housing is on the frame.</figcaption>
 </figure>
+
+<ul class="bulleted-list">
+  <li><b>Orientation:</b> the south wall, with the two mounting ears, is against the frame. The north wall faces the centre of the machine. East is on your left, west on your right.</li>
+  <li><b>North wall, east to west:</b> USB-C data, HDMI, 3.5 mm audio, USB-C marked <code>PWR IN</code>.</li>
+  <li><b>East wall, top to bottom:</b> USB 2.0, Ethernet, then the blue USB 3.0 over a USB 2.0.</li>
+  <li><b>West wall:</b> microSD slot and the power button.</li>
+  <li>The image shows the plain Orange Pi 5. On the 5 Pro the north wall is HDMI, audio, HDMI, then the USB-C power socket.</li>
+</ul>
 
 <ol class="numbered-steps">
   <li>Plug the buck converter's USB-C lead into the socket the board prints <code>PWR IN</code>. <b>The Pi has two USB-C sockets that look the same</b> and only the one marked <code>PWR IN</code> is a power input. The other is USB 3.1 and DisplayPort, with no power function. Check that the converter is putting out 5 V before it goes anywhere near the Pi, as under <b>Check the lead</b> on <a href="{{ '/hardware/helpers/pi-24v-lead/' | relative_url }}#check-the-lead">Make the Orange Pi's 24 V lead</a> (<code>PWR3</code>).</li>

@@ -19,7 +19,7 @@ tools_needed:
   - A computer to log in over SSH
 ---
 
-The SorterOS image has no desktop and no browser, so a monitor on the Orange Pi shows boot text and nothing else. This page adds a small display service that opens the dashboard fullscreen when the machine starts. After it, the monitor is an information screen: you cannot click anything on it, so use the dashboard from another device. If a mouse is plugged in, moving it brings the browser's address bar back at the top.
+The SorterOS image has no desktop and no browser, so a monitor on the Orange Pi shows boot text and nothing else. This page adds a small display service that opens the dashboard fullscreen when the machine starts. After it, the monitor is an information screen: you cannot click anything on it, so use the dashboard from another device. If a mouse is plugged in, moving it brings the browser's address bar back at the top, until the mouse stops.
 
 Plug the monitor in before you start, then [log in over SSH]({{ '/sorter/ssh/' | relative_url }}) and run each command in order.
 

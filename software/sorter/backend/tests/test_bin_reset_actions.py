@@ -21,6 +21,7 @@ class BinResetActionTests(unittest.TestCase):
                 return_value={"ok": True, "cleared_bins": 1},
             ) as clear_mock,
             patch.object(bins.shared_state, "gc_ref", gc_ref),
+            patch("server.routers.bins._book_bin_inventory", return_value=(None, False)),
         ):
             result = bins.clear_bin_contents(
                 scope="bin",
@@ -59,6 +60,7 @@ class BinResetActionTests(unittest.TestCase):
                 return_value={"ok": True, "cleared_bins": 2},
             ) as clear_mock,
             patch.object(bins.shared_state, "gc_ref", gc_ref),
+            patch("server.routers.bins._book_bin_inventory", return_value=(None, False)),
         ):
             result = bins.clear_bin_category_assignments(scope="layer", layer_index=0)
 
@@ -93,6 +95,7 @@ class BinResetActionTests(unittest.TestCase):
                 return_value={"ok": True, "cleared_bins": 0},
             ) as clear_mock,
             patch.object(bins.shared_state, "gc_ref", gc_ref),
+            patch("server.routers.bins._book_bin_inventory", return_value=(None, False)),
         ):
             result = bins.clear_bin_contents(
                 scope="bin",
@@ -135,6 +138,7 @@ class BinResetActionTests(unittest.TestCase):
                 return_value={"ok": True, "cleared_bins": 2},
             ) as clear_mock,
             patch.object(bins.shared_state, "gc_ref", gc_ref),
+            patch("server.routers.bins._book_bin_inventory", return_value=(None, False)),
         ):
             result = bins.clear_bin_category_assignments(scope="all")
 
@@ -154,3 +158,22 @@ class BinResetActionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_receipt_prints_only_whole_categories(monkeypatch):
+    import types
+    from server import shared_state
+    from server.routers import bins
+
+    metas = {
+        "one": {"name": "Brick 2 x 4", "conditions": {"items": [{"field": "bricklink_id"}, {"field": "part_num"}]}},
+        "wide": {"name": "Minifiguren", "conditions": {"items": [{"field": "bl_category_id"}]}},
+    }
+    monkeypatch.setattr(shared_state, "gc_ref", types.SimpleNamespace(sorting_profile_path="x"), raising=False)
+    import sorting_profile
+
+    monkeypatch.setattr(sorting_profile, "profileSummary", lambda path: {"categories": metas})
+    monkeypatch.setattr(bins, "_current_bin_categories", lambda: [[[["one"]]]])
+    assert bins._receipt_category_names(0, 0, 0) is None
+    monkeypatch.setattr(bins, "_current_bin_categories", lambda: [[[["wide"]]]])
+    assert bins._receipt_category_names(0, 0, 0) == ["Minifiguren"]

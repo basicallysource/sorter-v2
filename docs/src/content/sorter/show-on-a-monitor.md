@@ -12,7 +12,7 @@ last_verified: 2026-12-15
 lede: Plug a monitor into the Orange Pi and have it show the dashboard by itself at every boot, fullscreen, with no keyboard or mouse.
 permalink: /sorter/show-on-a-monitor/
 warning: >-
-  **Tested on one machine:** an Orange Pi 5 Pro and a 1024x600 HDMI monitor.
+  **Tested on one machine:** an Orange Pi 5 (8 GB) and a 1024x600 HDMI monitor.
   Other boards and monitors are not checked.
 tools_needed:
   - A monitor and an HDMI cable

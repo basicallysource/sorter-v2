@@ -107,9 +107,12 @@ The dashboard appears on the monitor in about a minute. Then run `sudo reboot` a
 
 ## The finished result
 
-The monitor shows the dashboard fullscreen after every boot.
+The monitor shows the dashboard after every boot.
 
-<div class="img-placeholder">Photo of the monitor showing the dashboard fullscreen, with nothing else on screen.</div>
+<figure class="single-figure">
+  <img class="doc-figure" src="https://assets.basically.website/sorter-docs/sorteros-kiosk-monitor-dashboard-w1600-281fc61dd9a9.jpg" alt="A small monitor beside a Sorter V2 machine showing the dashboard: camera views on the left and the list of recent pieces on the right">
+  <figcaption>The dashboard on the monitor after a boot. <cite>Photo: Andy.</cite></figcaption>
+</figure>
 
 ## If it does not work
 

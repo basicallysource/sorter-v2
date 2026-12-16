@@ -301,6 +301,7 @@ def phase_overlay(ctx: BuildCtx) -> None:
 
     _set_hostname(ctx)
     _harden_root_fs(ctx)
+    _open_debugfs(ctx)
     _set_wifi_country(ctx)
     _set_timezone_utc(ctx)
 
@@ -393,6 +394,25 @@ def _harden_root_fs(ctx: BuildCtx) -> None:
 # ─── chroot ────────────────────────────────────────────────────────────────
 
 CHROOT_BINDS = ["dev", "proc", "sys", "dev/pts"]
+
+
+DEBUGFS_LINE = "debugfs /sys/kernel/debug debugfs mode=0711 0 0"
+
+
+def _open_debugfs(ctx: BuildCtx) -> None:
+    """Let the backend read the NPU's load without root.
+
+    The RK3588 driver puts it in /sys/kernel/debug/rknpu/load, and debugfs
+    mounts 0700 by default. 0711 lets anyone pass through to a file whose
+    own mode allows it; it does not let them list the directory.
+    """
+    fstab = ctx.mnt / "etc" / "fstab"
+    content = fstab.read_text()
+    if any(line.split()[1:2] == ["/sys/kernel/debug"] for line in content.splitlines()):
+        log("fstab: debugfs already has a line; left alone")
+        return
+    fstab.write_text(content.rstrip("\n") + "\n" + DEBUGFS_LINE + "\n")
+    log("fstab: debugfs mode=0711")
 
 
 def _bind_mounts_up(ctx: BuildCtx) -> None:

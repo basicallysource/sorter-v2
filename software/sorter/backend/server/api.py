@@ -235,6 +235,9 @@ async def onStartup() -> None:
     from status_ping import getStatusPinger
 
     getStatusPinger().start()
+    from system_health import getSampler
+
+    getSampler().start()
     db.watch_realtime_thread()
     from server.routers.sorting_profiles import start_first_default_profile_if_none
 
@@ -248,6 +251,9 @@ async def onShutdown() -> None:
     from status_ping import getStatusPinger
 
     getStatusPinger().stop()
+    from system_health import getSampler
+
+    getSampler().stop()
 
 
 # ---------------------------------------------------------------------------

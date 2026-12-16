@@ -38,7 +38,7 @@ for a GitHub release.
 | `prep` | verify the base image, copy it to `out/work.img` |
 | `grow` | add 4 GiB, grow p1 and the ext4 into it, switch ext4 to `data=ordered` |
 | `mount` | loop-mount p1 at `/mnt/sorteros-build` |
-| `overlay` | copy `overlay/`, bake `/etc/sorteros/{ref,version}`, hostname `sorter`, `errors=panic` in fstab, `fsck.repair=yes panic=10` on the kernel command line |
+| `overlay` | copy `overlay/`, bake `/etc/sorteros/{ref,version}`, hostname `sorter`, `errors=panic` and debugfs `mode=0711` (NPU load without root) in fstab, `fsck.repair=yes panic=10` on the kernel command line |
 | `portal` | build the captive portal (`../portal/`) into the rootfs |
 | `chroot` | run `chroot_apt.sh` inside the rootfs (apt delta, Node, uv, avahi) |
 | `finalize` | unmount, detach, rename to the versioned name |

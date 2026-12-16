@@ -1,3 +1,4 @@
+import Activity from '@lucide/svelte/icons/activity';
 import Camera from '@lucide/svelte/icons/camera';
 import CircuitBoard from '@lucide/svelte/icons/circuit-board';
 import Cloud from '@lucide/svelte/icons/cloud';
@@ -149,6 +150,12 @@ export const controlBoardNavItem: SettingsNavItem = {
 	icon: CircuitBoard
 };
 
+export const monitoringNavItem: SettingsNavItem = {
+	href: '/settings/monitoring',
+	label: 'Monitoring',
+	icon: Activity
+};
+
 export const jitterTestNavItem: SettingsNavItem = {
 	href: '/settings/jitter-test',
 	label: 'Jitter test',
@@ -273,6 +280,7 @@ export const settingsNavItems: SettingsNavEntry[] = [
 	chuteNavItem,
 	storageLayersNavItem,
 	controlBoardNavItem,
+	monitoringNavItem,
 	{ type: 'heading', label: 'Helpers' },
 	incidentsNavItem,
 	cycleTimeNavItem,

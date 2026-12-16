@@ -42,6 +42,12 @@
 	--color-pressed: var(--pressed);
 	--color-soft: var(--soft);
 
+	/* Chart series, in this order (docs/color.md#the-series-colors). */
+	--color-series-1: var(--series-1);
+	--color-series-2: var(--series-2);
+	--color-series-3: var(--series-3);
+	--color-series-4: var(--series-4);
+
 	/* The primary: the operator's pick on a machine (src/lib/theme.svelte.ts). */
 	--color-primary: var(--primary);
 	--color-primary-hover: var(--primary-hover);
@@ -120,6 +126,10 @@
 	--danger-ink: #a80d0f;
 	--info-soft: color-mix(in oklab, var(--info) 10%, transparent);
 	--info-ink: #0055bf;
+	--series-1: #257de0;
+	--series-2: #f47230;
+	--series-3: #00b894;
+	--series-4: #f2a600;
 }
 
 /* Dark. */
@@ -146,6 +156,10 @@
 	--danger-ink: #ff6b66;
 	--info-soft: color-mix(in oklab, var(--info) 26%, transparent);
 	--info-ink: #7fb0ff;
+	--series-1: #338ced;
+	--series-2: #e76624;
+	--series-3: #00a888;
+	--series-4: #d28e05;
 }
 
 /* The same in both modes, or made from the values above. Declared wherever a

@@ -92,6 +92,17 @@ same in both modes and whatever the primary.
   status, the status still wins on its own component.
 - A notice or a badge is its tone's tint, with no outline.
 
+## The series colors
+
+When a chart has more than one series, they take `series-1` to `series-4`, in
+that order, never cycled: blue, orange, aqua, yellow, with their own steps in
+dark mode. The order keeps neighbours apart for color-blind eyes (checked
+against the well in both modes). A chart with more than four series splits
+into several charts instead. Each series also has its name beside its color
+(a legend, or a label at the line's end), because the orange, aqua and yellow
+sit under 3 to 1 on the light well. They never mean a status, and text never
+wears them.
+
 ## Contrast
 
 Text reaches 4.5 to 1 on what it sits on, in both modes, measured on the

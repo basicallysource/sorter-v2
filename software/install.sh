@@ -90,6 +90,25 @@ else
 fi
 
 # ─────────────────────────────────────────────────────────────────────────────
+# 2b. debugfs 0711 on Rockchip boards, so the backend can read the NPU's load
+#     (/sys/kernel/debug/rknpu/load) without root. 0711 lets anyone pass
+#     through to a file whose own mode allows it, not list the directory.
+# ─────────────────────────────────────────────────────────────────────────────
+DEBUGFS_LINE="debugfs /sys/kernel/debug debugfs mode=0711 0 0"
+if grep -qa rockchip /proc/device-tree/compatible 2>/dev/null; then
+    if ! awk '$2 == "/sys/kernel/debug"' /etc/fstab 2>/dev/null | grep -q .; then
+        log "Opening debugfs (mode 0711) so the Monitoring page can show NPU load..."
+        echo "$DEBUGFS_LINE" | sudo tee -a /etc/fstab >/dev/null \
+            || warn "failed to add the debugfs line to /etc/fstab"
+    fi
+    if mountpoint -q /sys/kernel/debug; then
+        sudo mount -o remount,mode=0711 /sys/kernel/debug 2>/dev/null \
+            || warn "debugfs remount failed — NPU load shows after a reboot"
+    fi
+    ok "debugfs readable for NPU load"
+fi
+
+# ─────────────────────────────────────────────────────────────────────────────
 # 3. uv (Python toolchain)
 # ─────────────────────────────────────────────────────────────────────────────
 if ! command -v uv &>/dev/null; then

@@ -395,3 +395,182 @@ def storage(*, force: bool = False) -> dict[str, Any]:
     with _storage_lock:
         _storage_cached = (time.monotonic(), result)
     return result
+
+
+# -------------------------------------------------------------- processes
+# What is running and what each takes, like top: CPU as a share of one core
+# (so one busy thread reads 100 %), the core it last ran on, and memory. The
+# backend's own threads are listed too, by their Python names. Read on
+# request: the CPU figures are the change since the previous request, or
+# over a short wait when there was none lately.
+#
+# A process is named by its program and, for an interpreter, its script:
+# never the rest of its command line, which can hold a token or a password.
+PROCESS_MIN_WINDOW_S = 0.5
+PROCESS_MAX_WINDOW_S = 30.0
+_INTERPRETERS = re.compile(r"^(python[\d.]*|node|bash|sh|perl|ruby)$")
+
+
+def _statFields(text: Optional[str]) -> Optional[tuple[str, list[str]]]:
+    """(name, the fields after it) from a /proc/<pid>/stat line."""
+    if not text:
+        return None
+    open_, close = text.find("("), text.rfind(")")
+    if open_ < 0 or close < 0:
+        return None
+    return text[open_ + 1 : close], text[close + 2 :].split()
+
+
+def _command(proc: Path, name: str) -> str:
+    raw = (proc / "cmdline").read_bytes() if (proc / "cmdline").exists() else b""
+    args = [a.decode(errors="replace") for a in raw.split(b"\0") if a]
+    if not args:
+        return name  # a kernel thread
+    program = os.path.basename(args[0])
+    if _INTERPRETERS.match(program):
+        for arg in args[1:]:
+            if arg in ("-c", "-e"):
+                return f"{program} {arg}"  # the rest is code, not a name
+            if arg == "-m":
+                continue
+            if not arg.startswith("-"):
+                return f"{program} {os.path.basename(arg)}"
+    return program
+
+
+_users_cached: Optional[tuple[float, dict[int, str]]] = None
+
+
+def _users() -> dict[int, str]:
+    global _users_cached
+    if _users_cached is not None and time.monotonic() - _users_cached[0] < 300:
+        return _users_cached[1]
+    try:
+        import pwd
+
+        users = {p.pw_uid: p.pw_name for p in pwd.getpwall()}
+    except Exception:
+        users = {}
+    _users_cached = (time.monotonic(), users)
+    return users
+
+
+class ProcessTable:
+    def __init__(
+        self,
+        *,
+        root: str = "/",
+        self_pid: Optional[int] = None,
+        thread_names=None,
+        clock=time.monotonic,
+        sleep=time.sleep,
+    ) -> None:
+        self._root = Path(root)
+        self._self_pid = self_pid if self_pid is not None else os.getpid()
+        self._thread_names = thread_names or (
+            lambda: {t.native_id: t.name for t in threading.enumerate() if t.native_id is not None}
+        )
+        self._clock = clock
+        self._sleep = sleep
+        self._lock = threading.Lock()
+        self._last: Optional[tuple[float, dict[int, int], dict[int, int]]] = None
+        self._tck = os.sysconf("SC_CLK_TCK") if hasattr(os, "sysconf") else 100
+        self._page = os.sysconf("SC_PAGE_SIZE") if hasattr(os, "sysconf") else 4096
+
+    def _read(self) -> tuple[list[dict[str, Any]], dict[int, int], list[dict[str, Any]], dict[int, int]]:
+        procs: list[dict[str, Any]] = []
+        ticks: dict[int, int] = {}
+        users = _users()
+        for proc in (self._root / "proc").iterdir() if (self._root / "proc").is_dir() else []:
+            if not proc.name.isdigit():
+                continue
+            pid = int(proc.name)
+            try:
+                parsed = _statFields((proc / "stat").read_text())
+                if parsed is None:
+                    continue
+                name, f = parsed
+                ticks[pid] = int(f[11]) + int(f[12])
+                uid = None
+                for line in (proc / "status").read_text().splitlines():
+                    if line.startswith("Uid:"):
+                        uid = int(line.split()[1])
+                        break
+                procs.append(
+                    {
+                        "pid": pid,
+                        "name": name,
+                        "command": _command(proc, name),
+                        "user": users.get(uid, str(uid)) if uid is not None else None,
+                        "state": f[0],
+                        "threads": int(f[17]),
+                        "core": int(f[36]) if len(f) > 36 else None,
+                        "rss_bytes": int(f[21]) * self._page,
+                    }
+                )
+            except (OSError, ValueError, IndexError):
+                continue  # gone while being read
+        threads: list[dict[str, Any]] = []
+        thread_ticks: dict[int, int] = {}
+        names = self._thread_names()
+        task_dir = self._root / "proc" / str(self._self_pid) / "task"
+        for task in task_dir.iterdir() if task_dir.is_dir() else []:
+            try:
+                parsed = _statFields((task / "stat").read_text())
+                if parsed is None:
+                    continue
+                name, f = parsed
+                tid = int(task.name)
+                thread_ticks[tid] = int(f[11]) + int(f[12])
+                threads.append(
+                    {
+                        "tid": tid,
+                        "name": names.get(tid, name),
+                        "state": f[0],
+                        "core": int(f[36]) if len(f) > 36 else None,
+                    }
+                )
+            except (OSError, ValueError, IndexError):
+                continue
+        return procs, ticks, threads, thread_ticks
+
+    def snapshot(self) -> dict[str, Any]:
+        with self._lock:
+            last = self._last
+            if last is None or self._clock() - last[0] > PROCESS_MAX_WINDOW_S:
+                _, ticks, _, thread_ticks = self._read()
+                last = (self._clock(), ticks, thread_ticks)
+                self._sleep(PROCESS_MIN_WINDOW_S)
+            elif self._clock() - last[0] < PROCESS_MIN_WINDOW_S:
+                self._sleep(PROCESS_MIN_WINDOW_S - (self._clock() - last[0]))
+            procs, ticks, threads, thread_ticks = self._read()
+            now = self._clock()
+            window = max(now - last[0], 1e-6)
+
+            def pct(before: dict[int, int], key: int, value: int) -> Optional[float]:
+                if key not in before:
+                    return None  # started during the window
+                return round(100.0 * (value - before[key]) / self._tck / window, 1)
+
+            for p in procs:
+                p["cpu_percent"] = pct(last[1], p["pid"], ticks[p["pid"]])
+            for t in threads:
+                t["cpu_percent"] = pct(last[2], t["tid"], thread_ticks[t["tid"]])
+            self._last = (now, ticks, thread_ticks)
+        return {
+            "at": time.time(),
+            "window_s": round(window, 2),
+            "memory_total_bytes": _memory(self._root).get("total_bytes"),
+            "processes": procs,
+            "backend": {"pid": self._self_pid, "threads": threads},
+        }
+
+
+_process_table: Optional[ProcessTable] = None
+
+
+def getProcessTable() -> ProcessTable:
+    global _process_table
+    if _process_table is None:
+        _process_table = ProcessTable()
+    return _process_table

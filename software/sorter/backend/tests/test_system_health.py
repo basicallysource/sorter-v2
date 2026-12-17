@@ -135,3 +135,46 @@ def test_big_cores_with_different_top_speeds_are_all_big(tmp_path: Path) -> None
         _write(tmp_path, f"sys/devices/system/cpu/cpu{i}/cpufreq/cpuinfo_max_freq", f"{hw}\n")
     kinds = [c["kind"] for c in system_health._cores(tmp_path)]
     assert kinds == ["little"] * 4 + ["big"] * 4
+
+
+def _proc(root: Path, pid: int, name: str, ticks: int, *, cmdline: bytes = b"", uid: int = 0, core: int = 3, rss_pages: int = 10, threads: int = 1, task_of: int | None = None) -> None:
+    f = ["R"] + ["0"] * 10 + [str(ticks), "0"] + ["0"] * 4 + [str(threads)] + ["0"] * 3 + [str(rss_pages)] + ["0"] * 14 + [str(core)] + ["0"] * 5
+    base = f"proc/{task_of}/task/{pid}" if task_of is not None else f"proc/{pid}"
+    _write(root, f"{base}/stat", f"{pid} ({name}) " + " ".join(f))
+    if task_of is None:
+        _write(root, f"{base}/status", f"Name: {name}\nUid:\t{uid}\t{uid}\t{uid}\t{uid}\n")
+        (root / base / "cmdline").write_bytes(cmdline)
+
+
+def test_processes_cpu_from_the_change_and_names_without_arguments(tmp_path: Path) -> None:
+    _write(tmp_path, "proc/meminfo", "MemTotal:  8000000 kB\nMemAvailable:  6000000 kB\n")
+    _proc(tmp_path, 1, "systemd", 0, cmdline=b"/sbin/init\0splash\0")
+    _proc(tmp_path, 50, "python3", 0, cmdline=b"/usr/bin/python3\0-u\0/opt/sorter/main.py\0--token\0secret\0", threads=12)
+    _proc(tmp_path, 60, "python3", 0, cmdline=b"python3\0-c\0import secret\0")
+    _proc(tmp_path, 70, "kworker/0:1", 0)
+    _proc(tmp_path, 51, "python3", 0, task_of=50)
+    _proc(tmp_path, 52, "python3", 0, task_of=50)
+    clock = [100.0]
+
+    def sleep(s: float) -> None:
+        clock[0] += s
+        # Over the wait (0.5 s at 100 ticks/s): pid 50 used 50 ticks, one thread all of them.
+        _proc(tmp_path, 50, "python3", 50, cmdline=b"/usr/bin/python3\0-u\0/opt/sorter/main.py\0--token\0secret\0", threads=12)
+        _proc(tmp_path, 51, "python3", 50, core=6, task_of=50)
+
+    table = system_health.ProcessTable(root=str(tmp_path), self_pid=50, thread_names=lambda: {51: "perception-c4"}, clock=lambda: clock[0], sleep=sleep)
+    table._tck = 100
+    snap = table.snapshot()
+    by = {p["pid"]: p for p in snap["processes"]}
+    assert by[50]["cpu_percent"] == 100.0  # a share of one core
+    assert by[50]["command"] == "python3 main.py"
+    assert "secret" not in str(snap)
+    assert by[60]["command"] == "python3 -c"
+    assert by[1]["command"] == "init"
+    assert by[70]["command"] == "kworker/0:1"  # a kernel thread: no command line
+    assert by[50]["threads"] == 12 and by[50]["rss_bytes"] == 10 * table._page
+    assert by[1]["user"] is not None
+    threads = {t["tid"]: t for t in snap["backend"]["threads"]}
+    assert threads[51] == {"tid": 51, "name": "perception-c4", "state": "R", "core": 6, "cpu_percent": 100.0}
+    assert threads[52]["name"] == "python3" and threads[52]["cpu_percent"] == 0.0
+    assert snap["memory_total_bytes"] == 8000000 * 1024

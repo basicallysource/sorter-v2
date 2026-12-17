@@ -7,6 +7,8 @@
 	import Stat from '$lib/components/ui/Stat.svelte';
 	import CollapsibleSection from '$lib/components/CollapsibleSection.svelte';
 	import ProgressBar from '$lib/components/ui/ProgressBar.svelte';
+	import Button from '$lib/components/ui/Button.svelte';
+	import SegmentedControl from '$lib/components/ui/SegmentedControl.svelte';
 	import Gauge from '@lucide/svelte/icons/gauge';
 	import Thermometer from '@lucide/svelte/icons/thermometer';
 	import HistoryChart, { type ChartSeries } from '$lib/components/monitoring/HistoryChart.svelte';
@@ -76,6 +78,7 @@
 	// One part of the chip: its units' load, its sensors' temperatures.
 	type Unit = {
 		name: string;
+		core?: number;
 		pct: number | null;
 		sub?: string;
 		subWarn?: boolean;
@@ -144,6 +147,82 @@
 		return () => clearInterval(id);
 	});
 
+	// What is running and what each takes, like top. The backend reads it on
+	// request, so the page asks less often than for the health samples.
+	type Proc = {
+		pid: number;
+		name: string;
+		command: string;
+		user: string | null;
+		state: string;
+		threads: number;
+		core: number | null;
+		rss_bytes: number;
+		cpu_percent: number | null;
+	};
+	type Thread = {
+		tid: number;
+		name: string;
+		state: string;
+		core: number | null;
+		cpu_percent: number | null;
+	};
+	type Processes = {
+		window_s: number;
+		memory_total_bytes: number | null;
+		processes: Proc[];
+		backend: { pid: number; threads: Thread[] };
+	};
+	let processes = $state<Processes | null>(null);
+	async function loadProcesses() {
+		try {
+			const res = await fetch(`${backendBase()}/api/system/processes`);
+			if (res.ok) processes = (await res.json()) as Processes;
+		} catch {
+			// an older backend has no process list: the section stays out
+		}
+	}
+	$effect(() => {
+		void loadProcesses();
+		const id = setInterval(() => void loadProcesses(), 5000);
+		return () => clearInterval(id);
+	});
+
+	const PROCESS_ROWS = 15;
+	const THREAD_ROWS = 10;
+	let processSort = $state<'cpu' | 'memory'>('cpu');
+	let showAllProcesses = $state(false);
+	const sortedProcesses = $derived.by(() => {
+		const list = [...(processes?.processes ?? [])];
+		list.sort((a, b) =>
+			processSort === 'cpu'
+				? (b.cpu_percent ?? -1) - (a.cpu_percent ?? -1) || b.rss_bytes - a.rss_bytes
+				: b.rss_bytes - a.rss_bytes
+		);
+		return showAllProcesses ? list : list.slice(0, PROCESS_ROWS);
+	});
+	let showAllThreads = $state(false);
+	const threadCount = $derived(processes?.backend.threads.length ?? 0);
+	const busyThreads = $derived.by(() => {
+		const list = [...(processes?.backend.threads ?? [])].sort(
+			(a, b) => (b.cpu_percent ?? -1) - (a.cpu_percent ?? -1)
+		);
+		return showAllThreads ? list : list.slice(0, THREAD_ROWS);
+	});
+	// A process keeping one core busy reads 100 %; tinted the way a core is.
+	function procTone(pct: number | null): string {
+		const t = tone(pct, LOAD.good, LOAD.warn);
+		return t && t !== 'success' ? TONE_INK[t] : '';
+	}
+	const STATES: Record<string, string> = {
+		R: 'Running',
+		S: 'Sleeping',
+		D: 'Waiting on disk',
+		Z: 'Zombie',
+		T: 'Stopped',
+		I: 'Idle'
+	};
+
 	$effect(() => {
 		void load();
 		const id = setInterval(() => void load(), 2500);
@@ -179,6 +258,7 @@
 		const core = latest?.cpu.cores[i];
 		return {
 			name: `Core ${i}`,
+			core: i,
 			pct: latest?.cpu.per_core_percent[i] ?? null,
 			sub: core
 				? capped(core)
@@ -341,6 +421,20 @@
 		for (let i = 0; i < items.length; i += 4) out.push(items.slice(i, i + 4));
 		return out;
 	}
+	// Each core's line color in its chart, so the process and thread tables
+	// can mark a core the same way. Colors repeat between charts (Core 0 and
+	// Core 4 share one), so the tables keep the core's number beside it.
+	const SERIES = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)'];
+	const coreColors = $derived.by(() => {
+		const out = new Map<number, string>();
+		for (const section of sections)
+			for (const group of chunks(section.units))
+				group.forEach((u, j) => {
+					if (u.core != null) out.set(u.core, group.length > 1 ? SERIES[j] : 'var(--primary)');
+				});
+		return out;
+	});
+
 	const overall = (key: 'cpu_percent' | 'memory_percent' | 'max_celsius'): ChartSeries[] => [
 		{ name: key, values: history.map((h) => h[key]) }
 	];
@@ -586,6 +680,123 @@
 			</CollapsibleSection>
 		{/if}
 
+		{#if processes}
+			<CollapsibleSection title="Processes" storageKey="monitoring.processes">
+				{#snippet actions()}
+					<span class="text-sm text-ink-muted">{processes?.processes.length} running</span>
+					<SegmentedControl
+						bind:value={processSort}
+						options={[
+							{ value: 'cpu', label: 'By CPU' },
+							{ value: 'memory', label: 'By memory' }
+						]}
+						label="Sort processes"
+						size="sm"
+					/>
+				{/snippet}
+				<p class="px-(--pad-panel) pb-3 text-sm text-ink-muted">
+					What is running and what each takes, over the last {processes.window_s.toFixed(0)} s. CPU is
+					a share of one core: a process that keeps one core busy reads 100 %, one busy on several cores
+					reads more. Core is the one it ran on last; a busy process moving from core to core is normal.
+				</p>
+				<div class="overflow-x-auto border-t border-line">
+					<table class="data-table">
+						<thead>
+							<tr>
+								<th>Process</th>
+								<th class="num">PID</th>
+								<th>User</th>
+								<th class="num">CPU</th>
+								<th>Core</th>
+								<th class="num">Memory</th>
+								<th class="num">Threads</th>
+								<th>State</th>
+							</tr>
+						</thead>
+						<tbody>
+							{#each sortedProcesses as p (p.pid)}
+								<tr>
+									<td class="max-w-64 truncate" title={p.name}>
+										{p.command}{#if p.pid === processes.backend.pid}
+											<span class="ml-1.5 text-ink-muted">· Sorter backend</span>{/if}
+									</td>
+									<td class="num">{p.pid}</td>
+									<td>{p.user ?? '–'}</td>
+									<td class="num {procTone(p.cpu_percent)}">
+										{p.cpu_percent == null ? '–' : `${fmtPct(p.cpu_percent)} %`}
+									</td>
+									<td>{@render coreCell(p.core)}</td>
+									<td class="num">
+										{#if p.rss_bytes > 0}{fmtBytes(
+												p.rss_bytes
+											)}{#if processes.memory_total_bytes}{' '}<span class="text-ink-muted"
+													>· {fmtPct((100 * p.rss_bytes) / processes.memory_total_bytes)} %</span
+												>{/if}{:else}–{/if}
+									</td>
+									<td class="num">{p.threads}</td>
+									<td>{STATES[p.state] ?? p.state}</td>
+								</tr>
+							{/each}
+						</tbody>
+					</table>
+				</div>
+				{#if processes.processes.length > PROCESS_ROWS}
+					<div class="border-t border-line px-2 py-1.5">
+						<Button
+							size="sm"
+							variant="ghost"
+							onclick={() => (showAllProcesses = !showAllProcesses)}
+						>
+							{showAllProcesses
+								? `Show the top ${PROCESS_ROWS}`
+								: `Show all ${processes.processes.length}`}
+						</Button>
+					</div>
+				{/if}
+			</CollapsibleSection>
+
+			{#if busyThreads.length > 0}
+				<CollapsibleSection title="Sorter backend threads" storageKey="monitoring.threads">
+					<p class="px-(--pad-panel) pb-3 text-sm text-ink-muted">
+						The backend's {showAllThreads ? threadCount : Math.min(THREAD_ROWS, threadCount)}
+						{showAllThreads ? 'threads, busiest first' : 'busiest threads'}, by the names the
+						backend gives them, so a busy one points at the part of the Sorter doing the work.
+					</p>
+					<div class="overflow-x-auto border-t border-line">
+						<table class="data-table">
+							<thead>
+								<tr>
+									<th>Thread</th>
+									<th class="num">CPU</th>
+									<th>Core</th>
+									<th>State</th>
+								</tr>
+							</thead>
+							<tbody>
+								{#each busyThreads as t (t.tid)}
+									<tr>
+										<td class="max-w-80 truncate">{t.name}</td>
+										<td class="num {procTone(t.cpu_percent)}">
+											{t.cpu_percent == null ? '–' : `${fmtPct(t.cpu_percent)} %`}
+										</td>
+										<td>{@render coreCell(t.core)}</td>
+										<td>{STATES[t.state] ?? t.state}</td>
+									</tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+					{#if threadCount > THREAD_ROWS}
+						<div class="border-t border-line px-2 py-1.5">
+							<Button size="sm" variant="ghost" onclick={() => (showAllThreads = !showAllThreads)}>
+								{showAllThreads ? `Show the top ${THREAD_ROWS}` : `Show all ${threadCount}`}
+							</Button>
+						</div>
+					{/if}
+				</CollapsibleSection>
+			{/if}
+		{/if}
+
 		<CollapsibleSection title="System" storageKey="monitoring.system">
 			<div class="divide-y divide-line border-t border-line text-sm">
 				{#if latest.memory.swap_total_bytes}
@@ -606,6 +817,24 @@
 		<p class="text-sm text-ink-muted">Reading the computer…</p>
 	{/if}
 </div>
+
+<!-- A core, marked with its line's color in the core charts. -->
+{#snippet coreCell(core: number | null)}
+	{#if core == null}
+		–
+	{:else}
+		<span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+			{#if coreColors.has(core)}
+				<span
+					class="inline-block size-2 shrink-0 rounded-full"
+					style="background: {coreColors.get(core)}"
+					aria-hidden="true"
+				></span>
+			{/if}
+			Core {core}
+		</span>
+	{/if}
+{/snippet}
 
 <!-- A row of tiles of one kind, under its name and icon: load or temperature. -->
 {#snippet tileRow(kind: 'load' | 'temp', tiles: Tile[])}

@@ -37,6 +37,7 @@ What `install.sh` actually does, in order:
 <ol class="numbered-steps">
   <li><strong><code>apt install</code></strong> the system packages: <code>git</code>, <code>curl</code>, <code>build-essential</code>, <code>libgl1</code>, <code>libglib2.0-0</code>, <code>lsof</code>, <code>v4l-utils</code>. <code>libgl1</code> is what OpenCV needs at import time.</li>
   <li><strong>Install a udev rule</strong> for Raspberry Pi Pico boards (<code>/etc/udev/rules.d/99-sorter-pico.rules</code>), so Pico USB access belongs to the <code>plugdev</code> group plus the active desktop seat user. The installer adds your user to <code>plugdev</code>; a headless or SSH session needs a logout and login before that takes effect.</li>
+  <li><strong>On a Rockchip board, mount debugfs with mode <code>0711</code></strong> (a line in <code>/etc/fstab</code> and a remount), so the backend can read the NPU's load for the Monitoring page without root.</li>
   <li><strong>Install <code>uv</code></strong>, the Python toolchain, if it is not already on the box. <code>uv</code> then fetches the exact Python version the project pins, so you do not need <code>apt python3</code>.</li>
   <li><strong>Install Node.js 20.x and <code>pnpm</code></strong> via NodeSource. <code>pnpm</code> is what the dev runner invokes, so <code>npm</code> and <code>yarn</code> do not substitute.</li>
   <li><strong>Write <code>software/.env</code></strong> if there is not one already.</li>

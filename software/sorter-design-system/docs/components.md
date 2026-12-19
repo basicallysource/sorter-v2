@@ -258,7 +258,8 @@ layout; a fifth kind of message is a panel, not a new notice.
 - **Charts** are SVG drawn in the component, on a well: a series is 1.5px in
   the primary (`vector-effect: non-scaling-stroke`), gridlines are `line`,
   labels are 12px muted. No chart library, and no legend where one series
-  needs none.
+  needs none. Several series take the series colors in order
+  ([color.md](color.md#the-series-colors)), with a legend.
 
 ## Navigation
 

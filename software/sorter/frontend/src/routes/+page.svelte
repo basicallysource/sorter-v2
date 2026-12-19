@@ -17,6 +17,7 @@
 	import CameraChannelControls from '$lib/components/CameraChannelControls.svelte';
 	import CameraFeed from '$lib/components/CameraFeed.svelte';
 	import CollapsibleSection from '$lib/components/CollapsibleSection.svelte';
+	import ComputerHealthStrip from '$lib/components/ComputerHealthStrip.svelte';
 	import RecentObjects from '$lib/components/RecentObjects.svelte';
 	import TrainingPanel from '$lib/components/training/TrainingPanel.svelte';
 	import { getTraining, type TrainingState } from '$lib/training/api';
@@ -291,6 +292,9 @@
 						{/snippet}
 						<RuntimeStats span={runtimeSpan} />
 					</CollapsibleSection>
+				</div>
+				<div class="max-lg:order-last lg:contents">
+					<ComputerHealthStrip baseUrl={currentBackendBaseUrl()} />
 				</div>
 			</div>
 		</div>

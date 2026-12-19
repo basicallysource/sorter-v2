@@ -171,10 +171,12 @@ def get_timeseries(db: Session, machine_ids: list[Any]) -> list[dict[str, Any]]:
     machine_first_day: dict[str, Any] = {}
     for r in rows:
         d = r.day
-        cell = day_agg.setdefault(d, {"pieces": 0, "distributed": 0, "active": 0.0, "cap": 0.0, "ppms": []})
+        cell = day_agg.setdefault(d, {"pieces": 0, "distributed": 0, "active": 0.0, "cap": 0.0, "ppms": [], "machines": 0})
         cell["pieces"] += r.pieces_seen
         cell["distributed"] += r.distributed
         cell["active"] += r.active_seconds
+        if r.pieces_seen > 0:
+            cell["machines"] += 1
         if r.active_seconds and r.active_seconds > 0:
             ppm = r.distributed * 60.0 / r.active_seconds
             cell["cap"] += ppm * MINUTES_PER_DAY
@@ -204,6 +206,7 @@ def get_timeseries(db: Session, machine_ids: list[Any]) -> list[dict[str, Any]]:
                 "pieces_seen": cell["pieces"],
                 "distributed": cell["distributed"],
                 "active_seconds": round(cell["active"], 1),
+                "active_machines": cell["machines"],
                 "avg_ppm": round(avg_ppm, 3),
                 "throughput_ppm": round(throughput, 3),
                 "capacity_per_day": round(cell["cap"], 1),

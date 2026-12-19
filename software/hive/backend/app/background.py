@@ -42,6 +42,7 @@ from app.services.catalog_tasks import get_catalog_task_runner
 from app.services.default_profiles import start_default_profiles_thread
 from app.services.fleet_mass import get_fleet_mass_worker
 from app.services.fleet_records import get_fleet_records_worker
+from app.services.fleet_reliability import get_fleet_reliability_worker
 from app.services.job_queue import get_job_worker
 from app.services.labeling_queue import get_labeling_queue_worker
 from app.services.machine_stats import get_machine_stats_worker
@@ -164,6 +165,7 @@ def workers() -> list[Worker]:
         _periodic(get_machine_stats_worker),
         _periodic(get_fleet_mass_worker),
         _periodic(get_fleet_records_worker),
+        _periodic(get_fleet_reliability_worker),
         _periodic(get_storage_stats_worker),
         _periodic(get_labeling_queue_worker),
         Worker(

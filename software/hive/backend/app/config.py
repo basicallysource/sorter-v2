@@ -131,6 +131,15 @@ class Settings(BaseSettings):
     # stats worker keeps and a day of pieces, on a clock and never a request.
     # 60s floor.
     FLEET_RECORDS_REFRESH_INTERVAL_MINUTES: int = 15
+    # How often the anonymized fleet reliability & continuous-run summary is
+    # recomputed (services/fleet_reliability.py). Folds machine_daily_stats and
+    # incrementally updates only changed machine-days in the 30-day window.
+    # 60s floor.
+    FLEET_RELIABILITY_REFRESH_INTERVAL_MINUTES: int = 30
+    # Short single-flight in-process TTL cache for GET /api/public/stats so
+    # bursts or overlapping polls never recompute the cached fold concurrently.
+    # Set to 0 to disable (tests).
+    PUBLIC_STATS_CACHE_TTL_SECONDS: float = 15.0
     # The general job queue (app.services.job_queue): rows in `jobs`, run by
     # worker threads in the process that runs background work (HIVE_ROLE
     # worker or all; a web process never runs jobs, whatever this says). Off

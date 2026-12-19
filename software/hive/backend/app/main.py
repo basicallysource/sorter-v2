@@ -49,6 +49,7 @@ from app.routers import (
     machines,
     model_defaults,
     models as models_router,
+    part_images,
     piece_color_labels,
     agent,
     kits,
@@ -135,6 +136,8 @@ app.include_router(color_models.router)
 app.include_router(color_predict.router)
 app.include_router(public_stats.router)
 app.include_router(public_catalog.router)
+app.include_router(part_images.router)
+app.include_router(part_images.admin_router)
 app.include_router(link_models.router)
 app.include_router(swatch_models.router)
 app.include_router(swatch_models.sample_router)

@@ -53,6 +53,8 @@ in [`agent-docs/`](agent-docs/):
 - [`agent-docs/query-plans.md`](agent-docs/query-plans.md) — how that rule is
   enforced: a production-sized seeded database and a test that EXPLAINs every
   list and count the API serves, and what to do when it fails.
+- [`agent-docs/part-images.md`](agent-docs/part-images.md) — pictures of
+  parts beside the parts catalog: the table, the bulk write, and the reads.
 
 > **⚠️ These docs are only useful if they match the code.**
 > If you change anything the docs describe — auth flows, credential types,

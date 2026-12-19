@@ -544,6 +544,24 @@ class ProfileCatalogService:
             "part_img_url": part.get("part_img_url"),
         }
 
+    def list_parts(self, cat_id: int | None = None) -> list[dict[str, Any]]:
+        """Every part in one category, or in the whole catalog, by part number:
+        part_num, name, part_cat_id. Reads the in-memory mirror."""
+        parts = [
+            {"part_num": p["part_num"], "name": p.get("name"), "part_cat_id": p.get("part_cat_id")}
+            for p in list(self._parts_data.parts.values())
+            if cat_id is None or p.get("part_cat_id") == cat_id
+        ]
+        parts.sort(key=lambda p: p["part_num"])
+        return parts
+
+    def category(self, cat_id: int) -> dict[str, Any] | None:
+        """One Rebrickable part category: id and name, or None."""
+        category = self._parts_data.categories.get(cat_id)
+        if category is None:
+            return None
+        return {"id": cat_id, "name": category.get("name")}
+
     def admin_overview(self) -> dict[str, Any]:
         with self._lock:
             overview = profile_db.adminCatalogOverview(self._conn)

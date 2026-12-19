@@ -190,6 +190,8 @@
 		{ scope: 'contributors:read', label: 'Read the contributor leaderboard' },
 		{ scope: 'parts:read', label: 'Read the parts catalog' },
 		{ scope: 'parts:prices', label: 'Read parts market prices' },
+		{ scope: 'images:read', label: 'Read pictures of parts' },
+		{ scope: 'images:write', label: 'Add and update pictures of parts' },
 		{ scope: 'server_health:read', label: 'Read server health (storage, DB size, memory)' }
 	];
 	const visibleScopes = $derived(

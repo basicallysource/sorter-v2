@@ -28,6 +28,7 @@ from app.models.sorting_profile_ai_message import SortingProfileAiMessage  # noq
 from app.models.machine_profile_assignment import MachineProfileAssignment  # noqa: E402, F401
 from app.models.machine_set_progress import MachineSetProgress  # noqa: E402, F401
 from app.models.kit import Kit  # noqa: E402, F401
+from app.models.part_image import PartImage  # noqa: E402, F401
 from app.models.machine_config_backup import MachineConfigBackup  # noqa: E402, F401
 from app.models.machine_hardware_report import MachineHardwareReport  # noqa: E402, F401
 from app.models.machine_telemetry import MachineTelemetryRecord  # noqa: E402, F401

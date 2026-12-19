@@ -29,7 +29,8 @@ Design philosophy: **a key grants exactly what its scopes say, nothing more.**
   `models:read`, `models:write`, `samples:read`, `samples:write`,
   `keys:manage`, `stats:read`, `fleet:read`, `fleet:anon`,
   `contributors:read`, `parts:read`, `parts:prices`, `server_health:read`,
-  `profiles:read`, `profiles:write`, `records:read`, `predictions:write`.
+  `profiles:read`, `profiles:write`, `records:read`, `predictions:write`,
+  `images:read`, `images:write`.
   The picker in `frontend/src/routes/settings/+page.svelte` is a hand-kept copy
   of this list — a scope missing there cannot be minted from the UI at all, so
   add it in the same change.
@@ -54,8 +55,9 @@ Design philosophy: **a key grants exactly what its scopes say, nothing more.**
   session (it spends the user's own model key). A version saved through a key
   records the key (`sorting_profile_versions.created_via_key_id`), so the
   profile page can say which assistant changed it.
-- The last six are the **service-to-service surface** —
-  `routers/public_stats.py` and `routers/public_catalog.py`. Every tier of it
+- The scopes in the table below are the **service-to-service surface** —
+  `routers/public_stats.py`, `routers/public_catalog.py` and the reads of
+  `routers/part_images.py`. Every tier of it
   additionally requires the key's owner to be an admin and the key to be
   unconstrained, and both conditions live in `deps.resolve_public_scopes` so an
   endpoint cannot forget one. Register a new endpoint there with
@@ -69,6 +71,7 @@ Design philosophy: **a key grants exactly what its scopes say, nothing more.**
   | `contributors:read` | `/contributors` — who has been labelling | names contributors |
   | `parts:read` | the parts catalog: identity, category, geometry, weight, colors | — |
   | `parts:prices` | adds the price block to every catalog row | market data is a licensed feed, not a fact about a brick |
+  | `images:read` | `/part-images`, `/part-images/variants`, `/part-images/gaps`, `/parts/{part_num}/images`, `/categories/{id}/images` — pictures of parts; also adds `images` to `/parts/{part_num}` | — |
 
 - `stats:read` is also the replacement for the legacy `PUBLIC_STATS_API_KEY`
   shared secret, which stays accepted **on that tier only** until consumers cut
@@ -97,6 +100,10 @@ Design philosophy: **a key grants exactly what its scopes say, nothing more.**
   set (`_PRICE_FIELDS`), so a price field added upstream is excluded by default
   instead of leaking until somebody notices; add its name there in the same
   change.
+- **`images:write` is the bulk write of pictures of parts**
+  (`POST /api/admin/part-images`, agent-docs/part-images.md), paired the
+  ordinary way: `require_role_flex("admin")` + `require_api_key_scopes(...)` +
+  CSRF for a cookie session.
 - **`server_health:read` is not part of that public surface** — it is the one
   route under `/api/admin` a key can reach, and it uses the ordinary
   `require_role_flex("admin")` + `require_api_key_scopes(...)` pairing rather

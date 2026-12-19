@@ -30,20 +30,25 @@ from typing import Any
 
 from fastapi import APIRouter, Body, Depends, Query
 from pydantic import BaseModel, Field
+from sqlalchemy.orm import Session
 
 from app.deps import (
+    API_KEY_SCOPE_IMAGES_READ,
     API_KEY_SCOPE_PARTS_PRICES,
     API_KEY_SCOPE_PARTS_READ,
+    get_db,
     optional_public_scope,
     require_public_scope,
 )
 from app.errors import APIError
+from app.services import part_images
 from app.services.profile_catalog import get_profile_catalog_service
 
 router = APIRouter(prefix="/api/public", tags=["public-catalog"])
 
 require_parts_key = require_public_scope(API_KEY_SCOPE_PARTS_READ)
 has_prices_scope = optional_public_scope(API_KEY_SCOPE_PARTS_PRICES)
+has_images_scope = optional_public_scope(API_KEY_SCOPE_IMAGES_READ)
 
 # One request, one sqlite pass. Well above what a question about the fleet's
 # part distribution needs (the distributions in /stats are fifteen deep) and
@@ -107,6 +112,8 @@ def get_public_part(
     part_num: str,
     color_id: int | None = None,
     with_prices: bool = Depends(has_prices_scope),
+    with_images: bool = Depends(has_images_scope),
+    db: Session = Depends(get_db),
 ):
     """One part in full: identity, category, years, size, weight, image.
 
@@ -116,11 +123,22 @@ def get_public_part(
 
     `color_id` selects the color-specific price where one exists, and is inert
     for a key without the price scope.
+
+    `images` is the part's pictures (as `/parts/{part_num}/images` serves
+    them) for a key that also holds `images:read`: an empty list when it has
+    none, and absent for a key without the scope.
     """
-    row = get_profile_catalog_service().piece_metadata(part_num, color_id)
+    catalog = get_profile_catalog_service()
+    row = catalog.piece_metadata(part_num, color_id)
     if row is None:
         raise APIError(404, f"No catalog entry for {part_num}", "PART_NOT_FOUND")
-    return _project(row, with_prices=with_prices)
+    out = _project(row, with_prices=with_prices)
+    if with_images:
+        _summary, numbers = part_images.part_numbers(catalog, part_num)
+        rows = part_images.images_for_parts(db, numbers, variant=None, theme=None, color_id=None)
+        names = part_images.color_names(catalog)
+        out["images"] = [part_images.serialize(r, names) for r in rows]
+    return out
 
 
 class BatchPartRef(BaseModel):

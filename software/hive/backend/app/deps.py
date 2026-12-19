@@ -82,6 +82,12 @@ API_KEY_SCOPE_RECORDS_READ = "records:read"
 # Hive (the records API). Admin-only: what it writes shows wherever those
 # pieces' colours and parts do.
 API_KEY_SCOPE_PREDICTIONS_WRITE = "predictions:write"
+# Pictures of parts (routers/part_images.py). Read is served on the
+# service-to-service surface beside `parts:read`, and is a scope of its own
+# because it is a new surface, not a reuse of a neighbour. Write is the bulk
+# write of pictures, admin-only.
+API_KEY_SCOPE_IMAGES_READ = "images:read"
+API_KEY_SCOPE_IMAGES_WRITE = "images:write"
 # The scopes any user may put on a key. The rest are for admins: they reach
 # fleet-wide or server data.
 USER_GRANTABLE_API_KEY_SCOPES = frozenset(
@@ -106,6 +112,8 @@ VALID_API_KEY_SCOPES = frozenset(
         API_KEY_SCOPE_PROFILES_WRITE,
         API_KEY_SCOPE_RECORDS_READ,
         API_KEY_SCOPE_PREDICTIONS_WRITE,
+        API_KEY_SCOPE_IMAGES_READ,
+        API_KEY_SCOPE_IMAGES_WRITE,
     }
 )
 

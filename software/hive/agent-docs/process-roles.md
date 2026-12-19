@@ -33,7 +33,7 @@ that starts them (both entrypoints call `background.start()`):
 | `teacher-worker` | Runs teacher jobs (OpenRouter / Perceptron) |
 | `condition-worker` | The condition auto-labeler (off unless `CONDITION_WORKER_ENABLED`) |
 | `machine-stats-worker` | Per-machine stats cache, the daily analytics table and the per-day piece tables the fleet workers read, from what changed since its last pass (`agent-docs/stats.md`) |
-| `fleet-mass-worker`, `fleet-records-worker` | What `/api/public/fleet/mass` and `/fleet/records` serve |
+| `fleet-mass-worker`, `fleet-records-worker`, `fleet-reliability-worker` | What `/api/public/fleet/mass`, `/fleet/records`, and `/fleet/reliability` serve |
 | `storage-stats-worker` | Walks the object store for the admin server-health page |
 | `labeling-queue-worker` | The labeling queue (`agent-docs/labeling-queue.md`) |
 | `job-worker` | The job queue (`agent-docs/jobs.md`; off unless `JOB_WORKER_ENABLED`) |
@@ -52,7 +52,7 @@ row per name:
 - **Published answers** (`published:<what>`). A worker whose output requests
   serve publishes it there on every pass (`worker_state.publish`) and the
   endpoint reads it (`worker_state.published`); never a module global, which
-  the web process cannot see. `fleet_mass` and `fleet_records` work this way.
+  the web process cannot see. `fleet_mass`, `fleet_records`, and `fleet_reliability` work this way.
 - **The heartbeat** (`heartbeat`). Every `WORKER_HEARTBEAT_INTERVAL_S` (15 s)
   the worker process writes its role, host, pid and every worker's
   `status()`, and the catalog's sync status. The admin pages read it in a web

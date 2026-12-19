@@ -59,6 +59,7 @@ COMMON_WORKERS = {
     "machine-stats-worker",
     "fleet-mass-worker",
     "fleet-records-worker",
+    "fleet-reliability-worker",
     "storage-stats-worker",
     "labeling-queue-worker",
     "job-worker",

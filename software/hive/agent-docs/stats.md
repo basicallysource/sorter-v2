@@ -50,8 +50,10 @@ distinct count the number of keys, a name the max over days (taken in SQL, so
 the database's collation decides as before), active time the sum of each day's
 gaps plus the gap across each midnight (from the day rows' last and first
 pieces), in exact decimal seconds as Postgres gave them. `fleet_mass` reads the
-part totals and `fleet_records` the first classified sighting per key, so
-neither scans pieces either. `tests/test_piece_days.py` changes pieces every
+part totals, `fleet_records` the first classified sighting per key, and
+`fleet_reliability` folds `machine_daily_stats` plus an incremental 30-day
+per-day segment cache in `worker_state` (querying `(machine_id, seen_at)` only
+for days whose piece count changed), so none of them scan all of `machine_pieces`. `tests/test_piece_days.py` changes pieces every
 way the app does and compares against the old scans after each pass; the
 switch was checked the same way against production's data, machine by machine.
 

@@ -37,6 +37,12 @@ fleet has sorted by weight rather than by count. No machine and no person in
 it, so it belongs beside `/stats` — the consumer drawing the headline counter is
 the one that wants this next to it.
 
+**`GET /fleet/reliability` is in the anonymous tier** (scope `stats:read`):
+fleet-wide runtime hours, continuous-run distributions, anonymized top-cohort
+averages, streaks, and ramp-up times. Served from the worker's published
+snapshot (also carried on `/stats` under `reliability`) with no per-machine
+identifiers and no computation on the request path.
+
 The split is enforced by SCOPE and not by convention, which is the whole point:
 a key minted for the website carries `stats:read` alone and is refused the
 roster, so leaking it costs aggregates rather than a list of owners. Every tier
@@ -57,6 +63,8 @@ below after cutover.
 
 import hashlib
 import hmac
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Header, HTTPException
@@ -82,7 +90,7 @@ from app.models.machine_piece import MachinePiece
 from app.models.machine_stats_cache import MachineStatsCache
 from app.models.user import User
 from app.models.user_identity import UserIdentity
-from app.services import analytics, fleet_detail, fleet_mass, fleet_records, leaderboard, machine_stats
+from app.services import analytics, fleet_detail, fleet_mass, fleet_records, fleet_reliability, leaderboard, machine_stats
 
 router = APIRouter(prefix="/api/public", tags=["public-stats"])
 
@@ -149,18 +157,24 @@ require_fleet_anon_key = require_public_scope(API_KEY_SCOPE_FLEET_ANON)
 require_fleet_detail_key = require_public_scope(API_KEY_SCOPE_FLEET_DETAIL)
 
 
-@router.get("/stats", dependencies=[Depends(require_stats_key)])
-def get_public_stats(db: Session = Depends(get_db)):
-    """Aggregate analytics across every non-archived machine — the same block the
-    admin all-machines dashboard renders, minus any per-owner PII.
+# Short single-flight in-process cache for `/api/public/stats`. Even though
+# `/stats` folds cached tables rather than scanning machine_pieces, folding
+# every machine's part/color maps still costs ~1s of Python CPU. A brief TTL
+# with a single-flight lock guarantees overlapping polls share one fold.
+_stats_cache_lock = threading.Lock()
+_stats_cache_payload: dict | None = None
+_stats_cache_expires_at: float = 0.0
 
-    This is the most-called endpoint hive has: the website's live counter polls
-    it through an edge cache that misses once per Cloudflare PoP, which lands as
-    a steady ten requests a minute whether or not anyone is looking. It must
-    therefore cost approximately nothing. It is a fold over cached rows plus
-    three indexed range counts, none of which touch more than the last day of
-    machine_pieces. See `services/analytics` for what happens when it doesn't.
-    """
+
+def reset_stats_cache() -> None:
+    """Drop the in-process `/api/public/stats` TTL cache. For tests."""
+    global _stats_cache_payload, _stats_cache_expires_at
+    with _stats_cache_lock:
+        _stats_cache_payload = None
+        _stats_cache_expires_at = 0.0
+
+
+def _build_public_stats(db: Session) -> dict:
     ids = [mid for (mid,) in db.query(Machine.id).filter(Machine.archived_at.is_(None)).all()]
     data = analytics.get_analytics(db, ids)
     return {
@@ -168,12 +182,40 @@ def get_public_stats(db: Session = Depends(get_db)):
         "last_24h_pieces": _rolling_24h_pieces(db, ids),
         **_local_day_in_progress(db, ids),
         **data,
-        # Weight, from the fleet-mass worker's last pass. Read and not computed:
-        # this endpoint is polled continuously and the scan behind mass belongs
-        # on a clock. `computed_at` is null until the first pass lands, which is
-        # about a second after the worker process first starts.
+        # Weight and reliability, from their workers' last passes. Read and not
+        # computed: this endpoint is polled continuously and both belong on a
+        # clock. `computed_at` is null until the first pass lands.
         "mass": fleet_mass.latest(db),
+        "reliability": fleet_reliability.latest(db),
     }
+
+
+@router.get("/stats", dependencies=[Depends(require_stats_key)])
+def get_public_stats(db: Session = Depends(get_db)):
+    """Aggregate analytics across every non-archived machine — the same block the
+    admin all-machines dashboard renders, minus any per-owner PII.
+
+    This is the most-called endpoint hive has: the website's live counter polls
+    it on a cadence, and multiple services can hit it concurrently. It is a fold
+    over cached rows plus indexed range counts, shielded by a short single-flight
+    in-process TTL cache (`PUBLIC_STATS_CACHE_TTL_SECONDS`) so concurrent polls
+    never stampede Postgres or CPU. See `services/analytics` for why.
+    """
+    global _stats_cache_payload, _stats_cache_expires_at
+    ttl = float(settings.PUBLIC_STATS_CACHE_TTL_SECONDS or 0.0)
+    if ttl <= 0:
+        return _build_public_stats(db)
+    now = time.monotonic()
+    if _stats_cache_payload is not None and now < _stats_cache_expires_at:
+        return _stats_cache_payload
+    with _stats_cache_lock:
+        now = time.monotonic()
+        if _stats_cache_payload is not None and now < _stats_cache_expires_at:
+            return _stats_cache_payload
+        payload = _build_public_stats(db)
+        _stats_cache_payload = payload
+        _stats_cache_expires_at = time.monotonic() + ttl
+        return payload
 
 
 @router.get("/fleet", dependencies=[Depends(require_fleet_key)])
@@ -409,6 +451,19 @@ def get_public_fleet_mass(db: Session = Depends(get_db)):
     asks, and it costs it nothing to ask.
     """
     return fleet_mass.latest(db)
+
+
+@router.get("/fleet/reliability", dependencies=[Depends(require_stats_key)])
+def get_public_fleet_reliability(db: Session = Depends(get_db)):
+    """Fleet runtime, continuous-run durations, anonymized top-cohort averages,
+    streaks, and ramp-up speed.
+
+    Anonymous aggregate tier (`stats:read`): contains no machine IDs, names,
+    owner handles, or per-machine timestamps. Served straight from the worker's
+    published snapshot (`services/fleet_reliability.py`) — the exact same object
+    `/stats` carries under `reliability` — and never computed on a request path.
+    """
+    return fleet_reliability.latest(db)
 
 
 @router.get("/fleet/records", dependencies=[Depends(require_fleet_key)])

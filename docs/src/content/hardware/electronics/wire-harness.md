@@ -27,7 +27,7 @@ This page is the wiring. Where the PSU, the control board and the Orange Pi phys
   <dt>DC outputs</dt><dd>3 female DC jacks, each on a 100 mm (4 in) pigtail (<code>PSU1</code> to <code>PSU3</code>) of 18 AWG (0.82 mm²) wire with a fork terminal on each of its 2 leads (M3.5 screw, 8 mm (0.31 in) wide at most). One pigtail per +V/-V screw pair: 7 with 4, 8 with 5, 9 with 6. <a href="{{ '/hardware/helpers/psu-pigtail/' | relative_url }}">Make the pigtails</a></dd>
   <dt>AC input</dt><dd>Screws 1, 2, 3. Fed by the fused IEC inlet switch's own pre-terminated leads, so there is no cable to make</dd>
   <dt>Loads</dt><dd>basically board v1.3, the USB hub and the Orange Pi buck converter. One jack each, no spare</dd>
-  <dt>Cooling fans</dt><dd>Not on the PSU. The control board's 40 mm (1.6 in) fan plugs into one of the board's four LED ports, see <a href="{{ '/hardware/electronics/installation/control-board-housing/' | relative_url }}">control board housing</a> step 5. The Orange Pi's fan plugs into the board's own FAN socket.</dd>
+  <dt>Cooling fans</dt><dd>Not on the PSU. The control board's 40 mm (1.6 in) fan plugs into one of the board's LED ports (board v1.3 has four; v1.4.1 has three, all taken by the lamps, see the warning on the housing page), see <a href="{{ '/hardware/electronics/installation/control-board-housing/' | relative_url }}">control board housing</a> step 5. The Orange Pi's fan plugs into the board's own FAN socket.</dd>
 </dl>
 
 ## 2 &nbsp; Interconnect diagram

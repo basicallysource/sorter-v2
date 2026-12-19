@@ -147,6 +147,10 @@ Put all three on the [top interface]({{ '/hardware/assembly/distribution/top-int
 </div>
 
 <div class="callout">
+  <p><strong>Put C2 on the corner between the Orange Pi housing and the control board housing.</strong> The two leads with the least slack are C2's camera USB lead, which runs to the USB hub, and C1's stepper lead, which runs to the control board. With C2 there, the camera lead has the shortest run to the top plate's cable slot nearest the hub. <cite>Tip: Jayesh-Herndon.</cite></p>
+</div>
+
+<div class="callout">
   <p>Don't add more drop than this to fix bouncing. A part is supposed to arrive at the next rotor with most of its energy gone; a bigger drop makes pieces bounce further and re-clump, which is the problem the cascade exists to solve. If parts are riding round a channel instead of leaving it, that's the <a href="{{ '/hardware/assembly/feeder/c-channels/feeder-channels/' | relative_url }}">output guide</a>'s job, not the height's.</p>
 </div>
 

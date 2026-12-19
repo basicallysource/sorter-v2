@@ -74,6 +74,6 @@ Communication: USB serial. The firmware sends a JSON config on startup describin
 
 ## Where to go next
 
-- [SorterOS architecture]({{ '/sorter/architecture/' | relative_url }}) — the detailed component map of coordinator, state machines, vision manager, and UI
+- [How the machine decides when to move]({{ '/sorter/how-the-machine-decides/' | relative_url }}): the rules the state machines follow, how pieces are tracked between channels, and the failure cases
 - [Classification research]({{ '/lab/classification-research/' | relative_url }}) — the ML strategy behind the classification layer
 - [C-channel singulation]({{ '/lab/c-channel-singulation/' | relative_url }}) — the mechanical system the firmware drives

@@ -16,7 +16,7 @@ warning: >-
   been checked against a real machine.
 ---
 
-The feeder moves pieces along C1, C2 and C3 in short pulses: it turns a channel a set distance, pauses so the camera can look again, and decides what to do next from what it sees. The **Feeder simple pulse** page holds the numbers behind that: how far each pulse goes, how long each pause lasts, how the exit of each channel hands a piece to the next, and a search that tries values for you.
+The feeder moves pieces along C1, C2 and C3 in short pulses: it turns a channel a set distance, pauses so the camera can look again, and decides what to do next from what it sees. The **Feeder simple pulse** page holds the numbers behind that: how far each pulse goes, how long each pause lasts, how the exit of each channel hands a piece to the next, and a search that tries values for you. [How the machine decides when to move]({{ '/sorter/how-the-machine-decides/' | relative_url }}#c2-and-c3-four-cases) explains the rules these numbers feed into.
 
 This page is for the simple pulsing feeder. The setup wizard's **Out of view** fields are also here, and are explained in [First setup]({{ '/sorter/first-setup/' | relative_url }}).
 

@@ -158,7 +158,7 @@
 		<ul class="list-inside list-disc space-y-0.5 text-text-muted">
 			<li>Jigsaw with a fine wood blade, and a drill</li>
 			<li>
-				Bits: {bit(MOUNT_HOLE_D)} (six mounting holes){#if isTop}, {bit(CLAMP_HOLE_D)} (the twelve small holes, if you drill them), {bit(KEY.bit)} spade or Forstner (the two keyed-notch ends){/if}, and a bit for the jigsaw blade entry
+				Bits: {bit(MOUNT_HOLE_D)} (six mounting holes){#if isTop}, {bit(KEY.bit)} spade or Forstner (the two keyed-notch ends){/if}, and a bit for the jigsaw blade entry
 			</li>
 			<li>Tape measure, straightedge, pencil, awl or nail to punch hole centres</li>
 			<li>A scrap stick + small nail for a trammel (beam compass), sandpaper on a block, clamps</li>
@@ -195,7 +195,7 @@
 			<li><b class="text-text">Mounting holes:</b> strike {L(MOUNT_RING_R)}. The six Ø {bit(MOUNT_HOLE_D)} holes sit on it, one at each hexagon corner (every 60°). Walk the same {L(MOUNT_RING_R)} trammel setting around the circle from any corner: for six even holes the neighbour-to-neighbour step equals the radius, and six steps land you back at the start.</li>
 			{#if isTop}
 				<li><b class="text-text">Keyed notch:</b> strike {L(KEY.centreR)}. Draw a line from the centre out through whichever corner you want the key to face; where the {L(KEY.centreR)} circle crosses that line, step {L(KEY.alongArc)} along the circle each way and mark. Those two marks are the notch-end drill centres ({L(KEY.spacing)} apart).</li>
-				<li><b class="text-text">The twelve Ø {bit(CLAMP_HOLE_D)} holes</b> sit on {L(CLAMP_RING_R)}, in pairs on each edge. See the note below before you drill these.</li>
+				<li><b class="text-text">The twelve Ø {bit(CLAMP_HOLE_D)} holes</b> sit on {L(CLAMP_RING_R)}, in pairs on each edge. Not used by the build: skip them (note below).</li>
 			{/if}
 		</ul>
 		<p class="mt-1 text-text-muted">Punch every centre with an awl so the bit can't wander.</p>
@@ -233,11 +233,11 @@
 	</section>
 
 	{#if isTop}
-		<!-- honest note on the twelve small holes -->
+		<!-- note on the twelve small holes -->
 		<section class="border border-border bg-[var(--color-bg)] px-3 py-2">
 			<h3 class="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">About the twelve Ø {bit(CLAMP_HOLE_D)} holes</h3>
 			<p class="text-xs text-text-muted">
-				These are in the laser-cut file, but the documented top-interface build doesn't fasten anything into them (the cage brackets use the {bit(MOUNT_HOLE_D)} corner holes, and the cable clamps mount to the chute mount). They look like optional cable-management points. <b class="text-text">You can leave them out</b> unless your build turns out to need them — this note will be updated once it's confirmed what they're for.
+				These are in the laser-cut file, but nothing in the build uses them (the cage brackets use the {bit(MOUNT_HOLE_D)} corner holes, and the cable clamps mount to the chute mount). <b class="text-text">Skip them</b> when cutting by hand.
 			</p>
 		</section>
 	{/if}

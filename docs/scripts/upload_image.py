@@ -116,7 +116,7 @@ def main() -> int:
     ext = ".jpg" if content_type == "image/jpeg" else src.suffix.lower()
     filename = (args.name or src.stem) + ext
 
-    query = urllib.parse.urlencode({"namespace": NAMESPACE, "filename": filename})
+    query = urllib.parse.urlencode({"namespace": NAMESPACE, "filename": filename, "visibility": "public"})
     manifest = request(base, token, "POST", f"/v1/assets?{query}", body, content_type)
     key = manifest["key"]
 

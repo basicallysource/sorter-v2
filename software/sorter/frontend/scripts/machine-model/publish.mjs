@@ -17,7 +17,7 @@ if (!file || !base || !token) {
 }
 const bytes = readFileSync(file);
 const res = await fetch(
-	`${base.replace(/\/$/, '')}/v1/assets?namespace=sorter-ui&filename=machine.glb`,
+	`${base.replace(/\/$/, '')}/v1/assets?namespace=sorter-ui&filename=machine.glb&visibility=public`,
 	{
 		method: 'POST',
 		headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'model/gltf-binary' },

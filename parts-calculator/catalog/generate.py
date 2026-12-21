@@ -630,7 +630,7 @@ def slice_remote(stl_abs, name, support=False, force=False):
         key = asset_key(name, digest, ".stl")
         manifest = api("GET", "/v1/assets/" + key)
         if manifest is None:
-            manifest = api("POST", f"/v1/assets?namespace={ASSET_NAMESPACE}&filename={name}.stl",
+            manifest = api("POST", f"/v1/assets?namespace={ASSET_NAMESPACE}&filename={name}.stl&visibility=public",
                            ASSET_SERVICE_TOKEN, stl_bytes, "model/stl")
         waited = 0
         while manifest.get("renditions_status") == "pending":

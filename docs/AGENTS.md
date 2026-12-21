@@ -281,7 +281,7 @@ original plus an **MP4 ladder** (960 and 1920 wide, never upscaled) and a
 presses play.
 
 ```bash
-asset-service upload --derive --namespace sorter-docs ~/Downloads/IMG_7204.MOV
+asset-service upload --derive --public --namespace sorter-docs ~/Downloads/IMG_7204.MOV
 ```
 
 **Always pass `--derive`.** It encodes on your machine and uploads the

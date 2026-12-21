@@ -274,7 +274,7 @@ def main() -> int:
     token = load_token()
     urls = {}
     for name in sorted(bodies):
-        query = urllib.parse.urlencode({"namespace": NAMESPACE, "filename": name})
+        query = urllib.parse.urlencode({"namespace": NAMESPACE, "filename": name, "visibility": "public"})
         manifest = api("POST", f"/v1/assets?{query}", token, bodies[name], content_type(Path(name)))
         if manifest is None:
             sys.exit(f"{name}: upload returned nothing")

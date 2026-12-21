@@ -107,7 +107,12 @@ The plunger lands on the board's reset button, so the button can be pressed with
 
 {% include step.html n="5" title="Plug the fan into a GPIO-controlled port" %}
 
-The fan runs off one of the board's four LED ports. The red wire goes to `+V`.
+The fan runs off one of the board's LED ports. The red wire goes to `+V`.
+
+<div class="callout callout-warning">
+  <span class="callout-icon" aria-hidden="true">⚠</span>
+  <p><b>Board v1.4.1: there is no spare port for the fan.</b> The board has three LED ports, and the three camera lamps' Dupont plugs use all of them. The fan's plug does not fit the JST XA socket beside each port. That socket is wired to the same output, so the fan can share an output with a lamp (it then runs whenever that lamp is on), but it needs an XA housing on its lead. Board v1.3 has four ports and is not affected. See <a href="{{ '/hardware/electronics/connecting/' | relative_url }}">Connecting the components</a>, step 4.</p>
+</div>
 
 <dl class="spec-list">
   <dt>LED_0_1, LED_0_2</dt><dd>GPIO1 (output channel 0)</dd>

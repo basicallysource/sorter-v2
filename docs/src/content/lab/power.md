@@ -88,7 +88,7 @@ The board has four LED ports, `J8` to `J11`. Each is the 24 V rail through a 180
 
 The 180 Ω resistor is there for a bare LED board that does not limit its own current. The camera lamps use an LED strip that does limit its own current, so the resistor would only make them dimmer. On a v1.3 board each port has a solder jumper (a spot you can bridge with solder) across its resistor, and the build bridges all four; v1.4 and later have no resistor. The same bridge is what lets the 24 V fan run at full voltage from a port.
 
-The three lamps each use about 920 mm of strip at roughly 10 W per metre, so about 9 W each. The housing fan is a 40 mm, 24 V fan on the fourth port. The Orange Pi's own heatsink fan is 5 V and plugs into the Orange Pi's FAN socket instead.
+The three lamps each use about 920 mm of strip at roughly 10 W per metre, so about 9 W each. The housing fan is a 40 mm, 24 V fan on the fourth port (board v1.3). Board v1.4.1 has only three, so there the fan has to share an output with a lamp, see [Connecting the components]({{ '/hardware/electronics/connecting/' | relative_url }}). The Orange Pi's own heatsink fan is 5 V and plugs into the Orange Pi's FAN socket instead.
 
 <ul class="bulleted-list">
   <li>Bridging the resistor jumpers (v1.3 boards only): <a href="{{ '/hardware/electronics/installation/control-board-prep/' | relative_url }}">Preparing the control board</a></li>
@@ -147,7 +147,7 @@ In the board's 24 V path, the part with the lowest rating is the barrel jack at 
     <tr><td>NEMA 23 stepper, StepperOnline 23HS32-4004S</td><td>4.0 A per phase, 0.65 Ω per phase</td><td>The chute, on <code>CHU1</code></td></tr>
     <tr><td>TMC2209 driver module</td><td>2 A RMS continuous, 2.8 A peak, 5 per machine</td><td>One per stepper, on the control board</td></tr>
     <tr><td>Camera lamp, 24 V COB LED strip</td><td>About 10 W per metre, so about 9 W per lamp</td><td>Three lamps, on three LED ports</td></tr>
-    <tr><td>Housing fan, WINSINN 4010</td><td>24 V, 0.04 A</td><td>Fourth LED port</td></tr>
+    <tr><td>Housing fan, WINSINN 4010</td><td>24 V, 0.04 A</td><td>Fourth LED port (v1.3 only; v1.4.1 has three, so the fan shares a lamp's output)</td></tr>
     <tr><td>Orange Pi 5</td><td>5 V at 4 A over USB-C</td><td><code>PWR3</code>, through the buck converter</td></tr>
     <tr><td>24 V to 5 V buck converter</td><td>8 to 32 V in, 5 V at 5 A (25 W) out</td><td>Between <code>PWR3</code> and the Orange Pi</td></tr>
     <tr><td>Powered USB hub, Waveshare USB3.2-Gen1-HUB-4U</td><td>7 to 36 V in</td><td><code>PWR2</code></td></tr>

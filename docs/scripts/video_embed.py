@@ -10,7 +10,7 @@ Upload it with the asset-service CLI, not with a script here, because the
 encoding rules live in that repo (`internal/derive`) and a second copy of them
 would drift:
 
-    asset-service upload --derive --namespace sorter-docs <file>
+    asset-service upload --derive --public --namespace sorter-docs <file>
 
 `--derive` matters. The service queues derivation rather than doing it, and
 the queue is only worked while a worker process is up somewhere (the serving

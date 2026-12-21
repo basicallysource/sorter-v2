@@ -180,7 +180,7 @@ def _publish(path: str | Path, name: str | None = None) -> tuple[str, bool]:
     manifest = api("GET", f"/v1/assets/{key}")
     sent = manifest is None
     if sent:
-        query = urllib.parse.urlencode({"namespace": NAMESPACE, "filename": name + suffix})
+        query = urllib.parse.urlencode({"namespace": NAMESPACE, "filename": name + suffix, "visibility": "public"})
         manifest = api("POST", f"/v1/assets?{query}", load_token(),
                        p.read_bytes(), CONTENT_TYPES[suffix])
         if manifest is None or manifest["key"] != key:

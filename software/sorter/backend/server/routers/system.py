@@ -22,6 +22,33 @@ def get_system_status() -> Dict[str, Any]:
         return shared_state.systemStatusData()
 
 
+@router.get("/api/system/health")
+def get_system_health() -> Dict[str, Any]:
+    # CPU, memory, temperatures and disk of the computer the Sorter runs on,
+    # with the last few minutes of history (Settings -> Monitoring).
+    from system_health import getSampler
+
+    return getSampler().snapshot()
+
+
+@router.get("/api/system/processes")
+def get_system_processes() -> Dict[str, Any]:
+    # What is running and what each takes, and the backend's own threads
+    # (Settings -> Monitoring). Names only, never command lines.
+    from system_health import getProcessTable
+
+    return getProcessTable().snapshot()
+
+
+@router.get("/api/system/storage")
+def get_system_storage() -> Dict[str, Any]:
+    # The database and each store of files on the card, against their caps
+    # (Settings -> Monitoring). Cached a minute.
+    from system_health import storage
+
+    return storage()
+
+
 @router.post("/api/system/reset")
 def reset_system() -> Dict[str, Any]:
     """Return hardware to standby state and tear down active runtime resources."""

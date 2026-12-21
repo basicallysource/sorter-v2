@@ -54,6 +54,15 @@ sudo usermod -aG plugdev "$USER"   # log out/in for headless/SSH sessions
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
+### 2b. NPU load (Rockchip boards only)
+
+On an Orange Pi 5 or another RK3588 board, the Monitoring page reads the NPU's load from `/sys/kernel/debug/rknpu/load`, which only root can reach by default. Mounting debugfs with mode `0711` lets the backend read it as your user: anyone can then pass through to a file whose own mode allows it, but nobody can list the directory. Skip this on other machines.
+
+```bash
+echo "debugfs /sys/kernel/debug debugfs mode=0711 0 0" | sudo tee -a /etc/fstab
+sudo mount -o remount,mode=0711 /sys/kernel/debug
+```
+
 ### 3. `uv` (Python toolchain)
 
 ```bash

@@ -152,6 +152,7 @@ from server.routers.versions import router as versions_router
 from server.routers.status_ping import router as status_ping_router
 from server.routers.sharing import router as sharing_router
 from server.routers.leds import router as leds_router
+from server.routers.receipt_printer import router as receipt_printer_router
 from server.routers.zones import router as zones_router
 
 app.include_router(hardware_router)
@@ -191,6 +192,7 @@ app.include_router(versions_router)
 app.include_router(status_ping_router)
 app.include_router(zones_router)
 app.include_router(leds_router)
+app.include_router(receipt_printer_router)
 
 # ---------------------------------------------------------------------------
 # Lifecycle

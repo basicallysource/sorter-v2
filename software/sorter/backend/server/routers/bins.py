@@ -522,6 +522,7 @@ def clear_bin_contents(
     if bin_index is None or bin_index < 0 or bin_index >= len(categories[layer_index][section_index]):
         raise HTTPException(status_code=400, detail="Invalid bin index.")
 
+    inventory_number, inventory_printed = _book_bin_inventory(layer_index, section_index, bin_index)
     cleared = clear_current_session_bins(
         scope=scope,
         layer_index=layer_index,
@@ -542,8 +543,99 @@ def clear_bin_contents(
         "section_index": section_index,
         "bin_index": bin_index,
         "cleared_bins": int(cleared.get("cleared_bins", 0)),
-        "message": f"Emptied bin {bin_index + 1} on layer {layer_index + 1} without changing its assignment.",
+        "inventory_number": inventory_number,
+        "inventory_printed": inventory_printed,
+        "message": f"Emptied bin {bin_index + 1} on layer {layer_index + 1} without changing its assignment."
+        + (
+            f" Its parts are {inventory_number} now"
+            + (" (inventory printed)." if inventory_printed else " (no receipt printed: the receipt printer is off).")
+            if inventory_number
+            else ""
+        ),
     }
+
+
+_SINGLE_PART_FIELDS = {"part_num", "bricklink_id"}
+
+
+def _rule_fields(node: Any) -> set[str]:
+    """Every condition field a category rule uses, groups included."""
+    found: set[str] = set()
+    if isinstance(node, dict):
+        if isinstance(node.get("field"), str):
+            found.add(node["field"])
+        for value in node.values():
+            found |= _rule_fields(value)
+    elif isinstance(node, list):
+        for value in node:
+            found |= _rule_fields(value)
+    return found
+
+
+def _receipt_category_names(layer_index: int, section_index: int, bin_index: int) -> list[str] | None:
+    """The category names to print on a bin's inventory receipt instead of its
+    contents: set for a bin that collects a whole category (a rule on a
+    BrickLink category such as Minifigures), None for a bin of one part (a rule
+    on part numbers only, prints and colors included), whose full contents print."""
+    try:
+        categories = _current_bin_categories()[layer_index][section_index][bin_index]
+    except (IndexError, TypeError):
+        return None
+    if not categories:
+        return None
+    try:
+        from sorting_profile import profileSummary
+
+        gc = shared_state.gc_ref
+        metas = (profileSummary(gc.sorting_profile_path).get("categories") or {}) if gc else {}
+    except Exception:
+        metas = {}
+    names: list[str] = []
+    whole_category = False
+    for category_id in categories:
+        meta = metas.get(category_id)
+        meta = meta if isinstance(meta, dict) else {}
+        name = str(meta.get("name") or category_id)
+        names.append("Misc" if name.lower() == "misc" else name)
+        fields = _rule_fields(meta.get("conditions"))
+        if not fields or not fields <= _SINGLE_PART_FIELDS:
+            whole_category = True
+    return names if whole_category else None
+
+
+def _book_bin_inventory(layer_index: int, section_index: int, bin_index: int) -> tuple[str | None, bool]:
+    """The emptied bin's inventory number, (number, printed). The inventory
+    prints on the receipt printer when that's turned on; with it off the
+    number is still given out, so the emptied parts are numbered all the same. A
+    failed print stops the emptying, so no bin's contents are lost unprinted.
+    (None, False) for a bin with nothing in it."""
+    import receipt_printer
+
+    settings = receipt_printer.getSettings()
+    items: list[dict[str, Any]] = []
+    for entry in get_bin_contents().get("bins") or []:
+        if (entry.get("layer_index"), entry.get("section_index"), entry.get("bin_index")) == (
+            layer_index,
+            section_index,
+            bin_index,
+        ):
+            items = list(entry.get("items") or [])
+            break
+    try:
+        return receipt_printer.bookBinInventory(
+            layer_index,
+            section_index,
+            bin_index,
+            items,
+            settings,
+            category_names=_receipt_category_names(layer_index, section_index, bin_index),
+        )
+    except receipt_printer.PrinterError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=f"The bin wasn't emptied, because its inventory didn't print: {exc} "
+            "To empty it without printing, turn off the receipt printer in Settings > Receipt printer.",
+        ) from exc
 
 
 @router.get("/api/bins/layout")

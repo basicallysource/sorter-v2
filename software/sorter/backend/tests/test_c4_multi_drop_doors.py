@@ -472,3 +472,25 @@ def test_a_failed_position_check_holds_the_piece_until_the_chute_is_homed() -> N
     chute.homed = True  # re-homed
     assert positioning.step() is None
     assert log.count("chute_move") == 1
+
+
+def test_the_hold_length_follows_the_setting() -> None:
+    shared = _mkShared()
+    ch = _mkChannel(shared.transport, shared)
+    ch.ctx = SimpleNamespace(config=SimpleNamespace(multi_drop_bucket_hold_ejects=1))
+
+    ch._holdBucket("test")
+
+    assert ch._bucket_hold_cycles == 1
+
+
+def test_a_hold_length_of_zero_turns_the_hold_off() -> None:
+    shared = _mkShared()
+    ch = _mkChannel(shared.transport, shared)
+    ch.ctx = SimpleNamespace(config=SimpleNamespace(multi_drop_bucket_hold_ejects=0))
+    _addPiece(ch, 43, double_feed=True, last_seen_ago_s=two_piece._TRACK_GONE_RETIRE_S + 0.1)
+
+    ch._retireGonePieces(time.monotonic())
+
+    assert shared.bucket_passthrough_hold is False
+    assert ch._bucket_hold_cycles == 0

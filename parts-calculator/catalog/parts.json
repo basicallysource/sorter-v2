@@ -956,10 +956,16 @@
       "uid": "bmt4",
       "name": "Lazy Susan — extrusion mount",
       "description": "Bottom lazy Susan mount to the external extrusion.",
+      "attributes": [
+        {
+          "label": "Support settings",
+          "value": "Support threshold angle 15, on build plate only. The T-slot ribs droop without it"
+        }
+      ],
       "internal_notes": "Frame color. QUANTITY ASSUMED 1.",
       "version": "1",
       "created_at": "2026-06-27",
-      "updated_at": "2026-06-27",
+      "updated_at": "2026-11-30",
       "quantities": {
         "lazy-susan": 3
       },
@@ -970,7 +976,7 @@
         "role": "frame"
       },
       "optional": false,
-      "support": false
+      "support": true
     },
     {
       "id": "ls-hold-in-place",

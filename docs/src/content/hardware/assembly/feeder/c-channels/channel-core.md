@@ -79,17 +79,12 @@ Stop when the head is seated and the gear does not turn on the shaft.
 {% include step.html n="3" title="Fit the idler gear and the stepper to the NEMA bracket" %}
 
 <ol class="numbered-steps">
-  <li>Drop the Idler gear (24T) onto its post on the bracket, <strong>bearing facing up</strong>.</li>
+  <li>Drop the Idler gear (24T) onto its post on the bracket, <strong>bearing facing down</strong>, so the bearing rests on the raised ring at the foot of the post and the gear clears the bracket.</li>
   <li>Lower the NEMA 17 onto the bracket. The input gear meshes with the idler as it goes down.</li>
   <li>Drive 3 {% include fastener.html size="M3" variant="countersunk" length="16" %} screws through the bracket into the motor.</li>
 </ol>
 
 Three screws, not four: one corner of the motor face is left empty.
-
-<figure class="single-figure">
-  <img class="doc-figure" src="https://assets.basically.website/sorter-docs/assembly-c-channel-idler-gear-and-motor-on-nema-bracket-w1600-dfefb06e2166.jpg" alt="The three-armed grey NEMA bracket seen from above, with the 24-tooth idler gear sitting on its post with the 608 bearing uppermost, the stepper motor bolted to the outer end of the bracket, and the raised hub at the centre of the bracket">
-  <figcaption>Idler on its post, bearing up, stepper bolted on beside it. <cite>Photo: BrickCycleAlice.</cite></figcaption>
-</figure>
 
 <figure class="single-figure">
   <img class="doc-figure" src="https://assets.basically.website/sorter-docs/assembly-c-channel-step4-mounting-face-w1600-5f972ded599d.jpg" alt="Close view of the grey NEMA bracket, two countersunk screws driven near the edge with further mounting holes beside them">

@@ -209,6 +209,21 @@
 		<h3 class="mb-1 text-xs font-semibold uppercase tracking-wider text-text-muted">
 			Step 3 · Lay out and punch the hole centers
 		</h3>
+		<div class="mb-3 border border-border bg-[var(--color-bg)] px-3 py-2 text-xs text-text-muted">
+			<b class="text-text">Or skip the measuring with a paper template.</b> Print it at 100%
+			(never "fit to page") and check its scale bars. Line the dashed rectangle up with your panel,
+			then punch through every crosshair. Hole names match the table below.
+			<ul class="mt-1 list-inside list-disc space-y-0.5">
+				<li>
+					<a href="https://assets.basically.website/sorter-parts/sorter-v2-top-plate-1to1-tiled-us-letter-b3a02c7bb4e9.zip" class="text-primary hover:underline">US Letter, 20 pages to tape together</a>
+					(zip of one PDF, with an instruction page)
+				</li>
+				<li>
+					<a href="https://assets.basically.website/sorter-parts/sorter-v2-top-plate-1to1-single-sheet-36x48in-8fe03fec9741.zip" class="text-primary hover:underline">One 36 × 48 in sheet</a>
+					for a plotter or engineering print (zip of one PDF)
+				</li>
+			</ul>
+		</div>
 		<p class="text-text-muted">
 			Every hole below is measured <b class="text-text">from the rectangle's left and bottom
 			edges</b> (that's why the corners stay on). For each hole: tick its from-bottom height twice,

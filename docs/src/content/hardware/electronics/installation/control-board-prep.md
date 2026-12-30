@@ -5,12 +5,12 @@ type: how-to
 section: hardware
 slug: electronics-control-board-prep
 kicker: Electronics — Preparing the control board
-lede: The five stepper drivers, the Pico, the jumpers that address the drivers, and the bypass jumpers on the four LED ports.
+lede: The five stepper drivers and their current pots, the Pico, the jumpers that address the drivers, and the bypass jumpers on the four LED ports.
 permalink: /hardware/electronics/installation/control-board-prep/
 author: spencer
 contributors: [effreek]
 og_image: https://assets.basically.website/sorter-docs/assembly-control-board-prep-all-jumpers-fitted-w1600-f470f24a8913.jpg
-tools_needed: ["Soldering iron and solder", "Tweezers or needle-nose pliers"]
+tools_needed: ["Soldering iron and solder", "Tweezers or needle-nose pliers", "Small flat screwdriver"]
 parts_needed:
   - part: ctrl-board-basically
     qty: 1
@@ -54,6 +54,8 @@ Do this with the board loose, before the [housing]({{ '/hardware/electronics/ins
   <span class="callout-icon" aria-hidden="true">⚠</span>
   <p>Static caution: the TMC2209 modules and the board are ESD-sensitive. Touch a grounded metal surface before handling them, and avoid doing this on carpet in dry weather.</p>
 </div>
+
+**First, set each driver's current pot to minimum.** Each module has a small trimmer pot (a tiny screw-head dial, beside the heatsink). With a small flat screwdriver, turn it all the way counter-clockwise, gently, to its stop. Do all five. Motor current is set in software; raise a pot later only if a motor still skips at full software current, and only a little at a time.
 
 Heatsink up, EN/MS1/MS2 edge towards the middle of the board. Module and socket are both silkscreened, so match the labels. A reversed module can be damaged the moment power is applied, so double-check against the photo before moving on.
 

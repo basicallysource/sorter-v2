@@ -55,7 +55,7 @@ Do this with the board loose, before the [housing]({{ '/hardware/electronics/ins
   <p>Static caution: the TMC2209 modules and the board are ESD-sensitive. Touch a grounded metal surface before handling them, and avoid doing this on carpet in dry weather.</p>
 </div>
 
-**First, set each driver's current pot to minimum.** Each module has a small trimmer pot (a tiny screw-head dial, beside the heatsink). With a small flat screwdriver, turn it all the way counter-clockwise, gently, to its stop. Do all five, and do not turn them up: motor current is set in software, and a pot left high can overheat a stepper.
+**First, set each driver's current pot to minimum.** Each module has a small trimmer pot (a tiny screw-head dial, beside the heatsink). With a small flat screwdriver, turn it all the way counter-clockwise, gently, to its stop. Do all five. Motor current is set in software; raise a pot later only if a motor still skips at full software current, and only a little at a time.
 
 Heatsink up, EN/MS1/MS2 edge towards the middle of the board. Module and socket are both silkscreened, so match the labels. A reversed module can be damaged the moment power is applied, so double-check against the photo before moving on.
 
